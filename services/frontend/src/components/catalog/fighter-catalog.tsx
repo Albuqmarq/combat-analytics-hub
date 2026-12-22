@@ -8,6 +8,8 @@ import { FighterProfile } from './fighter-profile'
 
 export function FighterCatalog({ initialId }: { initialId?: string }) {
   const [query, setQuery] = useState('')
+  const [activeOnly, setActiveOnly] = useState(true)
+  const [total, setTotal] = useState(0)
   const [list, setList] = useState<FighterLight[]>([])
   const [selected, setSelected] = useState<Fighter | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(initialId ?? null)
@@ -19,26 +21,34 @@ export function FighterCatalog({ initialId }: { initialId?: string }) {
     getFighter(id).then(setSelected).catch(() => setError('Não foi possível carregar o perfil.'))
   }
 
-  // Carga inicial: lista + primeiro perfil.
+  // Abre no atleta pedido na URL ou no primeiro da lista.
   useEffect(() => {
-    listFighters('', 200)
-      .then((items) => {
-        setList(items)
-        const first = (initialId && items.find((f) => f.id === initialId)?.id) || items[0]?.id
-        if (first) loadDetail(first)
-      })
-      .catch(() => setError('Não foi possível carregar o catálogo.'))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    if (initialId) loadDetail(initialId)
+  }, [initialId])
 
-  // Busca no backend (debounce).
+  // Busca no backend (com espera curta enquanto a pessoa digita).
   useEffect(() => {
     if (debounce.current) clearTimeout(debounce.current)
+    let stale = false
     debounce.current = setTimeout(() => {
-      listFighters(query, 200).then(setList).catch(() => {})
-    }, 300)
-    return () => { if (debounce.current) clearTimeout(debounce.current) }
-  }, [query])
+      listFighters({ search: query, activeOnly, limit: 200 })
+        .then(({ items, total }) => {
+          if (stale) return
+          setError(null)
+          setList(items)
+          setTotal(total)
+          setSelectedId((current) => {
+            if (!current && items[0]) loadDetail(items[0].id)
+            return current
+          })
+        })
+        .catch(() => !stale && setError('Não foi possível carregar o catálogo.'))
+    }, query ? 300 : 0)
+    return () => {
+      stale = true
+      if (debounce.current) clearTimeout(debounce.current)
+    }
+  }, [query, activeOnly])
 
   return (
     <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
@@ -52,13 +62,23 @@ export function FighterCatalog({ initialId }: { initialId?: string }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Nome do atleta"
+              placeholder="Nome ou apelido"
               className="w-full rounded-md border border-border bg-background py-2.5 pr-3 pl-9 text-sm placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none"
             />
           </div>
           <p className="mt-2 px-1 text-xs text-muted-foreground" aria-live="polite">
-            {list.length} {list.length === 1 ? 'atleta' : 'atletas'}
+            {total.toLocaleString('pt-BR')} {total === 1 ? 'atleta' : 'atletas'}
+            {total > list.length && ` (mostrando os ${list.length} de maior rating)`}
           </p>
+          <label className="mt-2 flex cursor-pointer items-center gap-2 px-1 text-sm">
+            <input
+              type="checkbox"
+              checked={activeOnly}
+              onChange={(e) => setActiveOnly(e.target.checked)}
+              className="size-4 accent-red-corner"
+            />
+            Só quem lutou nos últimos dois anos
+          </label>
         </div>
 
         <ul className="max-h-80 overflow-y-auto lg:max-h-[620px]">

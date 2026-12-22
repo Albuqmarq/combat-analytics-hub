@@ -2,11 +2,10 @@ pandas
 pyarrow
 pytest
 scikit-learn
-xgboost
+xgboost==3.2.0
 shap
-beautifulsoup4
 requests
 fastapi
 uvicorn
 httpx
-kaggle
+pillow

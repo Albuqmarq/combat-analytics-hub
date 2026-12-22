@@ -1,14 +1,16 @@
-import { initials } from '@/lib/fighters'
+import { initials, type Photo } from '@/lib/fighters'
 import { cn } from '@/lib/utils'
 
 type Corner = 'red' | 'blue' | 'neutral'
 
 export function FighterAvatar({
   name,
+  photo,
   corner = 'neutral',
   className,
 }: {
   name: string
+  photo?: Photo | null
   corner?: Corner
   className?: string
 }) {
@@ -32,6 +34,10 @@ export function FighterAvatar({
       >
         {initials(name)}
       </span>
+      {photo && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={photo.src} alt="" className="absolute inset-0 size-full object-cover object-top" />
+      )}
       {corner !== 'neutral' && (
         <span
           className={cn(
@@ -41,5 +47,25 @@ export function FighterAvatar({
         />
       )}
     </div>
+  )
+}
+
+export function PhotoCredit({ photo, className }: { photo: Photo | null; className?: string }) {
+  if (!photo) return null
+  return (
+    <p className={cn('text-xs text-muted-foreground', className)}>
+      Foto:{' '}
+      <a href={photo.source} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
+        {photo.author}
+      </a>
+      {', '}
+      {photo.licenseUrl ? (
+        <a href={photo.licenseUrl} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
+          {photo.license}
+        </a>
+      ) : (
+        photo.license
+      )}
+    </p>
   )
 }

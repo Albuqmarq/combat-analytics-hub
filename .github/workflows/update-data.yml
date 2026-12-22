@@ -1,0 +1,64 @@
+name: Atualizar dados
+
+# Toda segunda de manha (os eventos do UFC sao no fim de semana), ou manualmente.
+on:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: update-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: services/mlops
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+
+      - name: Buscar lutas novas
+        id: source
+        run: |
+          python -m app.pipeline.ufcstats_source
+          git diff --quiet -- data/raw/master.csv && echo "changed=false" >> "$GITHUB_OUTPUT" || echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pais e foto sao complemento: se o Wikidata estiver fora, a atualizacao segue.
+      - name: Pais e fotos
+        if: steps.source.outputs.changed == 'true'
+        continue-on-error: true
+        run: python -m app.pipeline.wikidata_source --photos
+
+      - name: Retreinar e gerar o catalogo
+        if: steps.source.outputs.changed == 'true'
+        run: |
+          python -m app.pipeline.feature_engineering
+          python -m app.pipeline.train_model
+          python -m app.pipeline.build_catalog
+          python -m pytest tests -q
+
+      # Abre um PR em vez de gravar na main: as metricas sao conferidas antes de publicar.
+      - name: Abrir PR
+        if: steps.source.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          branch="dados/$(date +%F)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add services/mlops/data services/mlops/models services/gateway/app/data services/frontend/public/atletas
+          git commit -m "chore(dados): lutas ate $(tail -n 1 services/mlops/data/raw/master.csv | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -n 1)"
+          git push -f origin "$branch"
+          { echo "Atualizacao automatica (fonte: UFC Stats)."; echo; echo '```json'; cat services/mlops/models/metrics.json; echo; echo '```'; } > /tmp/body.md
+          gh pr create --title "Dados atualizados em $(date +%F)" --body-file /tmp/body.md || gh pr edit "$branch" --body-file /tmp/body.md
