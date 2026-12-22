@@ -30,25 +30,47 @@ docker compose up --build
 Depois abra **http://localhost:3000**. Para derrubar: `Ctrl+C` e `docker compose down`.
 
 Os artefatos do modelo em `services/mlops/models` são montados na inferência (via `MODELS_DIR`).
-Para regenerar features e retreinar localmente:
+
+## Dados
+
+Só entra dado com fonte. O que a fonte não tem aparece como "—" no site e como ausente no modelo;
+nenhum valor padrão é colocado no lugar.
+
+| O quê | Fonte | Como é ligado |
+|-------|-------|---------------|
+| Lutas, golpes, medidas, cartel | UFC Stats, via [Greco1899/scrape_ufc_stats](https://github.com/Greco1899/scrape_ufc_stats) | mesmo ID de luta e de atleta |
+| País | [Wikidata](https://www.wikidata.org) | nome **e** data de nascimento iguais |
+| Fotos | [Wikimedia Commons](https://commons.wikimedia.org), só licenças livres | idem; autor e licença aparecem no site |
+
+O cartel considera as lutas presentes na base (UFC, PRIDE, Strikeforce, WEC...), não a carreira
+inteira. O rating Elo é calculado por este projeto a partir dessas lutas.
+
+**Atualização automática:** o workflow [Atualizar dados](.github/workflows/update-data.yml) roda toda
+segunda-feira, busca as lutas novas, retreina e abre um PR com as métricas para conferência.
+Para rodar à mão:
 
 ```bash
 cd services/mlops
-python -m app.pipeline.feature_engineering   # gera os splits temporais
-python -m app.pipeline.train_model           # treina + gera métricas e SHAP
+python -m app.pipeline.ufcstats_source           # acrescenta as lutas novas ao master.csv
+python -m app.pipeline.wikidata_source --photos  # países e fotos
+python -m app.pipeline.feature_engineering       # features + split temporal
+python -m app.pipeline.train_model               # treino, métricas e SHAP
+python -m app.pipeline.build_catalog             # catálogo do site
 ```
+
+Correções feitas no Admin do Django são preservadas nas atualizações.
 
 ## O modelo de IA
 
 - **Alvo:** probabilidade de vitória de cada lutador em um confronto.
-- **Features (26):** deltas (A − B) de Elo, idade, alcance, altura, sequência, taxa de
-  vitória/finalização, inatividade, experiência e médias móveis de golpes/quedas/controle.
-- **Split temporal (anti-vazamento):** os dados são cortados por data (treino no passado,
-  validação e teste no futuro). A simetrização R↔B é aplicada **dentro de cada split**, de
-  modo que o espelho de uma luta nunca cruza para outro split. O teste fica balanceado
-  (baseline 50%), coerente com o uso simétrico do app.
-- **Métricas honestas (teste):** `accuracy ≈ 0.63`, `ROC AUC ≈ 0.68`.
-- **Explicabilidade:** SHAP (`TreeExplainer`) expõe, por predição, os fatores que mais pesaram.
+- **Features (26):** diferenças entre os dois atletas em Elo, idade, medidas, sequência, resultados
+  recentes, inatividade, experiência e médias das últimas cinco lutas.
+- **Avaliação:** treina no passado e testa em lutas posteriores, que o modelo nunca viu. As métricas
+  atuais ficam em [metrics.json](services/mlops/models/metrics.json). O modelo publicado é reajustado
+  com todas as lutas depois da avaliação.
+- **Simetria:** cada luta é prevista nas duas ordens e o resultado é a média, então trocar os
+  atletas de lado não muda o favorito.
+- **Explicabilidade:** SHAP aponta os fatores que mais pesaram em cada previsão.
 
 ## Segurança
 

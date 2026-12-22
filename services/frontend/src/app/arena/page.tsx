@@ -13,8 +13,6 @@ export default async function ArenaPage({
   searchParams: Promise<{ vermelho?: string; azul?: string }>
 }) {
   const { vermelho, azul } = await searchParams
-  const redId = vermelho || 'georges-st-pierre'
-  const blueId = azul && azul !== redId ? azul : redId === 'jon-jones' ? 'islam-makhachev' : 'jon-jones'
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-12 md:py-16">
@@ -23,7 +21,7 @@ export default async function ArenaPage({
         title="Monte a luta"
         description="Escolha quem fica em cada corner, compare os números e peça o veredito."
       />
-      <Arena initialRedId={redId} initialBlueId={blueId} />
+      <Arena initialRedId={vermelho} initialBlueId={azul === vermelho ? undefined : azul} />
     </main>
   )
 }

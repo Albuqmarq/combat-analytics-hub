@@ -44,7 +44,7 @@ export function FighterSelect({
             .filter((f) => f.id !== excludeId)
             .map((f) => (
               <option key={f.id} value={f.id}>
-                {f.name} — {f.division}
+                {f.division ? `${f.name} — ${f.division}` : f.name}
               </option>
             ))}
         </select>

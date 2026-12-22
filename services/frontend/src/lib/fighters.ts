@@ -2,44 +2,56 @@
 // formato de Fighter que os componentes do design esperam. Nada de dados estaticos.
 
 export type StyleProfile = {
-  volume: number
-  finalizacao: number
-  wrestling: number
-  jiujitsu: number
-  defQueda: number
-  defPe: number
+  volume: number | null
+  finalizacao: number | null
+  wrestling: number | null
+  jiujitsu: number | null
+  defQueda: number | null
+  defPe: number | null
 }
 
+// Fotos do Wikimedia Commons: a licenca exige mostrar autor, licenca e origem.
+export type Photo = {
+  src: string
+  author: string
+  license: string
+  licenseUrl: string | null
+  source: string
+}
+
+export type PastFight = {
+  date: string
+  event: string
+  opponent: string
+  result: 'V' | 'D' | 'E' | 'NC'
+  method: string | null
+}
+
+// null = a fonte nao tem o dado. A tela mostra "—", nunca um valor inventado.
 export type Fighter = {
   id: string
   name: string
-  nickname?: string
-  division: string
-  country: string
-  wins: number
-  losses: number
-  heightCm: number
-  reachCm: number
-  weightKg: number
-  age: number
+  nickname: string | null
+  division: string | null
+  country: string | null
+  photo: Photo | null
+  record: string
+  heightCm: number | null
+  reachCm: number | null
+  weightKg: number | null
+  age: number | null
   elo: number
-  winStreak: number
-  strikeAccuracy: number
-  takedownAccuracy: number
+  streak: number
+  strikeAccuracy: number | null
+  takedownAccuracy: number | null
   titleFights: number
-  monthsInactive: number
+  active: boolean
+  lastFights: PastFight[]
   style: StyleProfile
 }
 
 // Projecao leve usada nas listas/seletores.
-export type FighterLight = {
-  id: string
-  name: string
-  division: string
-  record: string
-  country: string
-  elo: number
-}
+export type FighterLight = Pick<Fighter, 'id' | 'name' | 'division' | 'record' | 'country' | 'elo'>
 
 export const STYLE_AXES: { key: keyof StyleProfile; label: string }[] = [
   { key: 'volume', label: 'Volume' },
@@ -67,17 +79,19 @@ const DIVISION_PT: Record<string, string> = {
   "Women's Featherweight": 'Peso-pena feminino',
 }
 
-export function divisionLabel(category: string): string {
-  return DIVISION_PT[category] ?? category
+export function divisionLabel(category: string | null): string | null {
+  return category && (DIVISION_PT[category] ?? category)
+}
+
+export function show(value: string | number | null, unit = ''): string {
+  if (value === null) return '—'
+  const text = typeof value === 'number' ? value.toLocaleString('pt-BR', { maximumFractionDigits: 0 }) : value
+  return text + unit
 }
 
 export function initials(name: string) {
   const parts = name.split(' ').filter(Boolean)
   return ((parts[0]?.[0] ?? '') + (parts[parts.length - 1]?.[0] ?? '')).toUpperCase()
-}
-
-export function formatRecord(f: { wins: number; losses: number }) {
-  return `${f.wins}-${f.losses}`
 }
 
 const STYLE_FROM_SUBJECT: Record<string, keyof StyleProfile> = {
@@ -89,54 +103,64 @@ const STYLE_FROM_SUBJECT: Record<string, keyof StyleProfile> = {
   'Def. em Pé': 'defPe',
 }
 
-type RadarPoint = { subject: string; A: number; fullMark: number }
+type RadarPoint = { subject: string; A: number | null; fullMark: number }
 
 function toStyle(radar: RadarPoint[]): StyleProfile {
-  const style: StyleProfile = { volume: 0, finalizacao: 0, wrestling: 0, jiujitsu: 0, defQueda: 0, defPe: 0 }
+  const style: StyleProfile = {
+    volume: null, finalizacao: null, wrestling: null, jiujitsu: null, defQueda: null, defPe: null,
+  }
   for (const p of radar ?? []) {
     const key = STYLE_FROM_SUBJECT[p.subject]
-    if (key) style[key] = Math.round((p.A / (p.fullMark || 150)) * 100)
+    if (key && p.A !== null) style[key] = Math.round((p.A / (p.fullMark || 150)) * 100)
   }
   return style
 }
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 function adapt(d: any): Fighter {
-  const [wins, losses] = String(d.record ?? '0-0').split('-').map((n: string) => parseInt(n, 10) || 0)
   return {
     id: d.id,
     name: d.name,
+    nickname: d.nickname ?? null,
     division: divisionLabel(d.category),
-    country: d.country,
-    wins,
-    losses,
+    country: d.country ?? null,
+    photo: d.photo?.local ? { ...d.photo, src: d.photo.local } : null,
+    record: d.record,
     heightCm: d.heightCm,
     reachCm: d.reachCm,
     weightKg: d.weightKg,
     age: d.age,
     elo: d.elo,
-    winStreak: Math.max(0, d.streak ?? 0),
-    strikeAccuracy: d.stats?.striking ?? 0,
-    takedownAccuracy: d.stats?.takedown ?? 0,
+    streak: d.streak,
+    strikeAccuracy: d.stats?.striking ?? null,
+    takedownAccuracy: d.stats?.takedown ?? null,
     titleFights: d.stats?.titleFights ?? 0,
-    monthsInactive: Math.round((d.daysInactive ?? 0) / 30),
+    active: d.active,
+    lastFights: d.lastFights ?? [],
     style: toStyle(d.radar),
   }
 }
 
-export async function listFighters(search = '', limit = 300): Promise<FighterLight[]> {
+export async function listFighters({ search = '', activeOnly = true, limit = 5000 } = {}): Promise<{
+  total: number
+  items: FighterLight[]
+}> {
   const qs = new URLSearchParams({ search, limit: String(limit) })
-  const res = await fetch(`/api/fighters?${qs.toString()}`)
+  if (activeOnly) qs.set('active', 'true')
+  const res = await fetch(`/api/fighters?${qs}`)
   if (!res.ok) throw new Error('Falha ao listar lutadores')
   const data = await res.json()
-  return (data.items ?? []).map((it: any) => ({
-    id: it.id,
-    name: it.name,
-    division: divisionLabel(it.category),
-    record: it.record,
-    country: it.country,
-    elo: it.elo,
-  }))
+  return {
+    total: data.total,
+    items: data.items.map((it: any) => ({
+      id: it.id,
+      name: it.name,
+      division: divisionLabel(it.category),
+      record: it.record,
+      country: it.country,
+      elo: it.elo,
+    })),
+  }
 }
 
 export async function getFighter(id: string): Promise<Fighter> {

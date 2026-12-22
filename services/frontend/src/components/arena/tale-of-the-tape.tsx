@@ -1,5 +1,5 @@
-import { FighterAvatar } from '@/components/fighter-avatar'
-import type { Fighter } from '@/lib/fighters'
+import { FighterAvatar, PhotoCredit } from '@/components/fighter-avatar'
+import { show, type Fighter } from '@/lib/fighters'
 import type { PredictionMode } from '@/lib/predict'
 import { cn } from '@/lib/utils'
 
@@ -11,20 +11,24 @@ type Row = {
   physical?: boolean
 }
 
-function compare(a: number, b: number, higherIsBetter = true): 'red' | 'blue' | null {
-  if (a === b) return null
-  return (a > b) === higherIsBetter ? 'red' : 'blue'
+function compare(a: number | null, b: number | null, higherIsBetter = true): 'red' | 'blue' | null {
+  if (a === null || b === null || a === b) return null
+  return a > b === higherIsBetter ? 'red' : 'blue'
+}
+
+function streak(n: number) {
+  return n === 0 ? '—' : `${Math.abs(n)} ${n > 0 ? 'V' : 'D'}`
 }
 
 export function TaleOfTheTape({ red, blue, mode }: { red: Fighter; blue: Fighter; mode: PredictionMode }) {
   const rows: Row[] = [
-    { label: 'Cartel', red: `${red.wins}-${red.losses}`, blue: `${blue.wins}-${blue.losses}`, better: compare(red.wins / (red.wins + red.losses), blue.wins / (blue.wins + blue.losses)) },
-    { label: 'Altura', red: `${red.heightCm} cm`, blue: `${blue.heightCm} cm`, physical: true },
-    { label: 'Envergadura', red: `${red.reachCm} cm`, blue: `${blue.reachCm} cm`, better: compare(red.reachCm, blue.reachCm), physical: true },
-    { label: 'Peso', red: `${red.weightKg} kg`, blue: `${blue.weightKg} kg`, physical: true },
-    { label: 'Idade', red: `${red.age}`, blue: `${blue.age}`, better: compare(red.age, blue.age, false) },
-    { label: 'Rating', red: `${red.elo}`, blue: `${blue.elo}`, better: compare(red.elo, blue.elo) },
-    { label: 'Sequência', red: `${red.winStreak} V`, blue: `${blue.winStreak} V`, better: compare(red.winStreak, blue.winStreak) },
+    { label: 'Cartel', red: red.record, blue: blue.record },
+    { label: 'Altura', red: show(red.heightCm, ' cm'), blue: show(blue.heightCm, ' cm'), physical: true },
+    { label: 'Envergadura', red: show(red.reachCm, ' cm'), blue: show(blue.reachCm, ' cm'), better: compare(red.reachCm, blue.reachCm), physical: true },
+    { label: 'Peso', red: show(red.weightKg, ' kg'), blue: show(blue.weightKg, ' kg'), physical: true },
+    { label: 'Idade', red: show(red.age), blue: show(blue.age), better: compare(red.age, blue.age, false) },
+    { label: 'Rating', red: `${Math.round(red.elo)}`, blue: `${Math.round(blue.elo)}`, better: compare(red.elo, blue.elo) },
+    { label: 'Sequência', red: streak(red.streak), blue: streak(blue.streak), better: compare(red.streak, blue.streak) },
   ]
 
   return (
@@ -83,10 +87,11 @@ export function TaleOfTheTape({ red, blue, mode }: { red: Fighter; blue: Fighter
 function FighterCard({ fighter, corner, className }: { fighter: Fighter; corner: 'red' | 'blue'; className?: string }) {
   return (
     <div className={cn('flex flex-col gap-3', corner === 'blue' && 'items-end text-right', className)}>
-      <FighterAvatar name={fighter.name} corner={corner} className="w-24 text-sm md:w-full md:text-lg" />
+      <FighterAvatar name={fighter.name} photo={fighter.photo} corner={corner} className="w-24 text-sm md:w-full md:text-lg" />
       <div>
         <p className="font-display text-xl font-bold uppercase leading-tight">{fighter.name}</p>
-        <p className="text-sm text-muted-foreground">{fighter.country}</p>
+        <p className="text-sm text-muted-foreground">{fighter.country ?? fighter.division}</p>
+        <PhotoCredit photo={fighter.photo} className="mt-1" />
       </div>
     </div>
   )
