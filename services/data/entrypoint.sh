@@ -1,8 +1,7 @@
 #!/bin/sh
 set -e
 
-# Gera a migração inicial (idempotente) e aplica no Postgres, aguardando o banco subir.
-python manage.py makemigrations catalog --noinput
+# Aplica as migrações versionadas, aguardando o banco subir.
 until python manage.py migrate --noinput; do
   echo "Banco indisponivel, aguardando..."
   sleep 3

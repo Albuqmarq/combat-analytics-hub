@@ -2,47 +2,47 @@ import json
 import os
 
 from django.core.management.base import BaseCommand
+from django.db import transaction
 
+from catalog.fields import JSON_TO_MODEL
 from catalog.models import Fighter
 
 
 class Command(BaseCommand):
-    help = "Carrega o catálogo de lutadores de um arquivo JSON para o banco (upsert por id)."
+    help = "Atualiza o banco com o catálogo em JSON, preservando o que foi corrigido no Admin."
 
     def add_arguments(self, parser):
-        parser.add_argument(
-            "--path",
-            default=os.getenv("CATALOG_JSON", "/seed/fighters.json"),
-            help="Caminho do JSON gerado pelo MLOps (build_catalog).",
-        )
+        parser.add_argument("--path", default=os.getenv("CATALOG_JSON", "/seed/fighters.json"))
 
     def handle(self, *args, **opts):
-        path = opts["path"]
-        if not os.path.exists(path):
-            self.stderr.write(self.style.WARNING(f"JSON nao encontrado em {path}; nada carregado."))
+        if not os.path.exists(opts["path"]):
+            self.stderr.write(self.style.WARNING(f"JSON nao encontrado em {opts['path']}; nada carregado."))
+            return
+        with open(opts["path"], encoding="utf-8") as fh:
+            data = json.load(fh)
+        if not data:
+            self.stderr.write(self.style.WARNING("Catalogo vazio; banco mantido como esta."))
             return
 
-        with open(path, encoding="utf-8") as fh:
-            data = json.load(fh)
-
-        objs = [
-            Fighter(
-                id=d["id"], name=d["name"], category=d.get("category", ""),
-                record=d.get("record", ""), country=d.get("country", ""), flag=d.get("flag", ""),
-                age=d.get("age", 0), height_cm=d.get("heightCm", 0), reach_cm=d.get("reachCm", 0),
-                weight_kg=d.get("weightKg", 0), stance=d.get("stance", "Orthodox"),
-                elo=d.get("elo", 1500), days_inactive=d.get("daysInactive", 0),
-                streak=d.get("streak", 0), num_fights=d.get("numFights", 0),
-                win_rate=d.get("winRate", 0), finish_rate=d.get("finishRate", 0),
-                striking_landed=d.get("strikingLanded", 0), takedown_success=d.get("takedownSuccess", 0),
-                knockdown_rate=d.get("knockdownRate", 0), ctrl_seconds=d.get("ctrlSeconds", 0),
-                sub_att=d.get("subAtt", 0), td_atmp=d.get("tdAtmp", 0),
-                stats=d.get("stats", {}), radar=d.get("radar", []),
-            )
-            for d in data
-        ]
-
-        # Recarrega o catálogo do zero (idempotente).
-        Fighter.objects.all().delete()
-        Fighter.objects.bulk_create(objs, batch_size=500)
-        self.stdout.write(self.style.SUCCESS(f"Carregados {len(objs)} lutadores no banco."))
+        columns = [c for c in JSON_TO_MODEL.values() if c != "id"]
+        with transaction.atomic():
+            current = Fighter.objects.in_bulk()
+            create, update = [], []
+            for item in data:
+                values = {column: item[key] for key, column in JSON_TO_MODEL.items() if key in item}
+                fighter = current.get(item["id"])
+                if fighter is None:
+                    create.append(Fighter(**values))
+                    continue
+                for column, value in values.items():
+                    if column not in fighter.manual_fields:
+                        setattr(fighter, column, value)
+                update.append(fighter)
+            Fighter.objects.bulk_create(create, batch_size=500)
+            Fighter.objects.bulk_update(update, columns, batch_size=200)
+            # Quem saiu do catálogo é removido, a não ser que alguém o tenha corrigido à mão.
+            stale = Fighter.objects.exclude(id__in=[d["id"] for d in data]).filter(manual_fields=[])
+            removed, _ = stale.delete()
+        self.stdout.write(self.style.SUCCESS(
+            f"Catalogo: {len(create)} novos, {len(update)} atualizados, {removed} removidos."
+        ))

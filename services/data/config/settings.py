@@ -60,6 +60,10 @@ DATABASES = {
     }
 }
 
+# Testes sem Postgres (CI).
+if os.getenv("DJANGO_SQLITE"):
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
+
 AUTH_PASSWORD_VALIDATORS = []
 
 LANGUAGE_CODE = "pt-br"
