@@ -1,5 +1,9 @@
+import numpy as np
 import pandas as pd
-from app.pipeline.feature_engineering import calculate_deltas, symmetrize_data, ROLLING_STATS
+from app.pipeline.feature_engineering import (
+    ROLLING_STATS, build_temporal_features, calculate_deltas, fighter_state, mirror_features, symmetrize_data,
+)
+from app.pipeline.train_model import symmetric_proba
 
 
 def _enriched_row():
@@ -55,3 +59,46 @@ def test_symmetrize_data():
     assert inv["r_age_over35"] == 0            # flags de idade trocadas
     assert inv["b_age_over35"] == 1
     assert inv["stance_matchup"] == -1         # matchup de base negado
+
+
+def _fight(n, date, status="win", winner="x", landed=10):
+    row = {"fight_id": f"f{n}", "event_date": date, "r_fighter_id": "x", "b_fighter_id": "y",
+           "winner_id": winner if status == "win" else None, "result_status": status, "method": "KO/TKO"}
+    for c in "rb":
+        row.update({f"{c}_total_{s}": landed for s in ROLLING_STATS}, **{f"{c}_total_total_str_atmp": landed * 2})
+    return row
+
+
+def test_estado_inclui_a_ultima_luta_e_empate_nao_e_derrota():
+    df = pd.DataFrame([_fight(1, "2020-01-01"), _fight(2, "2020-06-01", status="draw")])
+    enriched, history, elos = build_temporal_features(df, return_history=True)
+    # Antes da 2a luta: uma vitoria. Nada do que acontece nela pode aparecer aqui.
+    assert enriched.loc[1, "r_streak"] == 1 and enriched.loc[1, "r_num_fights"] == 1
+    state = fighter_state(history["x"], elos["x"], pd.Timestamp("2021-01-01"))
+    assert state["num_fights"] == 2 and state["win_rate_5"] == 1.0
+    assert elos["x"] > 1500 > elos["y"]
+
+
+def test_luta_sem_registro_nao_conta_como_zero_golpes():
+    df = pd.DataFrame([_fight(1, "2020-01-01", landed=0), _fight(2, "2020-06-01", landed=30)])
+    _, history, elos = build_temporal_features(df, return_history=True)
+    assert fighter_state(history["x"], elos["x"], pd.Timestamp("2021-01-01"))["roll_sig_landed"] == 30
+
+
+def test_medida_desconhecida_vira_nan():
+    row = _enriched_row()
+    row["b_dob"] = pd.NaT
+    row["b_reach_inches"] = np.nan
+    out = calculate_deltas(row).iloc[0]
+    assert np.isnan(out["delta_age"]) and np.isnan(out["b_age_over35"]) and np.isnan(out["delta_reach"])
+    assert out["r_age_over35"] == 0
+
+
+def test_previsao_nao_depende_do_lado():
+    class Biased:
+        def predict_proba(self, X):
+            p = 1 / (1 + np.exp(-(0.3 + X["delta_elo"].to_numpy() / 100)))
+            return np.column_stack([1 - p, p])
+
+    X = calculate_deltas(_enriched_row()).drop(columns=["fight_id", "winner", "event_date"])
+    assert np.isclose(symmetric_proba(Biased(), X)[0], 1 - symmetric_proba(Biased(), mirror_features(X))[0])

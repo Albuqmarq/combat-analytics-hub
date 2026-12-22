@@ -1,173 +1,213 @@
-"""Gera o catalogo de lutadores servido pelo Gateway (services/gateway/app/data/fighters.json)
-a partir do master.csv, reaproveitando o mesmo pipeline temporal usado no treino.
+"""Gera o catalogo de atletas (fighters.json) e os ultimos eventos (events.json).
 
-Cada atleta recebe o seu estado REAL mais recente (Elo, cartel, medias moveis, etc.),
-na mesma escala das features do modelo. Rode este passo sempre que o master.csv for
-atualizado (ex.: apos um novo conector de dados) para refrescar o catalogo:
+Tudo vem do master.csv (UFC Stats) e do enriquecimento do Wikidata. Dado que a fonte nao
+tem sai como null: nenhum valor padrao e colocado no lugar.
 
     python -m app.pipeline.build_catalog
 """
 import json
 import logging
+import math
+import os
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from app.pipeline.feature_engineering import build_temporal_features, parse_height, ROLLING_STATS
+from app.pipeline.feature_engineering import ROLLING_STATS, build_temporal_features, fighter_state, parse_height
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
-# Apenas atletas com um minimo de lutas (evita perfis com stats instaveis/ruidosos).
+BASE = Path(__file__).resolve().parents[2]
+ENRICHMENT = BASE / "data" / "enrichment" / "athletes.json"
+# Com menos lutas que isto, so entra quem esta em atividade.
 MIN_FIGHTS = 3
+ACTIVE_DAYS = 730
+RECENT_FIGHTS = 5
+RECENT_EVENTS = 10
 
-WEIGHT_MAP = {
-    "Strawweight": 115, "Flyweight": 125, "Bantamweight": 135, "Featherweight": 145,
-    "Lightweight": 155, "Welterweight": 170, "Middleweight": 185, "Light Heavyweight": 205,
-    "Heavyweight": 265, "Women's Strawweight": 115, "Women's Flyweight": 125,
-    "Women's Bantamweight": 135, "Women's Featherweight": 145,
+DIVISIONS = {
+    "Strawweight", "Flyweight", "Bantamweight", "Featherweight", "Lightweight", "Welterweight",
+    "Middleweight", "Light Heavyweight", "Heavyweight", "Women's Strawweight",
+    "Women's Flyweight", "Women's Bantamweight", "Women's Featherweight",
 }
 
-# Nacionalidade e informacao publica (nao vem do modelo); conhecida para os mais populares.
-NATION = {
-    "Jon Jones": ("EUA", "🇺🇸"), "Islam Makhachev": ("Rússia", "🇷🇺"), "Alex Pereira": ("Brasil", "🇧🇷"),
-    "Israel Adesanya": ("Nigéria", "🇳🇬"), "Alexander Volkanovski": ("Austrália", "🇦🇺"),
-    "Max Holloway": ("EUA", "🇺🇸"), "Charles Oliveira": ("Brasil", "🇧🇷"), "Dustin Poirier": ("EUA", "🇺🇸"),
-    "Conor McGregor": ("Irlanda", "🇮🇪"), "Khabib Nurmagomedov": ("Rússia", "🇷🇺"),
-    "Kamaru Usman": ("Nigéria", "🇳🇬"), "Leon Edwards": ("Reino Unido", "🇬🇧"), "Sean O'Malley": ("EUA", "🇺🇸"),
-    "Tom Aspinall": ("Reino Unido", "🇬🇧"), "Ciryl Gane": ("França", "🇫🇷"), "Justin Gaethje": ("EUA", "🇺🇸"),
-    "Robert Whittaker": ("Austrália", "🇦🇺"), "Dricus Du Plessis": ("África do Sul", "🇿🇦"),
-    "Georges St-Pierre": ("Canadá", "🇨🇦"), "Stipe Miocic": ("EUA", "🇺🇸"), "Amanda Nunes": ("Brasil", "🇧🇷"),
-    "Valentina Shevchenko": ("Quirguistão", "🇰🇬"), "Zhang Weili": ("China", "🇨🇳"),
-    "Merab Dvalishvili": ("Geórgia", "🇬🇪"), "Ilia Topuria": ("Espanha", "🇪🇸"),
-}
-NEUTRAL = ("Internacional", "🥊")
 
-CAREER = ["slpm", "str_acc", "sapm", "str_def", "td_avg", "td_acc", "td_def", "sub_avg"]
+def catalog_dir() -> Path:
+    return Path(os.getenv("CATALOG_DIR") or BASE.parent / "gateway" / "app" / "data")
 
 
-def _cap(v, mx=150):
+def _val(value, digits=None):
+    """Numero/texto pronto para JSON; NaN, NaT e vazio viram None."""
+    if value is None or (not isinstance(value, str) and pd.isna(value)):
+        return None
+    if isinstance(value, str):
+        return value.strip() or None
+    return round(float(value), digits) if digits is not None else value
+
+
+def _scale(value, factor):
+    return None if value is None or math.isnan(value) else int(min(150, round(value * factor)))
+
+
+def _slug(name):
+    return "".join(ch for ch in name.lower().strip().replace(" ", "-") if ch.isalnum() or ch == "-")
+
+
+CAREER_STATS = ("sig_landed", "sig_atmp", "td_success", "td_atmp", "sub_att")
+
+
+def _fights_by_athlete(df):
+    """{atleta: lutas em ordem de data}, com o que ele fez e o que sofreu em cada uma."""
+    fights = {}
+    for row in df.sort_values("event_date", kind="stable").to_dict("records"):
+        seconds = _duration(row)
+        attempts = [row[f"{c}_total_total_str_atmp"] for c in "rb"]
+        measured = seconds is not None and np.nansum(attempts) > 0
+        for c, o in (("r", "b"), ("b", "r")):
+            fight = {
+                "name": row[f"{c}_fighter_name"], "nick": row[f"{c}_fighter_nick_name"],
+                "opponent": row[f"{o}_fighter_name"], "height": row[f"{c}_height"],
+                "weight": row[f"{c}_weight_lbs"], "reach": row[f"{c}_reach_inches"],
+                "stance": row[f"{c}_stance"], "dob": row[f"{c}_dob"], "division": row["weight_class"],
+                "title": row["title_fight"], "date": row["event_date"], "event": row["event_name"],
+                "method": row["method"], "result": _result(row, c), "seconds": seconds if measured else None,
+            }
+            if measured:
+                for stat in CAREER_STATS:
+                    fight[stat], fight[f"opp_{stat}"] = row[f"{c}_total_{stat}"], row[f"{o}_total_{stat}"]
+            fights.setdefault(row[f"{c}_fighter_id"], []).append(fight)
+    return fights
+
+
+def _duration(row):
+    """Duracao real da luta em segundos, somando os rounds completos antes do ultimo."""
     try:
-        return int(max(0, min(mx, round(v))))
-    except (ValueError, TypeError):
-        return 0
+        minutes, seconds = str(row["finish_time"]).split(":")
+        rounds = [int(m) for m in str(row["time_format"]).split("(")[1].split(")")[0].split("-")]
+        return sum(rounds[: int(row["finish_round"]) - 1]) * 60 + int(minutes) * 60 + int(seconds)
+    except (ValueError, IndexError):
+        return None
+
+
+def _ratio(a, b):
+    return a / b if b else np.nan
+
+
+def _career(fights):
+    """Medias de carreira calculadas das proprias lutas registradas."""
+    measured = [f for f in fights if f["seconds"]]
+    if not measured:
+        return {}
+    minutes = sum(f["seconds"] for f in measured) / 60
+    total = {k: float(np.nansum([f[k] for f in measured])) for s in CAREER_STATS for k in (s, f"opp_{s}")}
+    return {
+        "slpm": total["sig_landed"] / minutes,
+        "str_acc": 100 * _ratio(total["sig_landed"], total["sig_atmp"]),
+        "str_def": 100 * (1 - _ratio(total["opp_sig_landed"], total["opp_sig_atmp"])),
+        "td_avg": 15 * total["td_success"] / minutes,
+        "td_acc": 100 * _ratio(total["td_success"], total["td_atmp"]),
+        "td_def": 100 * (1 - _ratio(total["opp_td_success"], total["opp_td_atmp"])),
+        "sub_avg": 15 * total["sub_att"] / minutes,
+    }
+
+
+def _result(row, corner):
+    if row["result_status"] != "win":
+        return "E" if row["result_status"] == "draw" else "NC"
+    return "V" if row["winner_id"] == row[f"{corner}_fighter_id"] else "D"
 
 
 def build_catalog():
-    base_dir = Path(__file__).resolve().parents[2]          # services/mlops
-    repo_root = Path(__file__).resolve().parents[4]          # raiz do repo
-    input_path = base_dir / "data" / "raw" / "master.csv"
-    out_path = repo_root / "services" / "gateway" / "app" / "data" / "fighters.json"
+    df = pd.read_csv(BASE / "data" / "raw" / "master.csv", low_memory=False)
+    _, history, elos = build_temporal_features(df, return_history=True)
+    df["event_date"] = pd.to_datetime(df["event_date"], errors="coerce")
+    athletes = _fights_by_athlete(df.dropna(subset=["event_date"]))
+    today = pd.Timestamp.now().normalize()
+    extra = json.loads(ENRICHMENT.read_text(encoding="utf-8")) if ENRICHMENT.exists() else {}
 
-    if not input_path.exists():
-        logger.error(f"master.csv nao encontrado em {input_path}")
-        return
-
-    logger.info("Carregando e enriquecendo o dataset (features temporais)...")
-    df = pd.read_csv(input_path, low_memory=False)
-    enr = build_temporal_features(df)
-    enr["event_date"] = pd.to_datetime(enr["event_date"], errors="coerce")
-
-    # Tabela "long": uma linha por (lutador, luta) com o estado PRE-luta.
-    rows = []
-    for corner in ("r", "b"):
-        data = {
-            "name": enr[f"{corner}_fighter_name"], "date": enr["event_date"],
-            "elo": enr[f"{corner}_elo"], "days_inactive": enr[f"{corner}_days_inactive"],
-            "streak": enr[f"{corner}_streak"], "win_rate": enr[f"{corner}_win_rate_5"],
-            "finish_rate": enr[f"{corner}_finish_rate"], "num_fights": enr[f"{corner}_num_fights"],
-            "height": enr[f"{corner}_height"], "reach_in": enr[f"{corner}_reach_inches"],
-            "dob": enr[f"{corner}_dob"], "stance": enr[f"{corner}_stance"],
-            "weight_class": enr["weight_class"], "title": enr["title_fight"],
-            "won": (enr["winner_id"] == enr[f"{corner}_fighter_id"]).astype(int),
-        }
-        for s in ROLLING_STATS:
-            data[f"roll_{s}"] = enr[f"{corner}_roll_{s}"]
-        for s in CAREER:
-            data[s] = pd.to_numeric(enr[f"{corner}_{s}"], errors="coerce")
-        rows.append(pd.DataFrame(data))
-
-    long = pd.concat(rows, ignore_index=True).dropna(subset=["date", "name"])
-    ref_date = long["date"].max()
-    counts = long["name"].value_counts()
-    wanted = [n for n in counts.index if counts[n] >= MIN_FIGHTS]
-
-    seen = set()
-
-    def slug(name):
-        base = "".join(ch for ch in name.lower().strip().replace(" ", "-") if ch.isalnum() or ch == "-") or "lutador"
-        s, i = base, 2
-        while s in seen:
-            s, i = f"{base}-{i}", i + 1
-        seen.add(s)
-        return s
+    groups = {
+        fid: fights for fid, fights in athletes.items()
+        if len(fights) >= MIN_FIGHTS or (today - fights[-1]["date"]).days <= ACTIVE_DAYS
+    }
+    names = {fid: fights[-1]["name"] for fid, fights in groups.items()}
+    slugs = {fid: _slug(n) for fid, n in names.items()}
+    # Homonimos: todos levam um pedaco do ID do UFC Stats, para o endereco nunca mudar de dono.
+    repeated = {s for s, n in Counter(slugs.values()).items() if n > 1}
 
     out = []
-    for name in wanted:
-        g = long[long["name"] == name].sort_values("date")
-        last = g.iloc[-1]
-        wins, losses = int(g["won"].sum()), int((g["won"] == 0).sum())
-        dob = pd.to_datetime(last["dob"], errors="coerce")
-        age = int((ref_date - dob).days / 365.25) if pd.notna(dob) else 30
-        h, r = parse_height(last["height"]), last["reach_in"]
-        wc = last["weight_class"] if isinstance(last["weight_class"], str) else "Lightweight"
+    for fid, fights in groups.items():
+        state, career = fighter_state(history[fid], elos.get(fid, 1500.0), today), _career(fights)
 
-        def cs(k, dflt=0.0):
-            v = last[k]
-            return float(v) if pd.notna(v) else dflt
+        def known(field):
+            """Valor mais recente que a fonte informou."""
+            return next((f[field] for f in reversed(fights) if _val(f[field]) is not None), None)
 
-        slpm, tdavg, subavg = cs("slpm"), cs("td_avg"), cs("sub_avg")
-        strdef, tddef = cs("str_def"), cs("td_def")
-        finish = cs("finish_rate")
-        country, flag = NATION.get(name, NEUTRAL)
+        height, reach, weight = parse_height(known("height")), known("reach"), known("weight")
+        dob = pd.to_datetime(known("dob"), errors="coerce")
+        divisions = [f["division"] for f in fights if f["division"] in DIVISIONS]
+        wins, losses, draws = (sum(f["result"] == r for f in fights) for r in "VDE")
+        info = extra.get(fid, {})
+        finish = state["finish_rate"]
+        slug = slugs[fid]
 
         out.append({
-            "id": slug(name), "name": name, "category": wc, "record": f"{wins}-{losses}",
-            "country": country, "flag": flag,
-            "age": age,
-            "heightCm": int(h) if (h == h and h) else 180,
-            "reachCm": int(round(float(r) * 2.54)) if pd.notna(r) else 183,
-            "weightKg": int(round(WEIGHT_MAP.get(wc, 155) * 0.4536)),
-            "stance": last["stance"] if isinstance(last["stance"], str) else "Orthodox",
-            "elo": int(round(float(last["elo"]))),
-            "daysInactive": int((ref_date - last["date"]).days),
-            "streak": int(last["streak"]), "numFights": int(last["num_fights"]),
-            "winRate": round(float(last["win_rate"]), 3), "finishRate": round(finish, 3),
-            "strikingLanded": round(float(last["roll_sig_landed"]), 1),
-            "takedownSuccess": round(float(last["roll_td_success"]), 2),
-            "knockdownRate": round(float(last["roll_kd"]), 3),
-            "ctrlSeconds": round(float(last["roll_ctrl_seconds"]), 1),
-            "subAtt": round(float(last["roll_sub_att"]), 2),
-            "tdAtmp": round(float(last["roll_td_atmp"]), 2),
-            # Cards de face (stats oficiais de carreira, ja em 0-100).
-            "stats": {"striking": _cap(cs("str_acc"), 100), "takedown": _cap(cs("td_acc"), 100),
-                      "titleFights": int(g["title"].fillna(False).astype(bool).sum())},
-            # Radar de estilo (proxies reais escalados para 0-150). Sem "Cardio" (era so nº de lutas);
-            # agora inclui as duas defesas reais do dataset (striking e queda).
+            "id": f"{slug}-{fid[:6]}" if slug in repeated else slug, "ufcStatsId": fid,
+            "name": names[fid], "nickname": _val(known("nick")),
+            "category": divisions[-1] if divisions else None,
+            "record": f"{wins}-{losses}" + (f"-{draws}" if draws else ""),
+            "country": info.get("country"), "flag": info.get("flag"), "photo": info.get("photo"),
+            "birthDate": str(dob.date()) if pd.notna(dob) else None,
+            "heightCm": _val(height, 1), "stance": _val(known("stance")),
+            "reachCm": None if reach is None else round(reach * 2.54, 1),
+            "weightKg": None if weight is None else round(weight * 0.45359237, 1),
+            "lastFightDate": str(fights[-1]["date"].date()),
+            "elo": round(state["elo"], 1), "streak": state["streak"], "numFights": state["num_fights"],
+            "winRate": _val(state["win_rate_5"], 4), "finishRate": _val(finish, 4),
+            # As mesmas medias moveis usadas no treino, sem arredondar para exibicao.
+            "rolling": {s: _val(state[f"roll_{s}"], 4) for s in ROLLING_STATS},
+            "stats": {
+                "striking": _val(career.get("str_acc"), 0), "takedown": _val(career.get("td_acc"), 0),
+                "titleFights": int(sum(f["title"] == 1 for f in fights)),
+            },
             "radar": [
-                {"subject": "Volume", "A": _cap(slpm * 20), "fullMark": 150},        # golpes conectados/min
-                {"subject": "Finalização", "A": _cap(finish * 150), "fullMark": 150},
-                {"subject": "Wrestling", "A": _cap(tdavg * 28), "fullMark": 150},     # quedas/15min
-                {"subject": "Jiu-Jitsu", "A": _cap(subavg * 70), "fullMark": 150},    # tent. subs/15min
-                {"subject": "Def. Queda", "A": _cap(tddef / 100 * 150), "fullMark": 150},
-                {"subject": "Def. em Pé", "A": _cap(strdef / 100 * 150), "fullMark": 150},
+                {"subject": label, "A": _scale(value, factor), "fullMark": 150}
+                for label, value, factor in (
+                    ("Volume", career.get("slpm"), 20), ("Finalização", finish, 150),
+                    ("Wrestling", career.get("td_avg"), 28), ("Jiu-Jitsu", career.get("sub_avg"), 70),
+                    ("Def. Queda", career.get("td_def"), 1.5), ("Def. em Pé", career.get("str_def"), 1.5),
+                )
+            ],
+            "lastFights": [
+                {"date": str(f["date"].date()), "event": f["event"], "opponent": f["opponent"],
+                 "result": f["result"], "method": _val(f["method"])}
+                for f in reversed(fights[-RECENT_FIGHTS:])
             ],
         })
 
     out.sort(key=lambda x: -x["elo"])
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
-    logger.info(f"Catalogo gerado: {len(out)} atletas (>= {MIN_FIGHTS} lutas) -> {out_path}")
+    events = df.groupby("event_id").agg(
+        name=("event_name", "first"), date=("event_date", "first"),
+        location=("event_location", "first"), fights=("fight_id", "count"),
+    ).sort_values("date", ascending=False).head(RECENT_EVENTS).reset_index()
+    events = [
+        {"id": e.event_id, "name": e.name, "date": str(e.date.date()), "location": _val(e.location), "fights": int(e.fights)}
+        for e in events.itertuples(index=False)
+    ]
 
-    # Publica uma copia das metricas do modelo para o Gateway servir na landing page.
-    metrics_src = base_dir / "models" / "metrics.json"
-    if metrics_src.exists():
-        (out_path.parent / "model_metrics.json").write_text(
-            metrics_src.read_text(encoding="utf-8"), encoding="utf-8"
-        )
-        logger.info("Metricas do modelo publicadas para o Gateway.")
+    target = catalog_dir()
+    target.mkdir(parents=True, exist_ok=True)
+    # allow_nan=False: um NaN esquecido quebra aqui, e nao no navegador.
+    (target / "fighters.json").write_text(json.dumps(out, ensure_ascii=False, allow_nan=False), encoding="utf-8")
+    (target / "events.json").write_text(json.dumps(events, ensure_ascii=False, indent=1), encoding="utf-8")
+    metrics = BASE / "models" / "metrics.json"
+    if metrics.exists():
+        (target / "model_metrics.json").write_text(metrics.read_text(encoding="utf-8"), encoding="utf-8")
+    logger.info(f"Catalogo: {len(out)} atletas, ultima luta em {out and max(f['lastFightDate'] for f in out)}")
+    return out
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
     build_catalog()
