@@ -9,8 +9,8 @@ services:
       - INFERENCE_URL=http://inference:8001
       - MLOPS_URL=http://mlops:8002
       # Segredos vem do arquivo .env (veja .env.example). Nunca versionar valores reais.
-      - INTERNAL_API_KEY=${INTERNAL_API_KEY}
-      - ADMIN_API_KEY=${ADMIN_API_KEY}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:?defina INTERNAL_API_KEY no arquivo .env}
+      - ADMIN_API_KEY=${ADMIN_API_KEY:?defina ADMIN_API_KEY no arquivo .env}
       - ALLOWED_ORIGINS=${ALLOWED_ORIGINS:-http://localhost:3000}
       # O catalogo de atletas vem do servico de dados (Django). Fallback: JSON local.
       - DATA_URL=http://data:8003
@@ -34,7 +34,7 @@ services:
     ports:
       - "8001:8001"
     environment:
-      - INTERNAL_API_KEY=${INTERNAL_API_KEY}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:?defina INTERNAL_API_KEY no arquivo .env}
       # Diretorio de onde a inferencia carrega os artefatos do modelo.
       # Compartilhado com o MLOps para que o modelo treinado esteja disponivel.
       - MODELS_DIR=/app/artifacts
@@ -51,7 +51,7 @@ services:
     ports:
       - "8002:8002"
     environment:
-      - INTERNAL_API_KEY=${INTERNAL_API_KEY}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:?defina INTERNAL_API_KEY no arquivo .env}
       - INFERENCE_URL=http://inference:8001
       - DATA_URL=http://data:8003
       # Onde a esteira publica o catalogo (lido pelo Django e pelo gateway).
@@ -72,18 +72,18 @@ services:
     ports:
       - "8003:8003"
     environment:
-      - INTERNAL_API_KEY=${INTERNAL_API_KEY}
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:?defina INTERNAL_API_KEY no arquivo .env}
       - POSTGRES_HOST=db
       - POSTGRES_USER=${POSTGRES_USER:-combat_user}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-combat_pass}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no arquivo .env}
       - POSTGRES_DB=${POSTGRES_DB:-combat_db}
-      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY:-dev-insecure-change-me}
-      - DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS:-*}
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY:?defina DJANGO_SECRET_KEY no arquivo .env}
+      - DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,data}
       - DJANGO_CSRF_TRUSTED=${DJANGO_CSRF_TRUSTED:-http://localhost:8003}
-      # Superusuario do Admin (dev). Em producao, defina no .env.
+      # Superusuario do Admin (senha definida no .env).
       - DJANGO_SUPERUSER_USERNAME=${DJANGO_SUPERUSER_USERNAME:-admin}
       - DJANGO_SUPERUSER_EMAIL=${DJANGO_SUPERUSER_EMAIL:-admin@example.com}
-      - DJANGO_SUPERUSER_PASSWORD=${DJANGO_SUPERUSER_PASSWORD:-admin123}
+      - DJANGO_SUPERUSER_PASSWORD=${DJANGO_SUPERUSER_PASSWORD:?defina DJANGO_SUPERUSER_PASSWORD no arquivo .env}
       # JSON do catalogo gerado pelo MLOps (montado read-only para o seed inicial).
       - CATALOG_JSON=/seed/fighters.json
     volumes:
@@ -106,7 +106,7 @@ services:
       - "5432:5432"
     environment:
       - POSTGRES_USER=${POSTGRES_USER:-combat_user}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-combat_pass}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no arquivo .env}
       - POSTGRES_DB=${POSTGRES_DB:-combat_db}
     volumes:
       - pgdata:/var/lib/postgresql/data

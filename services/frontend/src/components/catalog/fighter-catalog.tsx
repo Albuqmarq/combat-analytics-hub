@@ -23,7 +23,8 @@ export function FighterCatalog({ initialId }: { initialId?: string }) {
 
   // Abre no atleta pedido na URL ou no primeiro da lista.
   useEffect(() => {
-    if (initialId) loadDetail(initialId)
+    if (!initialId) return
+    getFighter(initialId).then(setSelected).catch(() => setError('Não foi possível carregar o perfil.'))
   }, [initialId])
 
   // Busca no backend (com espera curta enquanto a pessoa digita).

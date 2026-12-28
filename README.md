@@ -16,14 +16,14 @@ Microserviços independentes orquestrados via Docker Compose:
 | `db`        | 5432  | PostgreSQL (persistência do catálogo) |
 
 O `gateway` carrega o catálogo do serviço `data` na subida (com fallback para um JSON local).
-A interface de administração dos dados fica em **http://localhost:8003/admin** (login padrão `admin` / `admin123` em dev — veja `.env.example`).
+A interface de administração dos dados fica em **http://localhost:8003/admin** (usuário `admin`, senha definida por você no `.env`).
 
 ## Como executar
 
 Pré-requisitos: Docker + Docker Compose.
 
 ```bash
-cp .env.example .env   # defina chaves fortes para INTERNAL_API_KEY e ADMIN_API_KEY
+cp .env.example .env   # preencha as chaves e senhas em branco: sem elas o projeto não sobe
 docker compose up --build
 ```
 

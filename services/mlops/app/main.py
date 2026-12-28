@@ -2,6 +2,7 @@ import logging
 from fastapi import FastAPI, BackgroundTasks, Security, HTTPException, Header
 import httpx
 import os
+import secrets
 from pydantic import BaseModel
 
 from app.pipeline.feature_engineering import main as run_feature_engineering
@@ -19,13 +20,13 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Simulando uma chave interna em memoria (em prod vira do .env)
-INTERNAL_API_KEY = os.getenv("INTERNAL_API_KEY", "test_key_123")
+# Vem do .env. Sem ela, toda chamada protegida e recusada.
+INTERNAL_API_KEY = os.getenv("INTERNAL_API_KEY", "")
 INFERENCE_URL = os.getenv("INFERENCE_URL", "http://localhost:8001")
 DATA_URL = os.getenv("DATA_URL", "http://localhost:8003")
 
 def verify_internal_api_key(x_internal_api_key: str = Header(None)):
-    if not x_internal_api_key or x_internal_api_key != INTERNAL_API_KEY:
+    if not INTERNAL_API_KEY or not secrets.compare_digest((x_internal_api_key or "").encode(), INTERNAL_API_KEY.encode()):
         raise HTTPException(status_code=403, detail="Acesso negado: chave de integracao interna invalida ou ausente")
     return x_internal_api_key
 

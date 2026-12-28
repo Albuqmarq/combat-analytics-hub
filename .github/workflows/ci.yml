@@ -44,6 +44,7 @@ jobs:
         working-directory: ./services/data
     env:
       DJANGO_SQLITE: "1"
+      DJANGO_SECRET_KEY: "chave-so-dos-testes"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
