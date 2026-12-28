@@ -1,24 +1,25 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { useText } from '@/components/language'
 import { FighterAvatar, PhotoCredit } from '@/components/fighter-avatar'
 import { StyleRadar } from '@/components/style-radar'
-import { STYLE_AXES, divisionLimitKg, methodLabel, show, type Fighter } from '@/lib/fighters'
+import { STYLE_AXES, divisionLimitKg, type Fighter } from '@/lib/fighters'
+import { countryLabel, dateLabel, divisionLabel, methodLabel, show } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
-const RESULT_LABEL = { V: 'Vitória', D: 'Derrota', E: 'Empate', NC: 'Sem resultado' }
-
 export function FighterProfile({ fighter }: { fighter: Fighter }) {
+  const t = useText()
   const stats = [
-    { label: 'Acerto de golpes', value: show(fighter.strikeAccuracy, '%') },
-    { label: 'Precisão de quedas', value: show(fighter.takedownAccuracy, '%') },
-    { label: 'Lutas por título', value: fighter.titleFights },
+    { label: t.profile.strikes, value: show(t, fighter.strikeAccuracy, '%') },
+    { label: t.profile.takedowns, value: show(t, fighter.takedownAccuracy, '%') },
+    { label: t.profile.titleFights, value: fighter.titleFights },
   ]
 
   const physical = [
-    { label: 'Altura', value: show(fighter.heightCm, ' cm') },
-    { label: 'Envergadura', value: show(fighter.reachCm, ' cm') },
-    { label: 'Peso até', value: show(divisionLimitKg(fighter.division), ' kg') },
-    { label: 'Idade', value: show(fighter.age, ' anos') },
+    { label: t.facts.height, value: show(t, fighter.heightCm, ' cm') },
+    { label: t.facts.reach, value: show(t, fighter.reachCm, ' cm') },
+    { label: t.facts.weight, value: show(t, divisionLimitKg(fighter.division), ' kg') },
+    { label: t.facts.age, value: show(t, fighter.age, t.facts.years) },
   ]
 
   return (
@@ -35,7 +36,7 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
             {fighter.name}
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            {[fighter.division, fighter.country, fighter.active ? null : 'Fora de atividade'].filter(Boolean).join(' · ')}
+            {[divisionLabel(t, fighter.division), countryLabel(t, fighter), fighter.active ? null : t.inactive].filter(Boolean).join(' · ')}
           </p>
           <PhotoCredit photo={fighter.photo} className="mt-1" />
         </div>
@@ -44,7 +45,7 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
             {fighter.record}
           </p>
           <p className="mt-1 font-display text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-            Cartel
+            {t.facts.record}
           </p>
         </div>
       </header>
@@ -62,7 +63,7 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
         <div className="flex flex-col gap-8">
           <section aria-labelledby="physical-title">
             <h3 id="physical-title" className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              Ficha física
+              {t.profile.physical}
             </h3>
             <dl className="mt-3 divide-y divide-border">
               {physical.map((p) => (
@@ -76,19 +77,19 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
 
           <section aria-labelledby="style-bars-title">
             <h3 id="style-bars-title" className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-              Notas de estilo
+              {t.profile.scores}
             </h3>
             <ul className="mt-3 flex flex-col gap-2.5">
               {STYLE_AXES.map((axis) => (
-                <li key={axis.key} className="grid grid-cols-[108px_1fr_auto] items-center gap-3 text-sm">
-                  <span className="text-muted-foreground">{axis.label}</span>
+                <li key={axis} className="grid grid-cols-[124px_1fr_auto] items-center gap-3 text-sm">
+                  <span className="text-muted-foreground">{t.styles[axis]}</span>
                   <span className="h-1.5 overflow-hidden rounded-full bg-secondary">
                     <span
                       className="block h-full rounded-full bg-foreground/80"
-                      style={{ width: `${fighter.style[axis.key] ?? 0}%` }}
+                      style={{ width: `${fighter.style[axis] ?? 0}%` }}
                     />
                   </span>
-                  <span className="text-right tabular-nums">{show(fighter.style[axis.key])}</span>
+                  <span className="text-right tabular-nums">{show(t, fighter.style[axis])}</span>
                 </li>
               ))}
             </ul>
@@ -97,7 +98,7 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
 
         <section aria-labelledby="radar-title" className="flex flex-col">
           <h3 id="radar-title" className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Perfil de luta
+            {t.profile.radar}
           </h3>
           <StyleRadar
             className="mt-2 flex-1"
@@ -107,7 +108,7 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
             href={`/arena?vermelho=${fighter.id}`}
             className="group mt-4 inline-flex items-center justify-center gap-2 rounded-md border border-border px-4 py-3 font-display text-base font-semibold uppercase tracking-wide transition-colors hover:border-foreground/40"
           >
-            Levar para a arena
+            {t.profile.toArena}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         </section>
@@ -116,22 +117,22 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
       {fighter.lastFights.length > 0 && (
         <section aria-labelledby="last-fights-title" className="border-t border-border p-6 md:p-8">
           <h3 id="last-fights-title" className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Últimas lutas
+            {t.profile.lastFights}
           </h3>
           <ul className="mt-3 divide-y divide-border">
             {fighter.lastFights.map((fight) => (
               <li key={fight.date + fight.opponent} className="grid grid-cols-[2rem_1fr_auto] items-baseline gap-3 py-3 text-sm">
                 <span
-                  title={RESULT_LABEL[fight.result]}
+                  title={t.profile.results[fight.result].label}
                   className={cn('font-display text-lg font-bold', fight.result === 'V' ? 'text-foreground' : 'text-muted-foreground')}
                 >
-                  {fight.result}
+                  {t.profile.results[fight.result].short}
                 </span>
                 <span className="min-w-0">
                   <span className="block font-medium">{fight.opponent}</span>
                   <span className="block text-xs text-muted-foreground">
                     {[
-                      methodLabel(fight.method),
+                      methodLabel(t, fight.method),
                       // Decisao vai ate o fim: round e tempo so informam quando a luta acabou antes.
                       fight.round && fight.time && !fight.method?.startsWith('Decision') && `R${fight.round} ${fight.time}`,
                       fight.event,
@@ -139,7 +140,7 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
                   </span>
                 </span>
                 <time dateTime={fight.date} className="tabular-nums text-muted-foreground">
-                  {fight.date.split('-').reverse().join('/')}
+                  {dateLabel(t, fight.date)}
                 </time>
               </li>
             ))}

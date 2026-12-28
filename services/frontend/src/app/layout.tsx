@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import { LanguageProvider } from '@/components/language'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
+import { getLang, getText } from '@/lib/i18n-server'
 import './globals.css'
 
 // Fontes auto-hospedadas (arquivos em ./fonts) para o build nao depender de rede.
@@ -26,10 +28,9 @@ const display = localFont({
   ],
 })
 
-export const metadata: Metadata = {
-  title: 'Combat Hub | Previsão de lutas do UFC',
-  description:
-    'Monte qualquer confronto do UFC, compare os atletas e entenda quem tem mais chance de vencer.',
+export async function generateMetadata(): Promise<Metadata> {
+  const { meta } = await getText()
+  return { title: meta.title, description: meta.description }
 }
 
 export const viewport: Viewport = {
@@ -37,17 +38,21 @@ export const viewport: Viewport = {
   themeColor: '#100f0e',
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
+  const [lang, t] = [await getLang(), await getText()]
+
   return (
-    <html lang="pt-BR" className={`${body.variable} ${display.variable}`}>
+    <html lang={t.htmlLang} className={`${body.variable} ${display.variable}`}>
       <body className="flex min-h-dvh flex-col antialiased">
-        <SiteHeader />
-        <div className="flex-1">{children}</div>
-        <SiteFooter />
+        <LanguageProvider lang={lang}>
+          <SiteHeader />
+          <div className="flex-1">{children}</div>
+          <SiteFooter />
+        </LanguageProvider>
       </body>
     </html>
   )

@@ -1,3 +1,4 @@
+import { useText } from '@/components/language'
 import { initials, type Photo } from '@/lib/fighters'
 import { cn } from '@/lib/utils'
 
@@ -51,10 +52,11 @@ export function FighterAvatar({
 }
 
 export function PhotoCredit({ photo, className }: { photo: Photo | null; className?: string }) {
+  const t = useText()
   if (!photo) return null
   return (
     <p className={cn('text-xs text-muted-foreground', className)}>
-      Foto:{' '}
+      {t.photo}{' '}
       <a href={photo.source} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-foreground">
         {photo.author}
       </a>

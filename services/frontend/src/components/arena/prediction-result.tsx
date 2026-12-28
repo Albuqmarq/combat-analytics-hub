@@ -1,4 +1,5 @@
 import { RotateCcw } from 'lucide-react'
+import { useLang, useText } from '@/components/language'
 import type { Fighter } from '@/lib/fighters'
 import type { Prediction } from '@/lib/predict'
 import { cn } from '@/lib/utils'
@@ -18,21 +19,23 @@ export function PredictionResult({
   prediction: Prediction
   onReset: () => void
 }) {
+  const lang = useLang()
+  const { result: t } = useText()
   const { redProbability, blueProbability, factors } = prediction
   const gap = Math.abs(redProbability - blueProbability)
   const favorite = redProbability >= blueProbability ? red : blue
 
   const headline =
     gap < 6
-      ? 'Luta parelha. Pode ir para qualquer lado.'
+      ? t.even
       : gap < 25
-        ? `${lastName(favorite.name)} chega como favorito.`
-        : `${lastName(favorite.name)} é favorito claro.`
+        ? t.favorite(lastName(favorite.name))
+        : t.clear(lastName(favorite.name))
 
   return (
     <section aria-labelledby="verdict-title" className="flex flex-col gap-6 border-t border-border pt-10">
       <div className="text-center">
-        <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-muted-foreground">O veredito</p>
+        <p className="font-display text-sm font-semibold uppercase tracking-[0.25em] text-muted-foreground">{t.eyebrow}</p>
         <h2 id="verdict-title" className="mt-2 font-display text-4xl font-bold uppercase leading-none text-balance md:text-5xl">
           {headline}
         </h2>
@@ -56,7 +59,7 @@ export function PredictionResult({
 
         <div
           role="img"
-          aria-label={`${red.name} ${redProbability}% contra ${blue.name} ${blueProbability}%`}
+          aria-label={t.bar(red.name, redProbability, blue.name, blueProbability)}
           className="relative mt-6 flex h-3 overflow-hidden rounded-full bg-secondary"
         >
           <div className="bg-red-corner transition-[width] duration-700 ease-out" style={{ width: `${redProbability}%` }} />
@@ -67,17 +70,18 @@ export function PredictionResult({
 
       <div className="rounded-md border border-border bg-card">
         <div className="border-b border-border px-6 py-5 md:px-8">
-          <h3 className="font-display text-2xl font-bold uppercase">O que mais pesou</h3>
-          <p className="mt-1 text-sm text-muted-foreground">Em ordem de importância para o resultado.</p>
+          <h3 className="font-display text-2xl font-bold uppercase">{t.factors}</h3>
+          <p className="mt-1 text-sm text-muted-foreground">{t.order}</p>
         </div>
 
         {factors.length === 0 ? (
           <p className="px-6 py-8 text-muted-foreground md:px-8">
-            Nenhum fator se destacou. Os dois chegam praticamente empatados.
+            {t.none}
           </p>
         ) : (
           <ol className="divide-y divide-border">
             {factors.map((factor) => {
+              const text = lang === 'en' ? factor.en : factor
               const winner = factor.favors === 'red' ? red : blue
               return (
                 <li key={factor.label} className="flex gap-4 px-6 py-4 md:px-8">
@@ -87,8 +91,8 @@ export function PredictionResult({
                   />
                   <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
                     <div>
-                      <p className="font-medium">{factor.label}</p>
-                      <p className="text-sm text-muted-foreground">{factor.detail}</p>
+                      <p className="font-medium">{text.label}</p>
+                      <p className="text-sm text-muted-foreground">{text.detail}</p>
                     </div>
                     <p
                       className={cn(
@@ -112,7 +116,7 @@ export function PredictionResult({
         className="mx-auto inline-flex items-center gap-2 rounded-md border border-border px-5 py-3 font-display text-base font-semibold uppercase tracking-wide transition-colors hover:border-foreground/40"
       >
         <RotateCcw className="size-4" aria-hidden="true" />
-        Nova simulação
+        {t.reset}
       </button>
     </section>
   )

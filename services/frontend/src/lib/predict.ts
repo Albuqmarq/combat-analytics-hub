@@ -6,6 +6,7 @@ export type PredictionMode = 'absoluto' | 'p4p'
 export type Factor = {
   label: string
   detail: string
+  en: { label: string; detail: string }
   favors: 'red' | 'blue'
 }
 

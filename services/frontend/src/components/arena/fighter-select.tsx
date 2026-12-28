@@ -2,6 +2,8 @@
 
 import { useMemo, useRef, useState } from 'react'
 import { Search } from 'lucide-react'
+import { useText } from '@/components/language'
+import { divisionLabel } from '@/lib/i18n'
 import { searchFighters, type FighterLight } from '@/lib/fighters'
 import { cn } from '@/lib/utils'
 
@@ -24,6 +26,7 @@ export function FighterSelect({
   fighters: FighterLight[]
   onChange: (id: string) => void
 }) {
+  const t = useText()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [highlighted, setHighlighted] = useState(0)
@@ -95,7 +98,7 @@ export function FighterSelect({
           autoComplete="off"
           spellCheck={false}
           value={open ? query : (selected?.name ?? '')}
-          placeholder={open ? 'Digite nome, apelido ou categoria' : 'Buscar lutador'}
+          placeholder={open ? t.search.typing : t.search.placeholder}
           onFocus={show}
           onClick={show}
           onBlur={() => setOpen(false)}
@@ -139,7 +142,7 @@ export function FighterSelect({
                   <span className="min-w-0">
                     <span className="block truncate font-display text-lg font-semibold uppercase leading-tight">{f.name}</span>
                     <span className="block truncate text-xs text-muted-foreground">
-                      {[f.nickname && `“${f.nickname}”`, f.division, f.active ? null : 'Fora de atividade'].filter(Boolean).join(' · ')}
+                      {[f.nickname && `“${f.nickname}”`, divisionLabel(t, f.division), f.active ? null : t.inactive].filter(Boolean).join(' · ')}
                     </span>
                   </span>
                   <span className="shrink-0 font-display text-base font-semibold tabular-nums text-muted-foreground">{f.record}</span>
@@ -148,10 +151,10 @@ export function FighterSelect({
             </ul>
             <p role="status" className={cn('px-4 text-xs text-muted-foreground', visible.length < matches.length || !visible.length ? 'py-2.5' : 'sr-only')}>
               {!matches.length
-                ? 'Nenhum lutador encontrado. Confira o nome e tente de novo.'
+                ? t.search.empty
                 : visible.length < matches.length
-                  ? `Mostrando ${visible.length} de ${matches.length.toLocaleString('pt-BR')}. Digite para filtrar.`
-                  : `${matches.length} ${matches.length === 1 ? 'resultado' : 'resultados'}`}
+                  ? t.search.showing(visible.length, matches.length.toLocaleString(t.locale))
+                  : t.search.results(matches.length)}
             </p>
           </div>
         )}
