@@ -2,6 +2,10 @@
 
 Plataforma de análise estatística e previsão de resultados de lutas do UFC via Machine Learning.
 
+**Veja no ar: [combat-analytics-hub.vercel.app](https://combat-analytics-hub.vercel.app)** (inglês e português)
+
+O modelo acertou 62,8% de 1.717 lutas que nunca tinha visto. Escolher sempre o maior Elo acerta 54%.
+
 ## Arquitetura
 
 Microserviços independentes orquestrados via Docker Compose:
