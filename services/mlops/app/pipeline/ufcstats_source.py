@@ -9,12 +9,14 @@ Regras:
   - valor ausente na fonte continua ausente (NaN), nunca e preenchido;
   - luta cujo atleta nao pode ser identificado sem ambiguidade e descartada e registrada.
 
-    python -m app.pipeline.ufcstats_source
+    python -m app.pipeline.ufcstats_source                 # busca lutas novas
+    python -m app.pipeline.ufcstats_source --check-fresh   # falha se a fonte parou
 """
 import io
 import logging
 import os
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
@@ -32,6 +34,9 @@ FILES = (
     "ufc_event_details", "ufc_fight_results", "ufc_fight_stats",
     "ufc_fighter_details", "ufc_fighter_tott",
 )
+
+# A maior pausa normal do UFC desde 2016 foi de 42 dias (fim de ano).
+STALE_DAYS = 50
 
 # Ordem importa: "Light Heavyweight" antes de "Heavyweight", femininos antes de todos.
 DIVISIONS = (
@@ -269,6 +274,18 @@ def update_master(tables=None) -> int:
     return len(new)
 
 
+def check_fresh(today=None, last=None):
+    """Falha se faz tempo demais que nao entra luta: sem isto, a fonte parar de ser
+    atualizada seria igual a "nenhuma luta nova"."""
+    if last is None:
+        path = Path(__file__).resolve().parents[2] / "data" / "raw" / "master.csv"
+        last = pd.read_csv(path, usecols=["event_date"])["event_date"].max()
+    days = ((today or pd.Timestamp.now()) - pd.Timestamp(last)).days
+    if days > STALE_DAYS:
+        raise SystemExit(f"Dados parados: ultima luta ha {days} dias ({last}). Confira a fonte {SOURCE_URL}")
+    logger.info(f"Dados em dia: ultima luta ha {days} dias ({last}).")
+
+
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
-    update_master()
+    check_fresh() if "--check-fresh" in sys.argv else update_master()

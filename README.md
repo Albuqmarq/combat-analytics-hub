@@ -45,8 +45,15 @@ nenhum valor padrão é colocado no lugar.
 O cartel considera as lutas presentes na base (UFC, PRIDE, Strikeforce, WEC...), não a carreira
 inteira. O rating Elo é calculado por este projeto a partir dessas lutas.
 
+**Créditos e licenças:** as lutas vêm dos CSVs de
+[Greco1899/scrape_ufc_stats](https://github.com/Greco1899/scrape_ufc_stats), publicados sob
+[GPL-3.0](https://github.com/Greco1899/scrape_ufc_stats/blob/main/LICENSE). Este projeto converte essas
+tabelas para `services/mlops/data/raw/master.csv` e calcula as estatísticas derivadas. As fotos seguem a
+licença de cada autor e foram redimensionadas e convertidas para WebP. Projeto de estudo, sem vínculo com o UFC.
+
 **Atualização automática:** o workflow [Atualizar dados](.github/workflows/update-data.yml) roda toda
 segunda-feira, busca as lutas novas, retreina e abre um PR com as métricas para conferência.
+Se passarem mais de 50 dias sem luta nova, ele falha de propósito, e o GitHub avisa por e-mail.
 Para rodar à mão:
 
 ```bash

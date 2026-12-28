@@ -32,6 +32,10 @@ jobs:
           python -m app.pipeline.ufcstats_source
           git diff --quiet -- data/raw/master.csv && echo "changed=false" >> "$GITHUB_OUTPUT" || echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      # O GitHub avisa por e-mail quando esta etapa falha.
+      - name: Avisar se os dados pararam
+        run: python -m app.pipeline.ufcstats_source --check-fresh
+
       # Pais e foto sao complemento: se o Wikidata estiver fora, a atualizacao segue.
       - name: Pais e fotos
         if: steps.source.outputs.changed == 'true'
