@@ -45,8 +45,15 @@ nenhum valor padrão é colocado no lugar.
 O cartel considera as lutas presentes na base (UFC, PRIDE, Strikeforce, WEC...), não a carreira
 inteira. O rating Elo é calculado por este projeto a partir dessas lutas.
 
+**Créditos e licenças:** as lutas vêm dos CSVs de
+[Greco1899/scrape_ufc_stats](https://github.com/Greco1899/scrape_ufc_stats), publicados sob
+[GPL-3.0](https://github.com/Greco1899/scrape_ufc_stats/blob/main/LICENSE). Este projeto converte essas
+tabelas para `services/mlops/data/raw/master.csv` e calcula as estatísticas derivadas. As fotos seguem a
+licença de cada autor e foram redimensionadas e convertidas para WebP. Projeto de estudo, sem vínculo com o UFC.
+
 **Atualização automática:** o workflow [Atualizar dados](.github/workflows/update-data.yml) roda toda
 segunda-feira, busca as lutas novas, retreina e abre um PR com as métricas para conferência.
+Se passarem mais de 50 dias sem luta nova, ele falha de propósito, e o GitHub avisa por e-mail.
 Para rodar à mão:
 
 ```bash
@@ -63,11 +70,14 @@ Correções feitas no Admin do Django são preservadas nas atualizações.
 ## O modelo de IA
 
 - **Alvo:** probabilidade de vitória de cada lutador em um confronto.
-- **Features (26):** diferenças entre os dois atletas em Elo, idade, medidas, sequência, resultados
-  recentes, inatividade, experiência e médias das últimas cinco lutas.
-- **Avaliação:** treina no passado e testa em lutas posteriores, que o modelo nunca viu. As métricas
-  atuais ficam em [metrics.json](services/mlops/models/metrics.json). O modelo publicado é reajustado
-  com todas as lutas depois da avaliação.
+- **Features (41):** diferenças entre os dois atletas em Elo, idade, medidas, sequência, resultados
+  recentes (lutas antigas pesam menos), nível dos adversários, nocautes sofridos, ritmo e defesa por
+  minuto, e médias das últimas cinco lutas.
+- **Validação cruzada temporal:** cada ano, de 2016 a 2023, é previsto por um modelo treinado só com
+  os anos anteriores. As features e os parâmetros foram escolhidos por ela.
+- **Teste final:** lutas de 2024 em diante, fora do treino e dessas escolhas. As métricas atuais
+  ficam em [metrics.json](services/mlops/models/metrics.json). O modelo publicado é reajustado com
+  todas as lutas depois da avaliação.
 - **Simetria:** cada luta é prevista nas duas ordens e o resultado é a média, então trocar os
   atletas de lado não muda o favorito.
 - **Explicabilidade:** SHAP aponta os fatores que mais pesaram em cada previsão.

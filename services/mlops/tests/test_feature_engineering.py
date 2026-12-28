@@ -1,9 +1,9 @@
 import numpy as np
 import pandas as pd
 from app.pipeline.feature_engineering import (
-    ROLLING_STATS, build_temporal_features, calculate_deltas, fighter_state, mirror_features, symmetrize_data,
+    FORM_STATS, ROLLING_STATS, build_temporal_features, calculate_deltas, fighter_state, fight_minutes, mirror_features, symmetrize_data,
 )
-from app.pipeline.train_model import symmetric_proba
+from app.pipeline.train_model import cross_validate, symmetric_proba
 
 
 def _enriched_row():
@@ -25,6 +25,8 @@ def _enriched_row():
     for s in ROLLING_STATS:
         row[f"r_roll_{s}"] = [2.0]
         row[f"b_roll_{s}"] = [1.0]
+    for s in FORM_STATS:
+        row[f"r_{s}"], row[f"b_{s}"] = [2.0], [1.0]
     return pd.DataFrame(row)
 
 
@@ -63,7 +65,8 @@ def test_symmetrize_data():
 
 def _fight(n, date, status="win", winner="x", landed=10):
     row = {"fight_id": f"f{n}", "event_date": date, "r_fighter_id": "x", "b_fighter_id": "y",
-           "winner_id": winner if status == "win" else None, "result_status": status, "method": "KO/TKO"}
+           "winner_id": winner if status == "win" else None, "result_status": status, "method": "KO/TKO",
+           "finish_round": 2, "finish_time": "2:30", "time_format": "3 Rnd (5-5-5)"}
     for c in "rb":
         row.update({f"{c}_total_{s}": landed for s in ROLLING_STATS}, **{f"{c}_total_total_str_atmp": landed * 2})
     return row
@@ -102,3 +105,29 @@ def test_previsao_nao_depende_do_lado():
 
     X = calculate_deltas(_enriched_row()).drop(columns=["fight_id", "winner", "event_date"])
     assert np.isclose(symmetric_proba(Biased(), X)[0], 1 - symmetric_proba(Biased(), mirror_features(X))[0])
+
+
+def test_forma_usa_adversario_minutos_e_nocaute_sofrido():
+    df = pd.DataFrame([_fight(1, "2020-01-01", landed=30)])
+    enriched, history, elos = build_temporal_features(df, return_history=True)
+    assert enriched.loc[0, "r_fights_2y"] == 0 and np.isnan(enriched.loc[0, "r_sig_pm"])  # nada da propria luta
+    winner, loser = (fighter_state(history[f], elos[f], pd.Timestamp("2020-06-01")) for f in "xy")
+    assert fight_minutes(_fight(1, "2020-01-01")) == 7.5 and np.isclose(winner["sig_pm"], 4.0)
+    assert (winner["ko_loss_2y"], loser["ko_loss_2y"]) == (0, 1) and winner["perf_elo"] == 1900
+    assert winner["decay_win"] > 0.5 > loser["decay_win"]
+
+
+def test_validacao_cruzada_treina_apenas_com_o_passado(monkeypatch):
+    import app.pipeline.train_model as tm
+    seen = []
+
+    class Coin:
+        def predict_proba(self, X):
+            return np.full((len(X), 2), 0.5)
+
+    monkeypatch.setattr(tm, "fit", lambda X, y: seen.append(X["delta_elo"].max()) or Coin())
+    monkeypatch.setattr(tm, "CV_YEARS", 2)
+    years = pd.Series([2019, 2019, 2020, 2020, 2021, 2021])
+    X = pd.DataFrame({"delta_elo": years.astype(float), "stance_matchup": 0.0, "r_age_over35": 0.0, "b_age_over35": 0.0})
+    result = cross_validate(X, pd.Series([1, 0] * 3), years)
+    assert seen == [2019, 2020] and list(result["folds"]) == ["2020", "2021"]

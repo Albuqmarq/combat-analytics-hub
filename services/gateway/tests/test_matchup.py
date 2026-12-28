@@ -12,8 +12,9 @@ A, B = (main.catalog.by_id[f["id"]] for f in main.catalog.search(active=True)[:2
 
 def test_all_features_come_from_the_catalog():
     features = build_features(A, B)
-    assert len(features) == 26 and set(features) == set(FACTORS)
+    assert len(features) == 41 and set(features) == set(FACTORS)
     assert features["delta_roll_sig_str_landed_head"] == A["rolling"]["sig_str_landed_head"] - B["rolling"]["sig_str_landed_head"]
+    assert features["delta_opp_elo"] == A["rolling"]["opp_elo"] - B["rolling"]["opp_elo"]
 
 
 def test_unknown_measure_is_never_replaced():

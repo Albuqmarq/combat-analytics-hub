@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from app.pipeline.ufcstats_source import to_master_rows
+from app.pipeline.ufcstats_source import check_fresh, to_master_rows
 
 URL = "http://ufcstats.com/{}/{}"
 
@@ -62,3 +62,9 @@ def test_homonimo_resolvido_pelo_peso_e_ambiguo_descartado(tables):
 
 def test_nao_repete_luta_existente(tables):
     assert "f1" not in set(to_master_rows(tables, skip_ids={"f1"})[0].fight_id)
+
+
+def test_avisa_quando_a_fonte_para():
+    check_fresh(pd.Timestamp("2026-01-24"), "2025-12-13")  # pausa normal de fim de ano
+    with pytest.raises(SystemExit, match="Dados parados"):
+        check_fresh(pd.Timestamp("2026-03-01"), "2025-12-13")

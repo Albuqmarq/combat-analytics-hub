@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 from pathlib import Path
 import pandas as pd
 import numpy as np
@@ -16,6 +17,14 @@ ROLLING_STATS = [
     'sig_str_landed_leg', 'sig_str_landed_distance', 'sig_str_landed_clinch',
     'sig_str_landed_ground', 'total_str_landed'
 ]
+
+# Forma do atleta: qualidade dos adversarios, desgaste e ritmo por minuto (com o que sofreu).
+# Escolhidas por validacao cruzada temporal (2016-2023); ver train_model.cross_validate.
+FORM_STATS = [
+    'opp_elo', 'perf_elo', 'ko_loss_2y', 'fights_2y', 'decay_win', 'sig_pm', 'sig_abs_pm',
+    'sig_diff_pm', 'sig_acc', 'sig_def', 'td_p15', 'td_defense', 'td_abs_p15', 'ctrl_share', 'kd_diff_p15',
+]
+_PAIRED = ('sig_landed', 'sig_atmp', 'td_success', 'td_atmp', 'ctrl_seconds', 'kd')
 
 def expected_score(ra, rb):
     return 1 / (1 + 10 ** ((rb - ra) / 400))
@@ -42,9 +51,54 @@ def fight_stats(row, corner):
     return {s: safe_float(row.get(f'{corner}_total_{s}')) for s in ROLLING_STATS}
 
 
+def fight_minutes(row):
+    """Duracao real da luta: rounds completos mais o tempo do ultimo."""
+    try:
+        minutes, seconds = str(row['finish_time']).split(':')
+        lengths = re.search(r'\(([\d-]+)\)', str(row['time_format']))
+        rounds = [int(m) for m in lengths[1].split('-')] if lengths else [5] * 5
+        return sum(rounds[:int(row['finish_round']) - 1]) + int(minutes) + int(seconds) / 60
+    except (KeyError, ValueError):
+        return np.nan
+
+
 def _mean(values):
     values = [v for v in values if v is not None and not np.isnan(v)]
     return float(np.mean(values)) if values else np.nan
+
+
+def _ratio(a, b):
+    return a / b if b > 0 else np.nan
+
+
+def form_state(hist, date):
+    """Forma do atleta antes de `date`. Lutas antigas pesam menos (meia-vida de 2 anos nos
+    resultados e 3 nas estatisticas). O que nao foi medido fica NaN."""
+    recent, decided = hist[-5:], [h for h in hist if h['win'] is not None]
+    days = lambda h: (date - h['date']).days
+    weights = [.5 ** (days(h) / 730) for h in decided]
+    measured = [(.5 ** (days(h) / 1095), h) for h in hist if not np.isnan(h['sig_landed']) and h['minutes'] > 0]
+    total = lambda k: sum(w * h[k] for w, h in measured if not np.isnan(h[k]))
+    minutes = total('minutes')
+    return {
+        'opp_elo': _mean([h['opp_elo'] for h in recent]),
+        # Rating de desempenho: Elo do adversario, +400 na vitoria e -400 na derrota.
+        'perf_elo': _mean([h['opp_elo'] + 400 * (2 * h['win'] - 1) for h in recent if h['win'] is not None]),
+        'ko_loss_2y': float(sum(h['ko_loss'] for h in hist if days(h) <= 730)),
+        'fights_2y': float(sum(days(h) <= 730 for h in hist)),
+        # Uma vitoria e uma derrota ficticias evitam 100% ou 0% com poucas lutas.
+        'decay_win': (sum(w * h['win'] for w, h in zip(weights, decided)) + 1) / (sum(weights) + 2),
+        'sig_pm': _ratio(total('sig_landed'), minutes),
+        'sig_abs_pm': _ratio(total('opp_sig_landed'), minutes),
+        'sig_diff_pm': _ratio(total('sig_landed') - total('opp_sig_landed'), minutes),
+        'sig_acc': _ratio(total('sig_landed'), total('sig_atmp')),
+        'sig_def': 1 - _ratio(total('opp_sig_landed'), total('opp_sig_atmp')),
+        'td_p15': _ratio(15 * total('td_success'), minutes),
+        'td_defense': 1 - _ratio(total('opp_td_success'), total('opp_td_atmp')),
+        'td_abs_p15': _ratio(15 * total('opp_td_success'), minutes),
+        'ctrl_share': _ratio((total('ctrl_seconds') - total('opp_ctrl_seconds')) / 60, minutes),
+        'kd_diff_p15': _ratio(15 * (total('kd') - total('opp_kd')), minutes),
+    }
 
 
 def fighter_state(hist, elo, date):
@@ -72,7 +126,7 @@ def fighter_state(hist, elo, date):
         state.update({k: 0.0 for k in state if k.startswith('roll_')}, days_inactive=0, finish_rate=0.0)
     if not decided:
         state['win_rate_5'] = 0.5
-    return state
+    return {**state, **form_state(hist, date)}
 
 
 def build_temporal_features(df: pd.DataFrame, return_history: bool = False):
@@ -97,6 +151,7 @@ def build_temporal_features(df: pd.DataFrame, return_history: bool = False):
 
         method = str(row.get('method', ''))
         is_finish = int(method.startswith(('KO/TKO', 'TKO', 'Submission')))
+        minutes, stats = fight_minutes(row), {c: fight_stats(row, c) for c in ('r', 'b')}
         for c, other in (('r', 'b'), ('b', 'r')):
             # Empate e luta sem resultado nao sao vitoria nem derrota.
             win = None if row['result_status'] != 'win' else int(row['winner_id'] == ids[c])
@@ -104,7 +159,9 @@ def build_temporal_features(df: pd.DataFrame, return_history: bool = False):
                 elos[ids[c]] = pre_elo[c] + K_FACTOR * (win - expected_score(pre_elo[c], pre_elo[other]))
             history[ids[c]].append({
                 'date': date, 'win': win, 'was_finish': is_finish if win else 0,
-                'fight_id': row['fight_id'], **fight_stats(row, c),
+                'fight_id': row['fight_id'], 'minutes': minutes, 'opp_elo': pre_elo[other],
+                'ko_loss': int(win == 0 and 'KO' in method), **stats[c],
+                **{f'opp_{s}': stats[other][s] for s in _PAIRED},
             })
 
     out = pd.merge(df, pd.DataFrame(enriched), on='fight_id', how='left')
@@ -153,6 +210,8 @@ def calculate_deltas(df: pd.DataFrame) -> pd.DataFrame:
 
     for stat in ROLLING_STATS:
         out[f'delta_roll_{stat}'] = df[f'r_roll_{stat}'] - df[f'b_roll_{stat}']
+    for stat in FORM_STATS:
+        out[f'delta_{stat}'] = df[f'r_{stat}'] - df[f'b_{stat}']
 
     # Medida ausente fica NaN: o XGBoost trata ausencia nativamente.
     return out.dropna(subset=['fight_id', 'event_date'])
@@ -187,7 +246,8 @@ def temporal_split_and_save(df: pd.DataFrame, output_dir: Path):
       1. Ordena por data e corta em 70% / 15% / 15% de forma cronologica.
       2. Espelha (R<->B) apenas o treino. Validacao e teste guardam cada luta uma vez;
          a avaliacao usa a media das duas ordens, igual ao que o app faz.
-    Salva tambem all.parquet (tudo, espelhado) para o ajuste final do modelo publicado.
+    Salva tambem all.parquet (todas as lutas uma vez, em ordem e com a data), usado na
+    validacao cruzada temporal e no ajuste final do modelo publicado.
     """
     df = df.sort_values('event_date', kind='stable').reset_index(drop=True)
     train_end, val_end = int(len(df) * 0.70), int(len(df) * 0.85)
@@ -198,7 +258,8 @@ def temporal_split_and_save(df: pd.DataFrame, output_dir: Path):
         logger.info(f"{name}: {len(part)} lutas, {part['event_date'].min().date()} a {part['event_date'].max().date()}")
         frame = symmetrize_data(part) if name == 'train' else part
         _to_model_frame(frame).to_parquet(output_dir / f"{name}.parquet", index=False)
-    _to_model_frame(symmetrize_data(df)).to_parquet(output_dir / "all.parquet", index=False)
+    known = df.dropna(subset=['winner'])
+    _to_model_frame(known).assign(event_date=known['event_date']).to_parquet(output_dir / "all.parquet", index=False)
 
     split = {name: [str(p['event_date'].min().date()), str(p['event_date'].max().date())] for name, p in parts.items()}
     (output_dir / "split.json").write_text(json.dumps(split), encoding="utf-8")

@@ -10,6 +10,11 @@ ROLLING = (
     "sig_str_landed_distance", "sig_str_landed_clinch", "sig_str_landed_ground",
     "total_str_landed",
 )
+# feature do modelo -> medida de forma do catalogo (guardada junto das medias moveis)
+FORM = (
+    "opp_elo", "perf_elo", "ko_loss_2y", "fights_2y", "decay_win", "sig_pm", "sig_abs_pm",
+    "sig_diff_pm", "sig_acc", "sig_def", "td_p15", "td_defense", "td_abs_p15", "ctrl_share", "kd_diff_p15",
+)
 
 
 def _diff(a, b):
@@ -39,6 +44,8 @@ def build_features(a: dict, b: dict, mode: str = "absoluto") -> dict:
     }
     for stat in ROLLING:
         features[f"delta_roll_{stat}"] = _diff(a["rolling"].get(stat), b["rolling"].get(stat))
+    for stat in FORM:
+        features[f"delta_{stat}"] = _diff(a["rolling"].get(stat), b["rolling"].get(stat))
     return features
 
 
@@ -62,6 +69,13 @@ def _rolling(stat, text):
     return detail
 
 
+def _form(stat, text, digits=1, scale=1):
+    def detail(w, l):
+        a, b = w["rolling"].get(stat), l["rolling"].get(stat)
+        return None if a is None or b is None else text.format(_num(a * scale, digits), _num(b * scale, digits))
+    return detail
+
+
 def _streak(w, l):
     def text(n):
         return "vem de empate ou sem resultado" if not n else f"{abs(n)} {'vitória' if n > 0 else 'derrota'}{'s' if abs(n) > 1 else ''} seguida{'s' if abs(n) > 1 else ''}"
@@ -78,7 +92,7 @@ _AGE = ("Idade", _plain("age", "{} anos, contra {}."))
 # O detalhe mostra os numeros dos dois (favorecido primeiro), sem afirmar quem e "melhor":
 # o modelo pesa combinacoes, e o favorecido em um fator nem sempre tem o numero maior.
 FACTORS = {
-    "delta_elo": ("Nível dos adversários", _plain("elo", "Rating {}, contra {}.")),
+    "delta_elo": ("Rating geral", _plain("elo", "Rating {}, contra {}.")),
     "delta_age": _AGE, "r_age_over35": _AGE, "b_age_over35": _AGE,
     "delta_reach": ("Envergadura", _plain("reachCm", "{} cm, contra {} cm.")),
     "delta_height": ("Altura", _plain("heightCm", "{} cm, contra {} cm.")),
@@ -102,6 +116,21 @@ FACTORS = {
     "delta_roll_sig_str_landed_distance": ("Trocação à distância", _rolling("sig_str_landed_distance", "{} golpes, contra {}")),
     "delta_roll_sig_str_landed_clinch": ("Trabalho no clinch", _rolling("sig_str_landed_clinch", "{} golpes, contra {}")),
     "delta_roll_sig_str_landed_ground": ("Ground and pound", _rolling("sig_str_landed_ground", "{} golpes, contra {}")),
+    "delta_opp_elo": ("Nível dos adversários", _form("opp_elo", "Rating médio dos últimos adversários: {}, contra {}.", 0)),
+    "delta_perf_elo": ("Desempenho recente", _form("perf_elo", "Rating de desempenho nas últimas lutas: {}, contra {}.", 0)),
+    "delta_ko_loss_2y": ("Nocautes sofridos", _form("ko_loss_2y", "Derrotas por nocaute em dois anos: {}, contra {}.", 0)),
+    "delta_fights_2y": ("Atividade", _form("fights_2y", "Lutas em dois anos: {}, contra {}.", 0)),
+    "delta_decay_win": ("Fase atual", _form("decay_win", "Índice de vitórias que valoriza as lutas recentes: {}%, contra {}%.", 0, 100)),
+    "delta_sig_pm": ("Ritmo de golpes", _form("sig_pm", "{} golpes significativos por minuto, contra {}.")),
+    "delta_sig_abs_pm": ("Golpes sofridos", _form("sig_abs_pm", "Sofre {} golpes por minuto, contra {}.")),
+    "delta_sig_diff_pm": ("Saldo de golpes", _form("sig_diff_pm", "Saldo por minuto (acertados menos sofridos): {}, contra {}.")),
+    "delta_sig_acc": ("Precisão", _form("sig_acc", "Acerta {}% dos golpes, contra {}%.", 0, 100)),
+    "delta_sig_def": ("Defesa em pé", _form("sig_def", "Evita {}% dos golpes, contra {}%.", 0, 100)),
+    "delta_td_p15": ("Ritmo de quedas", _form("td_p15", "{} quedas a cada 15 minutos, contra {}.")),
+    "delta_td_defense": ("Defesa de quedas", _form("td_defense", "Evita {}% das quedas, contra {}%.", 0, 100)),
+    "delta_td_abs_p15": ("Quedas sofridas", _form("td_abs_p15", "Sofre {} quedas a cada 15 minutos, contra {}.")),
+    "delta_ctrl_share": ("Domínio no chão", _form("ctrl_share", "Saldo de controle: {}% do tempo de luta, contra {}%.", 0, 100)),
+    "delta_kd_diff_p15": ("Saldo de knockdowns", _form("kd_diff_p15", "Saldo a cada 15 minutos: {}, contra {}.")),
 }
 
 
