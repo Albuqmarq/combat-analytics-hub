@@ -283,7 +283,8 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Gerald_Strebendt_(cropped).jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Gerald_Strebendt_%28cropped%29.jpg/500px-Gerald_Strebendt_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Gerald_Strebendt_%28cropped%29.jpg/500px-Gerald_Strebendt_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/04f9fe830cf13482.webp"
   }
  },
  "04ff3a711504d6b3": {
@@ -356,7 +357,7 @@
   "flag": "🇺🇸"
  },
  "0641c21bec209472": {
-  "wikidata": "Q111951427"
+  "wikidata": "Q57997747"
  },
  "064b7dc68d786254": {
   "wikidata": "Q19975684",
@@ -417,6 +418,19 @@
   "country": "Rússia",
   "flag": "🇷🇺"
  },
+ "07225ba28ae309b6": {
+  "wikidata": "Q5081361",
+  "country": "Brasil",
+  "flag": "🇧🇷",
+  "photo": {
+   "author": "Renan Silva",
+   "license": "CC0",
+   "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Charles_Oliveira_do_Bronxs.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Charles_Oliveira_do_Bronxs.jpg/500px-Charles_Oliveira_do_Bronxs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/07225ba28ae309b6.webp"
+  }
+ },
  "0749d968e932df53": {
   "wikidata": "Q3011868",
   "country": "Bélgica",
@@ -453,6 +467,17 @@
    "source": "https://commons.wikimedia.org/wiki/File:Jon_Jones_in_2014_(cropped).jpg",
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Jon_Jones_in_2014_%28cropped%29.jpg/500px-Jon_Jones_in_2014_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "local": "/atletas/07f72a2a7591b409.webp"
+  }
+ },
+ "0845c81e37d3bcb3": {
+  "wikidata": "Q28758684",
+  "photo": {
+   "author": "MMAnytt",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Volkan_Oezdemir_at_UFC_Fight_Night_153_in_Stockholm,_Sweden.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Volkan_Oezdemir_at_UFC_Fight_Night_153_in_Stockholm%2C_Sweden.jpg/500px-Volkan_Oezdemir_at_UFC_Fight_Night_153_in_Stockholm%2C_Sweden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/0845c81e37d3bcb3.webp"
   }
  },
  "08af939f41b5a57b": {
@@ -587,7 +612,8 @@
    "license": "CC BY-SA 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Jim_Wallhead_-_End_of_Round_Three.jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Jim_Wallhead_-_End_of_Round_Three.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Jim_Wallhead_-_End_of_Round_Three.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/0c670b443c3d269f.webp"
   }
  },
  "0c6d9ea8306c029e": {
@@ -913,7 +939,8 @@
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Brad_Kohler.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Brad_Kohler.jpg/500px-Brad_Kohler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Brad_Kohler.jpg/500px-Brad_Kohler.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/13c4313ed0f744f3.webp"
   }
  },
  "140567899d98978a": {
@@ -933,6 +960,11 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/MauricioRua.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "local": "/atletas/140745cbbcb023ac.webp"
   }
+ },
+ "1411c630ba711b64": {
+  "wikidata": "Q7817652",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
  },
  "147e70aa6cc48cfc": {
   "wikidata": "Q139675367",
@@ -1040,7 +1072,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Larissa_Pacheco_02.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Larissa_Pacheco_02.png/500px-Larissa_Pacheco_02.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Larissa_Pacheco_02.png/500px-Larissa_Pacheco_02.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/16b89be2f5c16fba.webp"
   }
  },
  "172c2135e70f87b7": {
@@ -1389,7 +1422,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Nicco_Montano.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Nicco_Montano.jpg/500px-Nicco_Montano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Nicco_Montano.jpg/500px-Nicco_Montano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/1de9ad94de18eeaf.webp"
   }
  },
  "1e1dbd1cc5a7469e": {
@@ -1564,6 +1598,19 @@
    "local": "/atletas/20205040232ed0f3.webp"
   }
  },
+ "203c957eac95dd87": {
+  "wikidata": "Q6378997",
+  "country": "Coreia do Sul",
+  "flag": "🇰🇷",
+  "photo": {
+   "author": "acrofan.com",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lim_Hyun-Gyu_from_acrofan.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Lim_Hyun-Gyu_from_acrofan.jpg/500px-Lim_Hyun-Gyu_from_acrofan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/203c957eac95dd87.webp"
+  }
+ },
  "2067a177a2842fbf": {
   "wikidata": "Q7409807",
   "country": "Estados Unidos",
@@ -1606,7 +1653,8 @@
    "license": "Public domain",
    "licenseUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Roberto_Traven_gi.jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Roberto_Traven_gi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Roberto_Traven_gi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/20ec0061400178ca.webp"
   }
  },
  "215a70f073a7b726": {
@@ -1695,7 +1743,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Khalid_Murtazaliev_at_UFC_Fight_Night_136.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Khalid_Murtazaliev_at_UFC_Fight_Night_136.jpg/500px-Khalid_Murtazaliev_at_UFC_Fight_Night_136.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Khalid_Murtazaliev_at_UFC_Fight_Night_136.jpg/500px-Khalid_Murtazaliev_at_UFC_Fight_Night_136.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/231cae8b77fbbcc1.webp"
   }
  },
  "232c582f29f8f65e": {
@@ -1799,7 +1848,8 @@
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Alberto_Crane.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Alberto_Crane.jpg/500px-Alberto_Crane.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Alberto_Crane.jpg/500px-Alberto_Crane.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/25433871e4eee0f4.webp"
   }
  },
  "2558ae2e5671e318": {
@@ -1924,7 +1974,8 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Don_Frye_(cropped).webp",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Don_Frye_%28cropped%29.webp/500px-Don_Frye_%28cropped%29.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Don_Frye_%28cropped%29.webp/500px-Don_Frye_%28cropped%29.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/271fe91f4ba9d2c5.webp"
   }
  },
  "2747c60e42d9d75f": {
@@ -2003,6 +2054,11 @@
   "wikidata": "Q47523135",
   "country": "Estados Unidos",
   "flag": "🇺🇸"
+ },
+ "285ae0b4a68221f4": {
+  "wikidata": "Q104901720",
+  "country": "Coreia do Sul",
+  "flag": "🇰🇷"
  },
  "28c55b4087a6f136": {
   "wikidata": "Q104625138"
@@ -2698,6 +2754,11 @@
    "local": "/atletas/36541f1e6c5d4955.webp"
   }
  },
+ "36549928f90f1d36": {
+  "wikidata": "Q33103827",
+  "country": "México",
+  "flag": "🇲🇽"
+ },
  "365fee2da473b177": {
   "wikidata": "Q576548",
   "country": "Estados Unidos",
@@ -3016,6 +3077,11 @@
   "country": "Canadá",
   "flag": "🇨🇦"
  },
+ "3cc506f115cbb9d5": {
+  "wikidata": "Q136475742",
+  "country": "Lituânia",
+  "flag": "🇱🇹"
+ },
  "3cf66c62d9069f43": {
   "wikidata": "Q39349685",
   "country": "Chéquia",
@@ -3276,6 +3342,11 @@
   "wikidata": "Q24430937",
   "country": "Polónia",
   "flag": "🇵🇱"
+ },
+ "4333a8e70a672eb7": {
+  "wikidata": "Q72814412",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
  },
  "436f970c9ea9169c": {
   "wikidata": "Q33105056",
@@ -4082,7 +4153,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Jay_Silva.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Jay_Silva.png/500px-Jay_Silva.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Jay_Silva.png/500px-Jay_Silva.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/53bb0d40905b87c0.webp"
   }
  },
  "53c943c873cffe90": {
@@ -4217,7 +4289,8 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Con33.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Con33.jpg/500px-Con33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Con33.jpg/500px-Con33.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/56bc9ccb609df534.webp"
   }
  },
  "56c9acc4e86046a2": {
@@ -4650,7 +4723,8 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Shinkiba1stRingCIMG3357.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Shinkiba1stRingCIMG3357.jpg/500px-Shinkiba1stRingCIMG3357.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Shinkiba1stRingCIMG3357.jpg/500px-Shinkiba1stRingCIMG3357.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/6014d25e73b669c9.webp"
   }
  },
  "601964f9654f911a": {
@@ -4847,6 +4921,11 @@
   "country": "Estados Unidos",
   "flag": "🇺🇸"
  },
+ "654ae722109a0d31": {
+  "wikidata": "Q19595437",
+  "country": "Irlanda",
+  "flag": "🇮🇪"
+ },
  "65578a75fa7900e3": {
   "wikidata": "Q10388252",
   "photo": {
@@ -5027,7 +5106,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Don_Madge_-_2018.jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Don_Madge_-_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Don_Madge_-_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/68c7ad953455c73f.webp"
   }
  },
  "68d35296f566792b": {
@@ -5057,6 +5137,19 @@
   "wikidata": "Q30070260",
   "country": "Canadá",
   "flag": "🇨🇦"
+ },
+ "6902fcf0610dd303": {
+  "wikidata": "Q106622904",
+  "country": "Polónia",
+  "flag": "🇵🇱",
+  "photo": {
+   "author": "Borys Mankowski TV",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jakub_Wik%C5%82acz.png",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Jakub_Wik%C5%82acz.png/500px-Jakub_Wik%C5%82acz.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/6902fcf0610dd303.webp"
+  }
  },
  "69a400af4420cd6a": {
   "wikidata": "Q20156205",
@@ -5267,6 +5360,19 @@
  "6d68c1afe954f121": {
   "wikidata": "Q83093836"
  },
+ "6da99156486ed6c2": {
+  "wikidata": "Q6136266",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸",
+  "photo": {
+   "author": "Kayceekaycee",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Josh_Burkman.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Josh_Burkman.jpg/500px-Josh_Burkman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/6da99156486ed6c2.webp"
+  }
+ },
  "6dd758d34da8d254": {
   "wikidata": "Q20744717",
   "country": "Estados Unidos",
@@ -5408,7 +5514,8 @@
    "license": "CC0",
    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "source": "https://commons.wikimedia.org/wiki/File:Grand_Master_Hugo_Duarte.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Grand_Master_Hugo_Duarte.png/500px-Grand_Master_Hugo_Duarte.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Grand_Master_Hugo_Duarte.png/500px-Grand_Master_Hugo_Duarte.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/706404da0775dcbc.webp"
   }
  },
  "70d2329a92864fdb": {
@@ -5620,6 +5727,11 @@
   "wikidata": "Q18518858",
   "country": "Brasil",
   "flag": "🇧🇷"
+ },
+ "75afb06215a07341": {
+  "wikidata": "Q38668683",
+  "country": "Rússia",
+  "flag": "🇷🇺"
  },
  "75bbd2206a15319f": {
   "wikidata": "Q5346356",
@@ -6008,6 +6120,11 @@
    "local": "/atletas/7d3caf0f96f1b33d.webp"
   }
  },
+ "7d420039bbfe7c1a": {
+  "wikidata": "Q111701050",
+  "country": "China",
+  "flag": "🇨🇳"
+ },
  "7d8435c56043b0ae": {
   "wikidata": "Q85859508",
   "country": "Croácia",
@@ -6358,7 +6475,8 @@
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Sheila_%22the_german_Tank%22_Gaff.jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Sheila_%22the_german_Tank%22_Gaff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Sheila_%22the_german_Tank%22_Gaff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/837d30395faca41e.webp"
   }
  },
  "83b00f7597e5ac83": {
@@ -6375,7 +6493,8 @@
    "license": "Public domain",
    "licenseUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Joe_Son_mugshot.jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Joe_Son_mugshot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Joe_Son_mugshot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/83b743fedde154fb.webp"
   }
  },
  "83fd97284f4bb4a4": {
@@ -6569,7 +6688,8 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Pirrello-gaetano-mma.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Pirrello-gaetano-mma.jpg/500px-Pirrello-gaetano-mma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Pirrello-gaetano-mma.jpg/500px-Pirrello-gaetano-mma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/8765559b6a29a421.webp"
   }
  },
  "879f6cae48d25baa": {
@@ -6603,10 +6723,28 @@
  "87f19d19f4cb73f8": {
   "wikidata": "Q18215341"
  },
+ "87f3bbf52e6c9dc9": {
+  "wikidata": "Q5214426",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
+ },
  "882d62561063a927": {
   "wikidata": "Q20744558",
   "country": "Estados Unidos",
   "flag": "🇺🇸"
+ },
+ "886264a0c9f4ea5e": {
+  "wikidata": "Q20047921",
+  "country": "Brasil",
+  "flag": "🇧🇷",
+  "photo": {
+   "author": "André Sergipano Muniz",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Andre_Sergipano.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Andre_Sergipano.jpg/500px-Andre_Sergipano.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/886264a0c9f4ea5e.webp"
+  }
  },
  "8866c6f509c19089": {
   "wikidata": "Q7384116",
@@ -6871,6 +7009,11 @@
    "local": "/atletas/8d3273573b85be09.webp"
   }
  },
+ "8d49545dadf9b919": {
+  "wikidata": "Q5337253",
+  "country": "México",
+  "flag": "🇲🇽"
+ },
  "8d5350fa18b79e9a": {
   "wikidata": "Q39053622",
   "country": "Reino Unido",
@@ -6908,6 +7051,19 @@
   "wikidata": "Q108911599",
   "country": "México",
   "flag": "🇲🇽"
+ },
+ "8e8e4487c621aa1c": {
+  "wikidata": "Q2056536",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸",
+  "photo": {
+   "author": "AL ASAD AIR BASE, IRAQ 12.18.2018 Photo by 1st Lt. Leland White 201st Regional Support Group",
+   "license": "Public domain",
+   "licenseUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Jake_Ellenberger_at_MMA_Holiday_Tour_at_Al_Asad_Air_Base_(cropped).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Jake_Ellenberger_at_MMA_Holiday_Tour_at_Al_Asad_Air_Base_%28cropped%29.jpg/500px-Jake_Ellenberger_at_MMA_Holiday_Tour_at_Al_Asad_Air_Base_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/8e8e4487c621aa1c.webp"
+  }
  },
  "8e9eb3fc86db0f7d": {
   "wikidata": "Q65954962",
@@ -7138,6 +7294,11 @@
   "wikidata": "Q7961698",
   "country": "Estados Unidos",
   "flag": "🇺🇸"
+ },
+ "92aed9d16794f42b": {
+  "wikidata": "Q108440457",
+  "country": "Polónia",
+  "flag": "🇵🇱"
  },
  "92b62174c175ce19": {
   "wikidata": "Q15732888",
@@ -7464,6 +7625,19 @@
    "local": "/atletas/99dd0147dc4ef80c.webp"
   }
  },
+ "99df7d0a2a08a8a8": {
+  "wikidata": "Q11717161",
+  "country": "Polónia",
+  "flag": "🇵🇱",
+  "photo": {
+   "author": "Artur Andrzej",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jan_B%C5%82achowicz.jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Jan_B%C5%82achowicz.jpg/500px-Jan_B%C5%82achowicz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/99df7d0a2a08a8a8.webp"
+  }
+ },
  "9a2d3567abc02e34": {
   "wikidata": "Q19955836",
   "country": "Coreia do Sul",
@@ -7724,7 +7898,8 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Cindy_Dandois_1_(cropped).png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Cindy_Dandois_1_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Cindy_Dandois_1_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/9eef6584fab21fbb.webp"
   }
  },
  "9f1641c08cf8fbe2": {
@@ -7866,6 +8041,11 @@
   "wikidata": "Q72393792",
   "country": "Argentina",
   "flag": "🇦🇷"
+ },
+ "a13d755965a4ec9f": {
+  "wikidata": "Q111801935",
+  "country": "China",
+  "flag": "🇨🇳"
  },
  "a149d6bc670cdb60": {
   "wikidata": "Q5317102",
@@ -8137,6 +8317,19 @@
   "country": "Índia",
   "flag": "🇮🇳"
  },
+ "a7897d200692ab64": {
+  "wikidata": "Q12582720",
+  "country": "Coreia do Sul",
+  "flag": "🇰🇷",
+  "photo": {
+   "author": "acrofan.com",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kang_Kyung-Ho_from_acrofan.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Kang_Kyung-Ho_from_acrofan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/a7897d200692ab64.webp"
+  }
+ },
  "a78a87d8c2bbb1cb": {
   "wikidata": "Q57210873",
   "country": "Lituânia",
@@ -8236,7 +8429,8 @@
    "license": "CC BY 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:CM_Punk_at_San_Diego_Comic_Con_2026.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/CM_Punk_at_San_Diego_Comic_Con_2026.jpg/500px-CM_Punk_at_San_Diego_Comic_Con_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/CM_Punk_at_San_Diego_Comic_Con_2026.jpg/500px-CM_Punk_at_San_Diego_Comic_Con_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/a8c9d16fe2a14d72.webp"
   }
  },
  "a8ea84cbe1655f0a": {
@@ -8256,7 +8450,8 @@
    "license": "CC0",
    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "source": "https://commons.wikimedia.org/wiki/File:Mats_Nilsson_MMA_Fighter.JPG",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Mats_Nilsson_MMA_Fighter.JPG/500px-Mats_Nilsson_MMA_Fighter.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Mats_Nilsson_MMA_Fighter.JPG/500px-Mats_Nilsson_MMA_Fighter.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/a9bcf8717dd12532.webp"
   }
  },
  "a9d6e047ce48ab63": {
@@ -8488,7 +8683,8 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Joaquim_%22Netto_BJJ%22_Silva_por_Photo_Fight.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Joaquim_%22Netto_BJJ%22_Silva_por_Photo_Fight.png/500px-Joaquim_%22Netto_BJJ%22_Silva_por_Photo_Fight.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Joaquim_%22Netto_BJJ%22_Silva_por_Photo_Fight.png/500px-Joaquim_%22Netto_BJJ%22_Silva_por_Photo_Fight.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/ae7fe94f117f98cf.webp"
   }
  },
  "ae81a3ac7b260411": {
@@ -8505,6 +8701,11 @@
   "wikidata": "Q2708944",
   "country": "Afeganistão",
   "flag": "🇦🇫"
+ },
+ "aed06011bf62237b": {
+  "wikidata": "Q487339",
+  "country": "Coreia do Sul",
+  "flag": "🇰🇷"
  },
  "aee8eecfc4bfb1e7": {
   "wikidata": "Q4935601",
@@ -8569,7 +8770,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Ikram_Aliskerov_2024.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Ikram_Aliskerov_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Ikram_Aliskerov_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/b07aed698fba8624.webp"
   }
  },
  "b08012bbe542592a": {
@@ -8699,6 +8901,11 @@
   "country": "Estados Unidos",
   "flag": "🇺🇸"
  },
+ "b39f7a6c2be17ee8": {
+  "wikidata": "Q142983897",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
+ },
  "b3cb9dfccff3be76": {
   "wikidata": "Q55392509",
   "photo": {
@@ -8706,7 +8913,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:ParnasseMMA2023.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/ParnasseMMA2023.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/ParnasseMMA2023.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/b3cb9dfccff3be76.webp"
   }
  },
  "b3d21b2610dcfaeb": {
@@ -8756,7 +8964,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Alistair_Overeem.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Alistair_Overeem.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Alistair_Overeem.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/b4ad3a06ee4d660c.webp"
   }
  },
  "b4b496ec2197ee3e": {
@@ -8801,7 +9010,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Ricardo_Prasel.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Ricardo_Prasel.png/500px-Ricardo_Prasel.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Ricardo_Prasel.png/500px-Ricardo_Prasel.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/b51d0ed3782a1bf5.webp"
   }
  },
  "b53c46f613f6f248": {
@@ -8851,6 +9061,24 @@
   "wikidata": "Q7693941",
   "country": "Estados Unidos",
   "flag": "🇺🇸"
+ },
+ "b6452706b373eea1": {
+  "wikidata": "Q24258839",
+  "country": "Brasil",
+  "flag": "🇧🇷",
+  "photo": {
+   "author": "Show Me The Money",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Renato_Moicano_2024.png",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Renato_Moicano_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/b6452706b373eea1.webp"
+  }
+ },
+ "b671bdf981ad527d": {
+  "wikidata": "Q134725249",
+  "country": "Coreia do Sul",
+  "flag": "🇰🇷"
  },
  "b6850671a008bf9a": {
   "wikidata": "Q1402979",
@@ -9467,7 +9695,8 @@
    "license": "CC0",
    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "source": "https://commons.wikimedia.org/wiki/File:Diego_Brandao_BJJ.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Diego_Brandao_BJJ.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/63/Diego_Brandao_BJJ.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/c2e3e67b5911bfb7.webp"
   }
  },
  "c3218c810959d279": {
@@ -9497,7 +9726,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Mirko_Cro_Cop.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Mirko_Cro_Cop.png/500px-Mirko_Cro_Cop.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Mirko_Cro_Cop.png/500px-Mirko_Cro_Cop.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/c32fb8c0f6471a4d.webp"
   }
  },
  "c34e5849184b08c3": {
@@ -9545,7 +9775,8 @@
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Clay_Guida.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Clay_Guida.png/500px-Clay_Guida.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Clay_Guida.png/500px-Clay_Guida.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/c47df9303d318c67.webp"
   }
  },
  "c482c8605455a213": {
@@ -9731,7 +9962,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Fiziev_2023.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Fiziev_2023.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Fiziev_2023.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/c814b4c899793af6.webp"
   }
  },
  "c849740a3ff51931": {
@@ -9743,7 +9975,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:TJ_Dillashaw.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/TJ_Dillashaw.png/500px-TJ_Dillashaw.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/TJ_Dillashaw.png/500px-TJ_Dillashaw.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/c849740a3ff51931.webp"
   }
  },
  "c878270af633eb11": {
@@ -10043,7 +10276,8 @@
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:War_Machine_2009.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/War_Machine_2009.jpg/500px-War_Machine_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/War_Machine_2009.jpg/500px-War_Machine_2009.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/cd7bafbeee1f29a0.webp"
   }
  },
  "cd85b48dc880fabd": {
@@ -10081,7 +10315,8 @@
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:PatMiletich.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/PatMiletich.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/PatMiletich.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/cedfdf8d423d500c.webp"
   }
  },
  "cf1a88371c8cb690": {
@@ -10121,7 +10356,8 @@
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Thales_Leites.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Thales_Leites.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Thales_Leites.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/cfb65863d5099327.webp"
   }
  },
  "cffb87059e645bd1": {
@@ -10202,7 +10438,8 @@
    "license": "CC BY-SA 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:James_Toney2011.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/James_Toney2011.jpg/500px-James_Toney2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/James_Toney2011.jpg/500px-James_Toney2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/d10b35152277cf98.webp"
   }
  },
  "d1528ac5675558b1": {
@@ -10260,7 +10497,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:GregoryRodrigues.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/GregoryRodrigues.png/500px-GregoryRodrigues.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/GregoryRodrigues.png/500px-GregoryRodrigues.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/d1c65d2cf2925ddd.webp"
   }
  },
  "d1e1fdcea7c8a90a": {
@@ -10290,7 +10528,8 @@
    "license": "CC BY 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Shorty_Torres_Wikipedia.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Shorty_Torres_Wikipedia.jpg/500px-Shorty_Torres_Wikipedia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Shorty_Torres_Wikipedia.jpg/500px-Shorty_Torres_Wikipedia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/d2036f31c035e0d1.webp"
   }
  },
  "d221ee27afc7a60e": {
@@ -10407,7 +10646,8 @@
    "license": "CC BY 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Kai_Asakura_2023.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Kai_Asakura_2023.png/500px-Kai_Asakura_2023.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Kai_Asakura_2023.png/500px-Kai_Asakura_2023.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/d33da8a3d82bdb62.webp"
   }
  },
  "d343df8ba11f4c4e": {
@@ -10460,6 +10700,11 @@
    "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Norma_Dumont_OF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
    "local": "/atletas/d3f5d33d61cd00c9.webp"
   }
+ },
+ "d3f89fa685bd8420": {
+  "wikidata": "Q140546496",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
  },
  "d403b1a6f278c95e": {
   "wikidata": "Q105183057",
@@ -10530,7 +10775,8 @@
    "license": "CC BY-SA 2.5",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
    "source": "https://commons.wikimedia.org/wiki/File:Joe_Riggs.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Joe_Riggs.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Joe_Riggs.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/d512d9f204059f57.webp"
   }
  },
  "d549cefc7c54ab78": {
@@ -10545,6 +10791,11 @@
    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Reinier_post_training_2.jpg/500px-Reinier_post_training_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
    "local": "/atletas/d549cefc7c54ab78.webp"
   }
+ },
+ "d5bab53a1a603aac": {
+  "wikidata": "Q143202715",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
  },
  "d5ed14b2153c6ed2": {
   "wikidata": "Q311016",
@@ -10573,6 +10824,19 @@
   "wikidata": "Q6768133",
   "country": "Estados Unidos",
   "flag": "🇺🇸"
+ },
+ "d661ce4da776fc20": {
+  "wikidata": "Q54218657",
+  "country": "Rússia",
+  "flag": "🇷🇺",
+  "photo": {
+   "author": "kremlin.ru",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_at_award_ceremonies_(2026-04-22)_24(cropped).jpg",
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Vladimir_Putin_at_award_ceremonies_%282026-04-22%29_24%28cropped%29.jpg/500px-Vladimir_Putin_at_award_ceremonies_%282026-04-22%29_24%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/d661ce4da776fc20.webp"
+  }
  },
  "d66a46de8d705353": {
   "wikidata": "Q112628298",
@@ -10690,7 +10954,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Cody_Garbrandt.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Cody_Garbrandt.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Cody_Garbrandt.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/d8c7c61b176e3994.webp"
   }
  },
  "d8da10db80131bec": {
@@ -10863,6 +11128,9 @@
    "local": "/atletas/dccb63727f2f5f74.webp"
   }
  },
+ "dd12382f28296f7b": {
+  "wikidata": "Q15903353"
+ },
  "dd6103dd7127db1d": {
   "wikidata": "Q108332236",
   "photo": {
@@ -10870,7 +11138,8 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Mike-malott-2023-ufc-fighter-canada.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Mike-malott-2023-ufc-fighter-canada.png/500px-Mike-malott-2023-ufc-fighter-canada.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Mike-malott-2023-ufc-fighter-canada.png/500px-Mike-malott-2023-ufc-fighter-canada.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/dd6103dd7127db1d.webp"
   }
  },
  "dd8aec6de7035943": {
@@ -10882,7 +11151,8 @@
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Dan_Evensen.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Dan_Evensen.jpg/500px-Dan_Evensen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Dan_Evensen.jpg/500px-Dan_Evensen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/dd8aec6de7035943.webp"
   }
  },
  "dd992d569aaebee6": {
@@ -11021,7 +11291,8 @@
    "license": "CC BY 2.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:HermesFranca.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/HermesFranca.png/500px-HermesFranca.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/HermesFranca.png/500px-HermesFranca.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/e0ec3c3b6b611f7e.webp"
   }
  },
  "e1147d3d2dabe1ce": {
@@ -11090,6 +11361,19 @@
   "wikidata": "Q7487426",
   "country": "Estados Unidos",
   "flag": "🇺🇸"
+ },
+ "e2ccd9a9ace60de7": {
+  "wikidata": "Q24642508",
+  "country": "Rússia",
+  "flag": "🇷🇺",
+  "photo": {
+   "author": "MMAnytt",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Alexey_Kunchenko_at_UFC_Fight_Night_136.jpg",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Alexey_Kunchenko_at_UFC_Fight_Night_136.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/e2ccd9a9ace60de7.webp"
+  }
  },
  "e2f6b2769aaedd6c": {
   "wikidata": "Q74099016",
@@ -11168,7 +11452,8 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Mehdi_Baghdad.jpg",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Mehdi_Baghdad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Mehdi_Baghdad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/e4d2564ea0e34e2b.webp"
   }
  },
  "e4faa79383c9f214": {
@@ -11365,7 +11650,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Alexa_Grasso_2023_03.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Alexa_Grasso_2023_03.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Alexa_Grasso_2023_03.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/e8b731feff72294b.webp"
   }
  },
  "e90a2f22417af68e": {
@@ -11439,7 +11725,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Muradov2021.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Muradov2021.png/500px-Muradov2021.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Muradov2021.png/500px-Muradov2021.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/ea7e5bc78d9de658.webp"
   }
  },
  "eabf206b162b3b83": {
@@ -11461,7 +11748,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Arman_Tsarukyan_2024.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Arman_Tsarukyan_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Arman_Tsarukyan_2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/eae48ff31db420c2.webp"
   }
  },
  "eaea0fc7b76525a8": {
@@ -11570,7 +11858,8 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Sage_Northcutt.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Sage_Northcutt.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Sage_Northcutt.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/ed9d8ee3a4239b1c.webp"
   }
  },
  "edad57b3dddf2168": {
@@ -11662,7 +11951,8 @@
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Mark_Striegl.jpg",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Mark_Striegl.jpg/500px-Mark_Striegl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Mark_Striegl.jpg/500px-Mark_Striegl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/ef1182eb28c17d4e.webp"
   }
  },
  "ef5dcb10d2bd4b0f": {
@@ -11723,7 +12013,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Tyron_Woodley.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Tyron_Woodley.png/500px-Tyron_Woodley.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Tyron_Woodley.png/500px-Tyron_Woodley.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/effd9de9937996f8.webp"
   }
  },
  "f046d724d2a84ac5": {
@@ -11755,7 +12046,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:SergeiPavlovich2018.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/SergeiPavlovich2018.png/500px-SergeiPavlovich2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/SergeiPavlovich2018.png/500px-SergeiPavlovich2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/f14cf73e51b29254.webp"
   }
  },
  "f14f644d41ade29f": {
@@ -11803,7 +12095,8 @@
    "license": "CC BY-SA 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:KamaruUsmanPress2018.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/KamaruUsmanPress2018.png/500px-KamaruUsmanPress2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/KamaruUsmanPress2018.png/500px-KamaruUsmanPress2018.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/f1b2aa7853d1ed6e.webp"
   }
  },
  "f1d64ae34e088832": {
@@ -11830,7 +12123,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Leon_Edwards_2021.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Leon_Edwards_2021.png/500px-Leon_Edwards_2021.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Leon_Edwards_2021.png/500px-Leon_Edwards_2021.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/f1fac969a1d70b08.webp"
   }
  },
  "f2477cf43c4975cc": {
@@ -11873,7 +12167,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Robbie_Lawler.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Robbie_Lawler.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Robbie_Lawler.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/f2925e6db404bf1d.webp"
   }
  },
  "f29a6350c69f4a33": {
@@ -12052,7 +12347,8 @@
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Jessica_Eye.png",
-   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Jessica_Eye.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   "url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Jessica_Eye.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+   "local": "/atletas/f72465a784c1b084.webp"
   }
  },
  "f7467152fd9f18a2": {
@@ -12165,7 +12461,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Curtis_Blaydes_at_UFC_221.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Curtis_Blaydes_at_UFC_221.png/500px-Curtis_Blaydes_at_UFC_221.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Curtis_Blaydes_at_UFC_221.png/500px-Curtis_Blaydes_at_UFC_221.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/fa6796c55d6c5440.webp"
   }
  },
  "fa8b9e6b0c2269f8": {
@@ -12383,7 +12680,8 @@
    "license": "CC BY 3.0",
    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Ra%C3%BAl_Rosas_Jr._2024.png",
-   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Ra%C3%BAl_Rosas_Jr._2024.png/500px-Ra%C3%BAl_Rosas_Jr._2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Ra%C3%BAl_Rosas_Jr._2024.png/500px-Ra%C3%BAl_Rosas_Jr._2024.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "local": "/atletas/fe2babf95de24fb1.webp"
   }
  },
  "fe5a9547479396ab": {

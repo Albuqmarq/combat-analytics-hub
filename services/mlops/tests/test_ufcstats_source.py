@@ -68,3 +68,10 @@ def test_avisa_quando_a_fonte_para():
     check_fresh(pd.Timestamp("2026-01-24"), "2025-12-13")  # pausa normal de fim de ano
     with pytest.raises(SystemExit, match="Dados parados"):
         check_fresh(pd.Timestamp("2026-03-01"), "2025-12-13")
+
+
+def test_nome_de_luta_vem_do_id_do_ufc():
+    from app.pipeline.ufcstats_source import _name_key
+    from app.pipeline.wikidata_source import _name_from_ufc_id
+    assert _name_from_ufc_id("charles-oliveira") == _name_key("Charles Oliveira")
+    assert _name_from_ufc_id("bruno-silva-2") == _name_key("Bruno Silva")

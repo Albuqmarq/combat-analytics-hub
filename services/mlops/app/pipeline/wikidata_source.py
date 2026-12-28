@@ -35,7 +35,7 @@ STORED_WIDTH = 360
 FREE_LICENSE = re.compile(r"^(cc0|cc[ -]by(-sa)?[ -]\d|public domain|pd\b)", re.I)
 
 # P9722 = UFC athlete ID: garante que a pessoa e mesmo atleta do UFC.
-QUERY_PEOPLE = "SELECT ?i ?dob ?img WHERE { ?i wdt:P9722 []; wdt:P569 ?dob. OPTIONAL { ?i wdt:P18 ?img } }"
+QUERY_PEOPLE = "SELECT ?i ?ufc ?dob ?img WHERE { ?i wdt:P9722 ?ufc; wdt:P569 ?dob. OPTIONAL { ?i wdt:P18 ?img } }"
 QUERY_COUNTRY = "SELECT ?i ?c WHERE { ?i wdt:P9722 []; wdt:P27 ?c }"
 QUERY_COUNTRY_NAMES = """SELECT ?c ?country ?iso WHERE { VALUES ?c { %s }
   ?c rdfs:label ?country. FILTER(LANG(?country)="pt") OPTIONAL { ?c wdt:P297 ?iso } }"""
@@ -69,11 +69,18 @@ def _text(value):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", value or ""))).strip() or None
 
 
+def _name_from_ufc_id(ufc_id):
+    """O ID do UFC traz o nome de luta ("charles-oliveira"), as vezes mais curto que o
+    nome completo do Wikidata ("Charles Oliveira da Silva")."""
+    return _name_key(re.sub(r"-\d+$", "", ufc_id).replace("-", " "))
+
+
 def _people():
     people = {}
     for r in _sparql(QUERY_PEOPLE):
         p = people.setdefault(r["i"], {"dobs": set(), "names": set(), "countries": {}, "file": None})
         p["dobs"].add(r["dob"][:10])
+        p["names"].add(_name_from_ufc_id(r["ufc"]))
         if r.get("img"):
             p["file"] = unquote(r["img"].rsplit("/", 1)[-1])
     citizenship = _sparql(QUERY_COUNTRY)

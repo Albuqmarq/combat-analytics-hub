@@ -1,5 +1,5 @@
 import { FighterAvatar, PhotoCredit } from '@/components/fighter-avatar'
-import { show, type Fighter } from '@/lib/fighters'
+import { divisionLimitKg, show, type Fighter } from '@/lib/fighters'
 import type { PredictionMode } from '@/lib/predict'
 import { cn } from '@/lib/utils'
 
@@ -25,7 +25,7 @@ export function TaleOfTheTape({ red, blue, mode }: { red: Fighter; blue: Fighter
     { label: 'Cartel', red: red.record, blue: blue.record },
     { label: 'Altura', red: show(red.heightCm, ' cm'), blue: show(blue.heightCm, ' cm'), physical: true },
     { label: 'Envergadura', red: show(red.reachCm, ' cm'), blue: show(blue.reachCm, ' cm'), better: compare(red.reachCm, blue.reachCm), physical: true },
-    { label: 'Peso', red: show(red.weightKg, ' kg'), blue: show(blue.weightKg, ' kg'), physical: true },
+    { label: 'Peso até', red: show(divisionLimitKg(red.division), ' kg'), blue: show(divisionLimitKg(blue.division), ' kg'), physical: true },
     { label: 'Idade', red: show(red.age), blue: show(blue.age), better: compare(red.age, blue.age, false) },
     { label: 'Rating', red: `${Math.round(red.elo)}`, blue: `${Math.round(blue.elo)}`, better: compare(red.elo, blue.elo) },
     { label: 'Sequência', red: streak(red.streak), blue: streak(blue.streak), better: compare(red.streak, blue.streak) },
@@ -90,7 +90,7 @@ function FighterCard({ fighter, corner, className }: { fighter: Fighter; corner:
       <FighterAvatar name={fighter.name} photo={fighter.photo} corner={corner} className="w-24 text-sm md:w-full md:text-lg" />
       <div>
         <p className="font-display text-xl font-bold uppercase leading-tight">{fighter.name}</p>
-        <p className="text-sm text-muted-foreground">{fighter.country ?? fighter.division}</p>
+        <p className="text-sm text-muted-foreground">{[fighter.division, fighter.country].filter(Boolean).join(' · ')}</p>
         <PhotoCredit photo={fighter.photo} className="mt-1" />
       </div>
     </div>

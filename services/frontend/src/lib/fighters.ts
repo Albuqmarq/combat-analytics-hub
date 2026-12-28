@@ -102,6 +102,17 @@ export function methodLabel(method: string | null): string | null {
   return method && (METHOD_PT[method] ?? method)
 }
 
+// Limite oficial de cada categoria, em kg. O peso do perfil no UFC Stats fica desatualizado
+// quando o atleta muda de categoria.
+const DIVISION_LIMIT_KG: Record<string, number> = {
+  Palha: 52.2, Mosca: 56.7, Galo: 61.2, Pena: 65.8, Leve: 70.3,
+  'Meio-médio': 77.1, Médio: 83.9, 'Meio-pesado': 93, Pesado: 120.2,
+}
+
+export function divisionLimitKg(division: string | null): number | null {
+  return DIVISION_LIMIT_KG[division?.replace(' feminino', '') ?? ''] ?? null
+}
+
 export function show(value: string | number | null, unit = ''): string {
   if (value === null) return 'Sem dado'
   const text = typeof value === 'number' ? value.toLocaleString('pt-BR', { maximumFractionDigits: 0 }) : value

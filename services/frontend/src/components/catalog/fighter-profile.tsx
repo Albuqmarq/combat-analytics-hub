@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { FighterAvatar, PhotoCredit } from '@/components/fighter-avatar'
 import { StyleRadar } from '@/components/style-radar'
-import { STYLE_AXES, methodLabel, show, type Fighter } from '@/lib/fighters'
+import { STYLE_AXES, divisionLimitKg, methodLabel, show, type Fighter } from '@/lib/fighters'
 import { cn } from '@/lib/utils'
 
 const RESULT_LABEL = { V: 'Vitória', D: 'Derrota', E: 'Empate', NC: 'Sem resultado' }
@@ -17,7 +17,7 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
   const physical = [
     { label: 'Altura', value: show(fighter.heightCm, ' cm') },
     { label: 'Envergadura', value: show(fighter.reachCm, ' cm') },
-    { label: 'Peso', value: show(fighter.weightKg, ' kg') },
+    { label: 'Peso até', value: show(divisionLimitKg(fighter.division), ' kg') },
     { label: 'Idade', value: show(fighter.age, ' anos') },
   ]
 

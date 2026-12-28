@@ -23,6 +23,8 @@ logger = logging.getLogger(__name__)
 
 BASE = Path(__file__).resolve().parents[2]
 ENRICHMENT = BASE / "data" / "enrichment" / "athletes.json"
+# Categoria das lutas em que o UFC Stats nao informa (cinturao BMF), cada uma com a fonte.
+DIVISION_FIXES = BASE / "data" / "enrichment" / "divisions.json"
 # Com menos lutas que isto, so entra quem esta em atividade.
 MIN_FIGHTS = 3
 ACTIVE_DAYS = 730
@@ -121,6 +123,12 @@ def build_catalog():
     df = pd.read_csv(BASE / "data" / "raw" / "master.csv", low_memory=False)
     _, history, elos = build_temporal_features(df, return_history=True)
     df["event_date"] = pd.to_datetime(df["event_date"], errors="coerce")
+    fixes = json.loads(DIVISION_FIXES.read_text(encoding="utf-8"))
+    unknown = df["weight_class"] == "Bout"
+    df.loc[unknown, "weight_class"] = df["fight_id"].map({k: v["division"] for k, v in fixes.items()}).fillna("Bout")
+    recent = df["event_date"] >= df["event_date"].max() - pd.Timedelta(days=ACTIVE_DAYS)
+    for r in df[recent & (df["weight_class"] == "Bout")].itertuples():
+        logger.warning(f"Luta sem categoria na fonte: {r.event_name} | {r.r_fighter_name} x {r.b_fighter_name} | {r.fight_id}")
     athletes = _fights_by_athlete(df.dropna(subset=["event_date"]))
     today = pd.Timestamp.now().normalize()
     extra = json.loads(ENRICHMENT.read_text(encoding="utf-8")) if ENRICHMENT.exists() else {}
