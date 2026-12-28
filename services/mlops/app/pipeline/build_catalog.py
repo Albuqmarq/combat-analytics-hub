@@ -15,7 +15,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from app.pipeline.feature_engineering import ROLLING_STATS, build_temporal_features, fighter_state, parse_height
+from app.pipeline.feature_engineering import (
+    FORM_STATS, ROLLING_STATS, build_temporal_features, fight_minutes, fighter_state, parse_height,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -82,13 +84,9 @@ def _fights_by_athlete(df):
 
 
 def _duration(row):
-    """Duracao real da luta em segundos, somando os rounds completos antes do ultimo."""
-    try:
-        minutes, seconds = str(row["finish_time"]).split(":")
-        rounds = [int(m) for m in str(row["time_format"]).split("(")[1].split(")")[0].split("-")]
-        return sum(rounds[: int(row["finish_round"]) - 1]) * 60 + int(minutes) * 60 + int(seconds)
-    except (ValueError, IndexError):
-        return None
+    """Duracao real da luta em segundos."""
+    minutes = fight_minutes(row)
+    return None if math.isnan(minutes) else round(minutes * 60)
 
 
 def _ratio(a, b):
@@ -165,8 +163,11 @@ def build_catalog():
             "lastFightDate": str(fights[-1]["date"].date()),
             "elo": round(state["elo"], 1), "streak": state["streak"], "numFights": state["num_fights"],
             "winRate": _val(state["win_rate_5"], 4), "finishRate": _val(finish, 4),
-            # As mesmas medias moveis usadas no treino, sem arredondar para exibicao.
-            "rolling": {s: _val(state[f"roll_{s}"], 4) for s in ROLLING_STATS},
+            # As mesmas medidas usadas no treino, sem arredondar para exibicao.
+            "rolling": {
+                **{s: _val(state[f"roll_{s}"], 4) for s in ROLLING_STATS},
+                **{s: _val(state[s], 4) for s in FORM_STATS},
+            },
             "stats": {
                 "striking": _val(career.get("str_acc"), 0), "takedown": _val(career.get("td_acc"), 0),
                 "titleFights": int(sum(f["title"] == 1 for f in fights)),

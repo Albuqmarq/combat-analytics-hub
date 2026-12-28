@@ -1,28 +1,67 @@
 {
-    "accuracy": 0.6075,
-    "roc_auc": 0.6517,
-    "log_loss": 0.6539,
-    "brier": 0.2311,
+    "accuracy": 0.6319,
+    "roc_auc": 0.6754,
+    "log_loss": 0.6409,
+    "brier": 0.2252,
     "baseline_elo_accuracy": 0.5405,
-    "n_features": 26,
-    "n_train": 8012,
-    "n_val": 1717,
+    "n_features": 41,
+    "n_train": 9729,
     "n_test": 1717,
     "n_final": 11446,
     "test_period": [
         "2024-01-20",
         "2026-12-12"
     ],
+    "temporal_cv": {
+        "accuracy": 0.61,
+        "roc_auc": 0.6405,
+        "log_loss": 0.6559,
+        "brier": 0.2321,
+        "folds": {
+            "2016": {
+                "accuracy": 0.6315,
+                "fights": 483
+            },
+            "2017": {
+                "accuracy": 0.6,
+                "fights": 485
+            },
+            "2018": {
+                "accuracy": 0.6111,
+                "fights": 522
+            },
+            "2019": {
+                "accuracy": 0.5714,
+                "fights": 553
+            },
+            "2020": {
+                "accuracy": 0.6423,
+                "fights": 492
+            },
+            "2021": {
+                "accuracy": 0.5824,
+                "fights": 546
+            },
+            "2022": {
+                "accuracy": 0.6306,
+                "fights": 582
+            },
+            "2023": {
+                "accuracy": 0.6145,
+                "fights": 581
+            }
+        }
+    },
     "top_features": {
-        "delta_elo": 0.0938,
-        "delta_win_rate": 0.0916,
-        "delta_age": 0.0909,
-        "r_age_over35": 0.0645,
-        "delta_finish_rate": 0.053,
-        "b_age_over35": 0.05,
-        "delta_roll_sig_str_landed_ground": 0.0486,
-        "delta_roll_sig_str_landed_head": 0.0485,
-        "delta_reach": 0.0456,
-        "delta_roll_td_atmp": 0.041
+        "delta_decay_win": 0.1758,
+        "delta_fights_2y": 0.0629,
+        "delta_age": 0.0556,
+        "delta_elo": 0.0485,
+        "delta_roll_sig_str_landed_head": 0.0429,
+        "delta_sig_diff_pm": 0.0425,
+        "delta_roll_sig_landed": 0.0364,
+        "delta_reach": 0.0319,
+        "delta_roll_td_success": 0.0318,
+        "r_age_over35": 0.0284
     }
 }

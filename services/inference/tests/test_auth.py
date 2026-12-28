@@ -6,6 +6,7 @@ from fastapi.testclient import TestClient
 os.environ["INTERNAL_API_KEY"] = "test_key_123"
 
 from app.main import app
+from app.schemas.predict import PredictionFeatures
 
 client = TestClient(app)
 
@@ -17,13 +18,13 @@ def test_health_check_public():
 
 def test_predict_without_auth_header():
     """Requisicoes para /predict sem o header interno devem ser bloqueadas."""
-    payload = {"features": {"delta_elo": 0.0, "delta_days_inactive": 0.0, "delta_streak": 0.0, "delta_win_rate": 0.0, "delta_finish_rate": 0.0, "delta_experience": 0.0, "delta_height": 0.0, "delta_reach": 0.0, "delta_age": 0.0, "r_age_over35": 0, "b_age_over35": 0, "stance_matchup": 0.0, "delta_roll_sig_landed": 0.0, "delta_roll_sig_atmp": 0.0, "delta_roll_kd": 0.0, "delta_roll_td_success": 0.0, "delta_roll_td_atmp": 0.0, "delta_roll_sub_att": 0.0, "delta_roll_ctrl_seconds": 0.0, "delta_roll_sig_str_landed_head": 0.0, "delta_roll_sig_str_landed_body": 0.0, "delta_roll_sig_str_landed_leg": 0.0, "delta_roll_sig_str_landed_distance": 0.0, "delta_roll_sig_str_landed_clinch": 0.0, "delta_roll_sig_str_landed_ground": 0.0, "delta_roll_total_str_landed": 0.0}}
+    payload = {"features": {k: 0.0 for k in PredictionFeatures.model_fields}}
     response = client.post("/predict", json=payload)
     assert response.status_code == 403
 
 def test_predict_with_valid_auth_header():
     """Requisicoes com a chave correta devem ser processadas com sucesso."""
-    payload = {"features": {"delta_elo": 0.0, "delta_days_inactive": 0.0, "delta_streak": 0.0, "delta_win_rate": 0.0, "delta_finish_rate": 0.0, "delta_experience": 0.0, "delta_height": 0.0, "delta_reach": 0.0, "delta_age": 0.0, "r_age_over35": 0, "b_age_over35": 0, "stance_matchup": 0.0, "delta_roll_sig_landed": 0.0, "delta_roll_sig_atmp": 0.0, "delta_roll_kd": 0.0, "delta_roll_td_success": 0.0, "delta_roll_td_atmp": 0.0, "delta_roll_sub_att": 0.0, "delta_roll_ctrl_seconds": 0.0, "delta_roll_sig_str_landed_head": 0.0, "delta_roll_sig_str_landed_body": 0.0, "delta_roll_sig_str_landed_leg": 0.0, "delta_roll_sig_str_landed_distance": 0.0, "delta_roll_sig_str_landed_clinch": 0.0, "delta_roll_sig_str_landed_ground": 0.0, "delta_roll_total_str_landed": 0.0}}
+    payload = {"features": {k: 0.0 for k in PredictionFeatures.model_fields}}
     headers = {"x-internal-api-key": "test_key_123"}
     response = client.post("/predict", json=payload, headers=headers)
     assert response.status_code == 200
@@ -41,14 +42,7 @@ def test_reload_model_with_auth():
     assert response.json()["status"] == "success"
 
 
-FEATURES = (
-    "delta_elo delta_days_inactive delta_streak delta_win_rate delta_finish_rate delta_experience "
-    "delta_height delta_reach delta_age r_age_over35 b_age_over35 stance_matchup delta_roll_sig_landed "
-    "delta_roll_sig_atmp delta_roll_kd delta_roll_td_success delta_roll_td_atmp delta_roll_sub_att "
-    "delta_roll_ctrl_seconds delta_roll_sig_str_landed_head delta_roll_sig_str_landed_body "
-    "delta_roll_sig_str_landed_leg delta_roll_sig_str_landed_distance delta_roll_sig_str_landed_clinch "
-    "delta_roll_sig_str_landed_ground delta_roll_total_str_landed"
-).split()
+FEATURES = list(PredictionFeatures.model_fields)
 
 
 def _predict(features):

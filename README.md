@@ -63,11 +63,14 @@ Correções feitas no Admin do Django são preservadas nas atualizações.
 ## O modelo de IA
 
 - **Alvo:** probabilidade de vitória de cada lutador em um confronto.
-- **Features (26):** diferenças entre os dois atletas em Elo, idade, medidas, sequência, resultados
-  recentes, inatividade, experiência e médias das últimas cinco lutas.
-- **Avaliação:** treina no passado e testa em lutas posteriores, que o modelo nunca viu. As métricas
-  atuais ficam em [metrics.json](services/mlops/models/metrics.json). O modelo publicado é reajustado
-  com todas as lutas depois da avaliação.
+- **Features (41):** diferenças entre os dois atletas em Elo, idade, medidas, sequência, resultados
+  recentes (lutas antigas pesam menos), nível dos adversários, nocautes sofridos, ritmo e defesa por
+  minuto, e médias das últimas cinco lutas.
+- **Validação cruzada temporal:** cada ano, de 2016 a 2023, é previsto por um modelo treinado só com
+  os anos anteriores. As features e os parâmetros foram escolhidos por ela.
+- **Teste final:** lutas de 2024 em diante, fora do treino e dessas escolhas. As métricas atuais
+  ficam em [metrics.json](services/mlops/models/metrics.json). O modelo publicado é reajustado com
+  todas as lutas depois da avaliação.
 - **Simetria:** cada luta é prevista nas duas ordens e o resultado é a média, então trocar os
   atletas de lado não muda o favorito.
 - **Explicabilidade:** SHAP aponta os fatores que mais pesaram em cada previsão.

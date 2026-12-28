@@ -30,6 +30,21 @@ class PredictionFeatures(BaseModel):
     delta_roll_sig_str_landed_clinch: Optional[float] = Field(..., description="Diferenca da media movel de golpes no clinch")
     delta_roll_sig_str_landed_ground: Optional[float] = Field(..., description="Diferenca da media movel de golpes no chao")
     delta_roll_total_str_landed: Optional[float] = Field(..., description="Diferenca da media movel de golpes totais aterrissados")
+    delta_opp_elo: Optional[float] = Field(..., description="Diferenca de Elo medio dos ultimos 5 adversarios")
+    delta_perf_elo: Optional[float] = Field(..., description="Diferenca de rating de desempenho nas ultimas 5 lutas")
+    delta_ko_loss_2y: Optional[float] = Field(..., description="Diferenca de derrotas por nocaute em 2 anos")
+    delta_fights_2y: Optional[float] = Field(..., description="Diferenca de lutas em 2 anos")
+    delta_decay_win: Optional[float] = Field(..., description="Diferenca de aproveitamento com peso maior nas lutas recentes")
+    delta_sig_pm: Optional[float] = Field(..., description="Diferenca de golpes significativos por minuto")
+    delta_sig_abs_pm: Optional[float] = Field(..., description="Diferenca de golpes significativos sofridos por minuto")
+    delta_sig_diff_pm: Optional[float] = Field(..., description="Diferenca de saldo de golpes por minuto")
+    delta_sig_acc: Optional[float] = Field(..., description="Diferenca de precisao dos golpes")
+    delta_sig_def: Optional[float] = Field(..., description="Diferenca de defesa de golpes")
+    delta_td_p15: Optional[float] = Field(..., description="Diferenca de quedas por 15 minutos")
+    delta_td_defense: Optional[float] = Field(..., description="Diferenca de defesa de quedas")
+    delta_td_abs_p15: Optional[float] = Field(..., description="Diferenca de quedas sofridas por 15 minutos")
+    delta_ctrl_share: Optional[float] = Field(..., description="Diferenca de saldo de controle sobre o tempo de luta")
+    delta_kd_diff_p15: Optional[float] = Field(..., description="Diferenca de saldo de knockdowns por 15 minutos")
 
 class PredictRequest(BaseModel):
     features: PredictionFeatures
