@@ -81,7 +81,7 @@ const en = {
     win: 'W',
     loss: 'L',
   },
-  facts: { record: 'Record', height: 'Height', reach: 'Reach', weight: 'Weight limit', age: 'Age', rating: 'Rating', years: '' },
+  facts: { record: 'Record', overall: 'Overall', otherWeights: 'Other weights', height: 'Height', reach: 'Reach', weight: 'Weight limit', age: 'Age', rating: 'Rating', years: '' },
   result: {
     eyebrow: 'The verdict',
     even: 'Too close to call. It could go either way.',
@@ -116,6 +116,8 @@ const en = {
     radar: 'Fighting profile',
     toArena: 'Take to the arena',
     lastFights: 'Latest fights',
+    records: 'Record by division',
+    otherWeightsNote: 'Other weights: catchweight and openweight fights, and events whose divisions had different limits, such as PRIDE.',
     results: {
       V: { short: 'W', label: 'Win' }, D: { short: 'L', label: 'Loss' },
       E: { short: 'D', label: 'Draw' }, NC: { short: 'NC', label: 'No contest' },
@@ -219,7 +221,7 @@ const pt: Dictionary = {
     win: 'V',
     loss: 'D',
   },
-  facts: { record: 'Cartel', height: 'Altura', reach: 'Envergadura', weight: 'Peso até', age: 'Idade', rating: 'Rating', years: ' anos' },
+  facts: { record: 'Cartel', overall: 'Geral', otherWeights: 'Outros pesos', height: 'Altura', reach: 'Envergadura', weight: 'Peso até', age: 'Idade', rating: 'Rating', years: ' anos' },
   result: {
     eyebrow: 'O veredito',
     even: 'Luta parelha. Pode ir para qualquer lado.',
@@ -254,6 +256,8 @@ const pt: Dictionary = {
     radar: 'Perfil de luta',
     toArena: 'Levar para a arena',
     lastFights: 'Últimas lutas',
+    records: 'Cartel por categoria',
+    otherWeightsNote: 'Outros pesos: lutas em peso casado ou aberto e eventos em que as categorias tinham outro limite, como o PRIDE.',
     results: {
       V: { short: 'V', label: 'Vitória' }, D: { short: 'D', label: 'Derrota' },
       E: { short: 'E', label: 'Empate' }, NC: { short: 'NC', label: 'Sem resultado' },
@@ -301,6 +305,13 @@ const pt: Dictionary = {
 }
 
 export const dictionaries: Record<Lang, Dictionary> = { en, pt }
+
+/** Cartel na categoria atual, com o nome dela. Sem luta comparavel na categoria, mostra o geral e diz isso. */
+export function currentRecord(t: Dictionary, f: { division: string | null; record: string; divisionRecord: string | null }) {
+  return f.divisionRecord
+    ? { value: f.divisionRecord, label: divisionLabel(t, f.division) }
+    : { value: f.record, label: t.facts.overall }
+}
 
 export function divisionLabel(t: Dictionary, division: string | null) {
   return division && (t.divisions[division] ?? division)

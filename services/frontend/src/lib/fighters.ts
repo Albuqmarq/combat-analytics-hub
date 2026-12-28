@@ -42,6 +42,10 @@ export type Fighter = {
   flag: string | null
   photo: Photo | null
   record: string
+  /** Cartel so na categoria atual; null se as lutas dela tinham outro limite de peso (PRIDE, UFC antigo). */
+  divisionRecord: string | null
+  /** Uma linha por categoria, da mais recente para a mais antiga. division null = outros pesos. */
+  records: { division: string | null; record: string; fights: number }[]
   heightCm: number | null
   reachCm: number | null
   weightKg: number | null
@@ -57,7 +61,7 @@ export type Fighter = {
 }
 
 // Projecao leve usada nas listas/seletores.
-export type FighterLight = Pick<Fighter, 'id' | 'name' | 'nickname' | 'division' | 'record' | 'country' | 'flag' | 'elo' | 'active'>
+export type FighterLight = Pick<Fighter, 'id' | 'name' | 'nickname' | 'division' | 'record' | 'divisionRecord' | 'country' | 'flag' | 'elo' | 'active'>
 
 export const STYLE_AXES: (keyof StyleProfile)[] = ['volume', 'finalizacao', 'wrestling', 'jiujitsu', 'defQueda', 'defPe']
 
@@ -135,6 +139,8 @@ function adapt(d: any): Fighter {
     flag: d.flag ?? null,
     photo: d.photo?.local ? { ...d.photo, src: d.photo.local } : null,
     record: d.record,
+    divisionRecord: d.divisionRecord ?? null,
+    records: d.records ?? [],
     heightCm: d.heightCm,
     reachCm: d.reachCm,
     weightKg: d.weightKg,
@@ -167,6 +173,7 @@ export async function listFighters({ search = '', activeOnly = true, limit = 500
       nickname: it.nickname ?? null,
       division: it.category ?? null,
       record: it.record,
+      divisionRecord: it.divisionRecord ?? null,
       country: it.country,
       flag: it.flag ?? null,
       elo: it.elo,

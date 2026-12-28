@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Search } from 'lucide-react'
 import { useText } from '@/components/language'
+import { RecordBadge } from '@/components/record-badge'
 import { divisionLabel } from '@/lib/i18n'
 import { listFighters, getFighter, type Fighter, type FighterLight } from '@/lib/fighters'
 import { cn } from '@/lib/utils'
@@ -103,7 +104,7 @@ export function FighterCatalog({ initialId }: { initialId?: string }) {
                     <span className="block truncate font-display text-lg font-semibold uppercase leading-tight">{f.name}</span>
                     <span className="block text-xs text-muted-foreground">{divisionLabel(t, f.division)}</span>
                   </span>
-                  <span className="shrink-0 font-display text-base font-semibold tabular-nums text-muted-foreground">{f.record}</span>
+                  <RecordBadge fighter={f} />
                 </button>
               </li>
             )

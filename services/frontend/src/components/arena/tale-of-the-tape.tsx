@@ -1,7 +1,7 @@
 import { FighterAvatar, PhotoCredit } from '@/components/fighter-avatar'
 import { useText } from '@/components/language'
 import { divisionLimitKg, type Fighter } from '@/lib/fighters'
-import { countryLabel, divisionLabel, show } from '@/lib/i18n'
+import { countryLabel, currentRecord, divisionLabel, show } from '@/lib/i18n'
 import type { PredictionMode } from '@/lib/predict'
 import { cn } from '@/lib/utils'
 
@@ -11,6 +11,8 @@ type Row = {
   blue: string
   better?: 'red' | 'blue' | null
   physical?: boolean
+  /** Linha menor embaixo do valor de cada lado. */
+  notes?: { red: string | null; blue: string | null }
 }
 
 function compare(a: number | null, b: number | null, higherIsBetter = true): 'red' | 'blue' | null {
@@ -21,8 +23,9 @@ function compare(a: number | null, b: number | null, higherIsBetter = true): 're
 export function TaleOfTheTape({ red, blue, mode }: { red: Fighter; blue: Fighter; mode: PredictionMode }) {
   const t = useText()
   const streak = (n: number) => (n === 0 ? '0' : `${Math.abs(n)} ${n > 0 ? t.tape.win : t.tape.loss}`)
+  const [redRecord, blueRecord] = [currentRecord(t, red), currentRecord(t, blue)]
   const rows: Row[] = [
-    { label: t.facts.record, red: red.record, blue: blue.record },
+    { label: t.facts.record, red: redRecord.value, blue: blueRecord.value, notes: { red: redRecord.label, blue: blueRecord.label } },
     { label: t.facts.height, red: show(t, red.heightCm, ' cm'), blue: show(t, blue.heightCm, ' cm'), physical: true },
     { label: t.facts.reach, red: show(t, red.reachCm, ' cm'), blue: show(t, blue.reachCm, ' cm'), better: compare(red.reachCm, blue.reachCm), physical: true },
     { label: t.facts.weight, red: show(t, divisionLimitKg(red.division), ' kg'), blue: show(t, divisionLimitKg(blue.division), ' kg'), physical: true },
@@ -61,6 +64,7 @@ export function TaleOfTheTape({ red, blue, mode }: { red: Fighter; blue: Fighter
                       <span aria-hidden="true" className="mr-2 inline-block size-1.5 -translate-y-1 rounded-full bg-red-corner" />
                     )}
                     {row.red}
+                    {row.notes && <span className="block font-sans text-xs font-normal">{row.notes.red}</span>}
                   </td>
                   <th scope="row" className="px-3 py-3 text-center text-xs font-medium uppercase tracking-widest text-muted-foreground md:px-6">
                     {row.label}
@@ -71,6 +75,7 @@ export function TaleOfTheTape({ red, blue, mode }: { red: Fighter; blue: Fighter
                     {row.better === 'blue' && !ignored && (
                       <span aria-hidden="true" className="ml-2 inline-block size-1.5 -translate-y-1 rounded-full bg-blue-corner" />
                     )}
+                    {row.notes && <span className="block font-sans text-xs font-normal">{row.notes.blue}</span>}
                   </td>
                 </tr>
               )
