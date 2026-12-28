@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { FighterAvatar, PhotoCredit } from '@/components/fighter-avatar'
 import { StyleRadar } from '@/components/style-radar'
-import { STYLE_AXES, show, type Fighter } from '@/lib/fighters'
+import { STYLE_AXES, divisionLimitKg, methodLabel, show, type Fighter } from '@/lib/fighters'
 import { cn } from '@/lib/utils'
 
 const RESULT_LABEL = { V: 'Vitória', D: 'Derrota', E: 'Empate', NC: 'Sem resultado' }
@@ -17,7 +17,7 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
   const physical = [
     { label: 'Altura', value: show(fighter.heightCm, ' cm') },
     { label: 'Envergadura', value: show(fighter.reachCm, ' cm') },
-    { label: 'Peso', value: show(fighter.weightKg, ' kg') },
+    { label: 'Peso até', value: show(divisionLimitKg(fighter.division), ' kg') },
     { label: 'Idade', value: show(fighter.age, ' anos') },
   ]
 
@@ -80,7 +80,7 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
             </h3>
             <ul className="mt-3 flex flex-col gap-2.5">
               {STYLE_AXES.map((axis) => (
-                <li key={axis.key} className="grid grid-cols-[88px_1fr_28px] items-center gap-3 text-sm">
+                <li key={axis.key} className="grid grid-cols-[108px_1fr_auto] items-center gap-3 text-sm">
                   <span className="text-muted-foreground">{axis.label}</span>
                   <span className="h-1.5 overflow-hidden rounded-full bg-secondary">
                     <span
@@ -130,7 +130,12 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
                 <span className="min-w-0">
                   <span className="block font-medium">{fight.opponent}</span>
                   <span className="block text-xs text-muted-foreground">
-                    {[fight.method, fight.event].filter(Boolean).join(' · ')}
+                    {[
+                      methodLabel(fight.method),
+                      // Decisao vai ate o fim: round e tempo so informam quando a luta acabou antes.
+                      fight.round && fight.time && !fight.method?.startsWith('Decision') && `R${fight.round} ${fight.time}`,
+                      fight.event,
+                    ].filter(Boolean).join(' · ')}
                   </span>
                 </span>
                 <time dateTime={fight.date} className="tabular-nums text-muted-foreground">

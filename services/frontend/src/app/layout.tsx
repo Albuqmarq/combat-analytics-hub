@@ -27,9 +27,9 @@ const display = localFont({
 })
 
 export const metadata: Metadata = {
-  title: 'Combat Hub — Previsão e análise de lutas de MMA',
+  title: 'Combat Hub | Previsão de lutas do UFC',
   description:
-    'Monte qualquer confronto do UFC, compare o estilo dos atletas e descubra quem leva a melhor — e por quê.',
+    'Monte qualquer confronto do UFC, compare os atletas e entenda quem tem mais chance de vencer.',
 }
 
 export const viewport: Viewport = {

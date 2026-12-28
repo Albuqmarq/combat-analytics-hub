@@ -33,13 +33,14 @@ Os artefatos do modelo em `services/mlops/models` são montados na inferência (
 
 ## Dados
 
-Só entra dado com fonte. O que a fonte não tem aparece como "—" no site e como ausente no modelo;
+Só entra dado com fonte. O que a fonte não tem aparece como "Sem dado" no site e como ausente no modelo;
 nenhum valor padrão é colocado no lugar.
 
 | O quê | Fonte | Como é ligado |
 |-------|-------|---------------|
 | Lutas, golpes, medidas, cartel | UFC Stats, via [Greco1899/scrape_ufc_stats](https://github.com/Greco1899/scrape_ufc_stats) | mesmo ID de luta e de atleta |
-| País | [Wikidata](https://www.wikidata.org) | nome **e** data de nascimento iguais |
+| Medidas que faltam no UFC Stats | perfil público da ESPN, copiado uma vez, com link em [profiles_extra.json](services/mlops/data/enrichment/profiles_extra.json) | nome **e** data de nascimento iguais |
+| País | [Wikidata](https://www.wikidata.org) | nome (ou ID do UFC) **e** data de nascimento iguais |
 | Fotos | [Wikimedia Commons](https://commons.wikimedia.org), só licenças livres | idem; autor e licença aparecem no site |
 
 O cartel considera as lutas presentes na base (UFC, PRIDE, Strikeforce, WEC...), não a carreira

@@ -25,9 +25,11 @@ export type PastFight = {
   opponent: string
   result: 'V' | 'D' | 'E' | 'NC'
   method: string | null
+  round: number | null
+  time: string | null
 }
 
-// null = a fonte nao tem o dado. A tela mostra "—", nunca um valor inventado.
+// null = a fonte nao tem o dado. A tela mostra "Sem dado", nunca um valor inventado.
 export type Fighter = {
   id: string
   name: string
@@ -51,42 +53,93 @@ export type Fighter = {
 }
 
 // Projecao leve usada nas listas/seletores.
-export type FighterLight = Pick<Fighter, 'id' | 'name' | 'division' | 'record' | 'country' | 'elo'>
+export type FighterLight = Pick<Fighter, 'id' | 'name' | 'nickname' | 'division' | 'record' | 'country' | 'elo' | 'active'>
 
 export const STYLE_AXES: { key: keyof StyleProfile; label: string }[] = [
   { key: 'volume', label: 'Volume' },
   { key: 'finalizacao', label: 'Finalização' },
   { key: 'wrestling', label: 'Wrestling' },
   { key: 'jiujitsu', label: 'Jiu-Jitsu' },
-  { key: 'defQueda', label: 'Def. Queda' },
-  { key: 'defPe', label: 'Def. em Pé' },
+  { key: 'defQueda', label: 'Defesa de queda' },
+  { key: 'defPe', label: 'Defesa em pé' },
 ]
 
 // Nossas categorias vem em ingles; traduzimos para as divisoes do UFC em pt-BR.
 const DIVISION_PT: Record<string, string> = {
-  Strawweight: 'Peso-palha',
-  Flyweight: 'Peso-mosca',
-  Bantamweight: 'Peso-galo',
-  Featherweight: 'Peso-pena',
-  Lightweight: 'Peso-leve',
+  Strawweight: 'Palha',
+  Flyweight: 'Mosca',
+  Bantamweight: 'Galo',
+  Featherweight: 'Pena',
+  Lightweight: 'Leve',
   Welterweight: 'Meio-médio',
-  Middleweight: 'Peso-médio',
+  Middleweight: 'Médio',
   'Light Heavyweight': 'Meio-pesado',
-  Heavyweight: 'Peso-pesado',
-  "Women's Strawweight": 'Peso-palha feminino',
-  "Women's Flyweight": 'Peso-mosca feminino',
-  "Women's Bantamweight": 'Peso-galo feminino',
-  "Women's Featherweight": 'Peso-pena feminino',
+  Heavyweight: 'Pesado',
+  "Women's Strawweight": 'Palha feminino',
+  "Women's Flyweight": 'Mosca feminino',
+  "Women's Bantamweight": 'Galo feminino',
+  "Women's Featherweight": 'Pena feminino',
 }
 
 export function divisionLabel(category: string | null): string | null {
   return category && (DIVISION_PT[category] ?? category)
 }
 
+// Como a luta acabou, nos termos usados no Brasil.
+const METHOD_PT: Record<string, string> = {
+  'KO/TKO': 'Nocaute',
+  Submission: 'Finalização',
+  Decision: 'Decisão',
+  'Decision - Unanimous': 'Decisão unânime',
+  'Decision - Split': 'Decisão dividida',
+  'Decision - Majority': 'Decisão majoritária',
+  "TKO - Doctor's Stoppage": 'Interrupção médica',
+  'Could Not Continue': 'Não pôde continuar',
+  DQ: 'Desclassificação',
+  Overturned: 'Resultado anulado',
+  Other: 'Outro',
+}
+
+export function methodLabel(method: string | null): string | null {
+  return method && (METHOD_PT[method] ?? method)
+}
+
+// Limite oficial de cada categoria, em kg. O peso do perfil no UFC Stats fica desatualizado
+// quando o atleta muda de categoria.
+const DIVISION_LIMIT_KG: Record<string, number> = {
+  Palha: 52.2, Mosca: 56.7, Galo: 61.2, Pena: 65.8, Leve: 70.3,
+  'Meio-médio': 77.1, Médio: 83.9, 'Meio-pesado': 93, Pesado: 120.2,
+}
+
+export function divisionLimitKg(division: string | null): number | null {
+  return DIVISION_LIMIT_KG[division?.replace(' feminino', '') ?? ''] ?? null
+}
+
 export function show(value: string | number | null, unit = ''): string {
-  if (value === null) return '—'
+  if (value === null) return 'Sem dado'
   const text = typeof value === 'number' ? value.toLocaleString('pt-BR', { maximumFractionDigits: 0 }) : value
   return text + unit
+}
+
+function normalize(text: string) {
+  // Sem acento nem apostrofo, e hifen vale como espaco: "omalley" acha "O'Malley".
+  return text.normalize('NFD').replace(/[\u0300-\u036f'’.]/g, '').replace(/-/g, ' ').toLowerCase().trim()
+}
+
+/** Busca por nome, apelido ou categoria. Vem antes quem casa no inicio de uma palavra do
+ *  nome e quem esta em atividade; o empate mantem a ordem da lista (maior rating). */
+export function searchFighters(fighters: FighterLight[], query: string): FighterLight[] {
+  const words = normalize(query).split(/\s+/).filter(Boolean)
+  return fighters
+    .flatMap((fighter) => {
+      const name = ` ${normalize(fighter.name)}`
+      const all = `${name} ${normalize(`${fighter.nickname ?? ''} ${fighter.division ?? ''}`)}`
+      if (!words.every((w) => all.includes(w))) return []
+      const rank = (words.every((w) => name.includes(` ${w}`)) ? 0 : 2) + (fighter.active ? 0 : 1)
+      return [{ fighter, rank }]
+    })
+    .sort((a, b) => a.rank - b.rank)
+    .map(({ fighter }) => fighter)
 }
 
 export function initials(name: string) {
@@ -155,10 +208,12 @@ export async function listFighters({ search = '', activeOnly = true, limit = 500
     items: data.items.map((it: any) => ({
       id: it.id,
       name: it.name,
+      nickname: it.nickname ?? null,
       division: divisionLabel(it.category),
       record: it.record,
       country: it.country,
       elo: it.elo,
+      active: it.active,
     })),
   }
 }

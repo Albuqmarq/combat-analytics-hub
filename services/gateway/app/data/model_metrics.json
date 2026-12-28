@@ -1,7 +1,7 @@
 {
-    "accuracy": 0.6319,
-    "roc_auc": 0.6754,
-    "log_loss": 0.6409,
+    "accuracy": 0.6278,
+    "roc_auc": 0.6752,
+    "log_loss": 0.641,
     "brier": 0.2252,
     "baseline_elo_accuracy": 0.5405,
     "n_features": 41,
@@ -53,15 +53,15 @@
         }
     },
     "top_features": {
-        "delta_decay_win": 0.1758,
-        "delta_fights_2y": 0.0629,
-        "delta_age": 0.0556,
-        "delta_elo": 0.0485,
-        "delta_roll_sig_str_landed_head": 0.0429,
-        "delta_sig_diff_pm": 0.0425,
-        "delta_roll_sig_landed": 0.0364,
-        "delta_reach": 0.0319,
-        "delta_roll_td_success": 0.0318,
-        "r_age_over35": 0.0284
+        "delta_decay_win": 0.1654,
+        "delta_fights_2y": 0.0652,
+        "delta_age": 0.0553,
+        "delta_elo": 0.0505,
+        "delta_roll_sig_str_landed_head": 0.0434,
+        "delta_sig_diff_pm": 0.0427,
+        "delta_roll_td_success": 0.0308,
+        "delta_reach": 0.0306,
+        "delta_roll_sig_landed": 0.0305,
+        "r_age_over35": 0.0287
     }
 }

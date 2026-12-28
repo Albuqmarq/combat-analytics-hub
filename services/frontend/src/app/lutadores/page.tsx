@@ -3,7 +3,7 @@ import { FighterCatalog } from '@/components/catalog/fighter-catalog'
 import { PageHeading } from '@/components/page-heading'
 
 export const metadata: Metadata = {
-  title: 'Lutadores — Combat Hub',
+  title: 'Lutadores | Combat Hub',
   description: 'Catálogo de atletas do UFC com cartel, estatísticas e perfil de estilo.',
 }
 
@@ -19,7 +19,7 @@ export default async function FightersPage({
       <PageHeading
         eyebrow="Catálogo de atletas"
         title="Lutadores"
-        description="Procure um atleta e veja cartel, números de luta e como ele gosta de lutar."
+        description="Procure um atleta e veja o cartel, os números e as últimas lutas dele."
       />
       <FighterCatalog initialId={atleta} />
     </main>
