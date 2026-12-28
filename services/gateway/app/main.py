@@ -45,7 +45,7 @@ app.add_middleware(
 )
 
 # Endpoints internos
-INFERENCE_URL = os.getenv("INFERENCE_URL", "http://localhost:8001")
+INFERENCE_URL = os.getenv("INFERENCE_URL", "http://localhost:8001").rstrip("/")
 MLOPS_URL = os.getenv("MLOPS_URL", "http://localhost:8002")
 # Segredos sem default fraco: devem vir do ambiente (.env / secrets do orquestrador).
 INTERNAL_API_KEY = os.getenv("INTERNAL_API_KEY")

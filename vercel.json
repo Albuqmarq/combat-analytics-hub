@@ -1,0 +1,22 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "services/frontend/",
+      "framework": "nextjs",
+      "bindings": [{ "type": "service", "service": "gateway", "format": "url", "env": "GATEWAY_URL" }]
+    },
+    "gateway": {
+      "root": "services/gateway/",
+      "framework": "fastapi",
+      "entrypoint": "app.main:app",
+      "bindings": [{ "type": "service", "service": "inference", "format": "url", "env": "INFERENCE_URL" }]
+    },
+    "inference": {
+      "root": "services/inference/",
+      "framework": "fastapi",
+      "entrypoint": "app.main:app"
+    }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": { "service": "frontend" } }]
+}

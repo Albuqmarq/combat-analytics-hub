@@ -20,8 +20,5 @@ websockets==17.0.1
 pydantic-settings
 pytest
 httpx
-xgboost==3.2.0
-scikit-learn
-shap
-pandas
-joblib
+# Versao sem suporte a placa de video: 5 MB em vez de centenas.
+xgboost-cpu==3.2.0

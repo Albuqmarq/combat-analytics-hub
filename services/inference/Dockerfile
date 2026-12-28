@@ -8,8 +8,6 @@ RUN apt-get update && apt-get install -y libgomp1 && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Garantir que o diretorio de artefatos exista
-RUN mkdir -p ./artifacts
 COPY ./app ./app
 EXPOSE 8001
 

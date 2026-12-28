@@ -29,7 +29,16 @@ docker compose up --build
 
 Depois abra **http://localhost:3000**. Para derrubar: `Ctrl+C` e `docker compose down`.
 
-Os artefatos do modelo em `services/mlops/models` são montados na inferência (via `MODELS_DIR`).
+O treino publica o modelo em `services/inference/app/model`, de onde a inferência o carrega.
+
+## Publicar na Vercel
+
+O [vercel.json](vercel.json) sobe `frontend`, `gateway` e `inference` num projeto só. Apenas o site fica público.
+O Django, o banco e o MLOps não vão: o gateway lê o catálogo versionado em `services/gateway/app/data`.
+
+1. Em [vercel.com/new](https://vercel.com/new), importe este repositório e mantenha a raiz (`./`) como pasta do projeto.
+2. Crie a variável `INTERNAL_API_KEY` com uma chave forte.
+3. Publique. A partir daí, cada merge na `main` atualiza o site.
 
 ## Dados
 
