@@ -1,8 +1,8 @@
 import json
 import logging
+import os
 from pathlib import Path
 
-import joblib
 import numpy as np
 import pandas as pd
 import xgboost as xgb
@@ -96,12 +96,11 @@ def train_and_evaluate():
         "top_features": {k: round(float(v), 4) for k, v in importances.head(10).items()},
     }
 
-    joblib.dump(model, model_dir / "xgb_v3.joblib")
+    # Lido pelo servico de inferencia. No Docker, MODEL_PUBLISH_DIR aponta para a pasta montada.
+    publish_dir = Path(os.getenv("MODEL_PUBLISH_DIR") or base_dir.parent / "inference" / "app" / "model")
+    publish_dir.mkdir(parents=True, exist_ok=True)
+    model.get_booster().save_model(publish_dir / "xgb_v3.json")
     (model_dir / "metrics.json").write_text(json.dumps(metrics, indent=4), encoding="utf-8")
-    (model_dir / "feature_columns.json").write_text(json.dumps(list(X_all.columns)), encoding="utf-8")
-
-    from app.pipeline.explainability import generate_explanations
-    generate_explanations()
     return metrics
 
 

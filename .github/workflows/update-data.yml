@@ -61,7 +61,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add services/mlops/data services/mlops/models services/gateway/app/data services/frontend/public/atletas
+          git add services/mlops/data services/mlops/models services/inference/app/model services/gateway/app/data services/frontend/public/atletas
           git commit -m "chore(dados): lutas ate $(tail -n 1 services/mlops/data/raw/master.csv | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}' | head -n 1)"
           git push -f origin "$branch"
           { echo "Atualizacao automatica (fonte: UFC Stats)."; echo; echo '```json'; cat services/mlops/models/metrics.json; echo; echo '```'; } > /tmp/body.md

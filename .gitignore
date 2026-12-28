@@ -18,9 +18,7 @@ out/
 #modelos de ML (artefatos grandes ignorados por padrao...)
 *.pkl
 *.joblib
-#...exceto o modelo servido em producao, para o deploy funcionar a partir de um clone limpo
-!services/mlops/models/xgb_v3.joblib
-!services/mlops/models/shap_explainer.joblib
+#o modelo servido em producao e versionado em services/inference/app/model/xgb_v3.json
 
 #logs e temporarios
 *.log
@@ -40,3 +38,6 @@ services/frontend/CLAUDE.md
 
 #lista completa espelhada, regenerada a cada treino
 services/mlops/data/features/all.parquet
+
+#configuracao local da Vercel CLI
+.vercel

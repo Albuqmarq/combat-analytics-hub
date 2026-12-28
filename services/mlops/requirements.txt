@@ -2,8 +2,7 @@ pandas
 pyarrow
 pytest
 scikit-learn
-xgboost==3.2.0
-shap
+xgboost-cpu==3.2.0
 requests
 fastapi
 uvicorn

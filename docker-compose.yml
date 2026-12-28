@@ -35,12 +35,9 @@ services:
       - "8001:8001"
     environment:
       - INTERNAL_API_KEY=${INTERNAL_API_KEY:?defina INTERNAL_API_KEY no arquivo .env}
-      # Diretorio de onde a inferencia carrega os artefatos do modelo.
-      # Compartilhado com o MLOps para que o modelo treinado esteja disponivel.
-      - MODELS_DIR=/app/artifacts
     volumes:
-      # Monta os modelos versionados/treinados pelo MLOps no diretorio lido pela inferencia.
-      - ./services/mlops/models:/app/artifacts
+      # O modelo publicado pelo MLOps, para um treino novo valer sem reconstruir a imagem.
+      - ./services/inference/app/model:/app/app/model:ro
     networks:
       - combat_net
 
@@ -56,11 +53,12 @@ services:
       - DATA_URL=http://data:8003
       # Onde a esteira publica o catalogo (lido pelo Django e pelo gateway).
       - CATALOG_DIR=/catalog
+      # Onde o modelo treinado e publicado (lido pela inferencia).
+      - MODEL_PUBLISH_DIR=/model
     volumes:
       - ./services/mlops/data:/app/data
-      # O treinamento escreve em /app/models; mapeado para o host e compartilhado
-      # com a inferencia (que le o mesmo diretorio via MODELS_DIR).
       - ./services/mlops/models:/app/models
+      - ./services/inference/app/model:/model
       - ./services/gateway/app/data:/catalog
     networks:
       - combat_net

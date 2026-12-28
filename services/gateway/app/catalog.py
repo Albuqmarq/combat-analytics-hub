@@ -14,7 +14,8 @@ logger = logging.getLogger(__name__)
 DATA_DIR = Path(__file__).resolve().parent / "data"
 DATA_URL = os.getenv("DATA_URL", "http://localhost:8003")
 # "json" serve direto o arquivo versionado, sem depender do Django (deploy enxuto e testes).
-SOURCE = os.getenv("CATALOG_SOURCE", "service")
+# Na Vercel nao ha Django, entao o arquivo e o padrao.
+SOURCE = os.getenv("CATALOG_SOURCE") or ("json" if os.getenv("VERCEL") else "service")
 REFRESH_SECONDS = int(os.getenv("CATALOG_REFRESH_SECONDS", "300"))
 ACTIVE_DAYS = 730
 

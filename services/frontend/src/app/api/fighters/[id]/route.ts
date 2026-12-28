@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
+import { GATEWAY_URL } from '@/lib/gateway';
 
-// O GATEWAY_URL fica protegido no lado do servidor (BFF).
-const GATEWAY_URL = process.env.GATEWAY_URL || 'http://127.0.0.1:8000';
 
 export async function GET(
   _request: Request,

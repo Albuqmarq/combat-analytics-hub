@@ -1,51 +1,33 @@
-import os
 import logging
+import os
 from pathlib import Path
-import pandas as pd
-import joblib
+
+import numpy as np
+import xgboost as xgb
 
 from app.schemas.predict import PredictRequest, PredictResponse
 
 logger = logging.getLogger(__name__)
 
+# Publicado pelo MLOps a cada treino e versionado junto do codigo.
+MODEL_DIR = Path(__file__).resolve().parent.parent / "model"
+TOP_FACTORS = 8
+
+
 class ModelEngine:
     def __init__(self):
         self._model = None
-        self._explainer = None
-        self._feature_cols = None
 
     def _load_artifacts(self):
-        # O diretorio de modelos eh gerado pelo MLOps. Fica em ../../mlops/models
-        # Em producao (Docker), o volume /models sera mapeado para ambos.
-        # Aqui para rodar local vamos buscar no caminho relativo.
-        base_dir = Path(__file__).resolve().parent.parent.parent.parent
-        models_dir = base_dir / "mlops" / "models"
-        
-        # Em ambiente docker, se a variavel MODELS_DIR estiver setada
-        if "MODELS_DIR" in os.environ:
-            models_dir = Path(os.environ["MODELS_DIR"])
-
-        model_path = models_dir / "xgb_v3.joblib"
-        explainer_path = models_dir / "shap_explainer.joblib"
-        
-        if not model_path.exists() or not explainer_path.exists():
-            raise FileNotFoundError(f"Artefatos nao encontrados no diretorio: {models_dir}")
-            
-        logger.info(f"Carregando modelo real de {model_path}")
-        self._model = joblib.load(model_path)
-        
-        logger.info(f"Carregando SHAP Explainer de {explainer_path}")
-        self._explainer = joblib.load(explainer_path)
-
-        import json
-        with open(models_dir / "feature_columns.json", "r") as f:
-            self._feature_cols = json.load(f)
+        path = Path(os.getenv("MODELS_DIR") or MODEL_DIR) / "xgb_v3.json"
+        if not path.exists():
+            raise FileNotFoundError(f"Modelo nao encontrado: {path}")
+        logger.info(f"Carregando modelo de {path}")
+        self._model = xgb.Booster(model_file=str(path))
 
     def reload(self):
-        logger.info("Forcando recarregamento dos artefatos em memoria...")
+        logger.info("Forcando recarregamento do modelo em memoria...")
         self._model = None
-        self._explainer = None
-        self._feature_cols = None
 
     @staticmethod
     def _mirror(row: dict) -> dict:
@@ -63,37 +45,29 @@ class ModelEngine:
         if self._model is None:
             self._load_artifacts()
 
-        # Converte as features para dataframe garantindo a ordem exata das colunas.
-        # Medida ausente (None) vira NaN, que o XGBoost trata nativamente.
-        row = request.features.model_dump()
-        pair = pd.DataFrame([row, self._mirror(row)], dtype=float)[self._feature_cols]
-
         # A mesma luta e avaliada nas duas ordens e a media e o resultado: trocar os
-        # lutadores de lado nao pode mudar o favorito.
-        proba = self._model.predict_proba(pair)[:, 1]
+        # lutadores de lado nao pode mudar o favorito. Medida ausente (None) vira NaN,
+        # que o XGBoost trata nativamente.
+        row = request.features.model_dump()
+        names = self._model.feature_names
+        pair = xgb.DMatrix(
+            np.array([[side[n] for n in names] for side in (row, self._mirror(row))], dtype=float),
+            feature_names=names,
+        )
+
+        proba = self._model.predict(pair)
         prob_a = float((proba[0] + 1 - proba[1]) / 2)
         prob_b = 1 - prob_a
 
-        shap_values = self._explainer.shap_values(pair)
-        contribution = dict(zip(self._feature_cols, (shap_values[0] - shap_values[1]) / 2))
+        # Valores SHAP calculados pelo proprio XGBoost (a ultima coluna e o valor base).
+        direct, swapped = (dict(zip(names, s)) for s in self._model.predict(pair, pred_contribs=True)[:, :-1])
+        contribution = {n: (direct[n] - swapped[n]) / 2 for n in names}
         # Na ordem trocada, a idade de A ocupa a coluna de B (e vice-versa).
-        direct, swapped = (dict(zip(self._feature_cols, s)) for s in shap_values)
         contribution["r_age_over35"] = (direct["r_age_over35"] - swapped["b_age_over35"]) / 2
         contribution["b_age_over35"] = (direct["b_age_over35"] - swapped["r_age_over35"]) / 2
 
-        impact = pd.DataFrame({
-            'Feature': self._feature_cols,
-            'Impacto_SHAP': [contribution[c] for c in self._feature_cols]
-        })
-        impact['Impacto_Absoluto'] = impact['Impacto_SHAP'].abs()
-        top_factors = impact.sort_values(by='Impacto_Absoluto', ascending=False).head(8)
-        
-        key_factors = []
-        for _, row in top_factors.iterrows():
-            feature_name = row['Feature']
-            valor = float(row['Impacto_SHAP'])
-            favorece = "Lutador A" if valor > 0 else "Lutador B"
-            key_factors.append(f"({favorece}) Vantagem em {feature_name}")
+        top = sorted(contribution.items(), key=lambda item: -abs(item[1]))[:TOP_FACTORS]
+        key_factors = [f"({'Lutador A' if value > 0 else 'Lutador B'}) Vantagem em {name}" for name, value in top]
 
         return PredictResponse(
             fighter_a_win_probability=round(prob_a, 4),
