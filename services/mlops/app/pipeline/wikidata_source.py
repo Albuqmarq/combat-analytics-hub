@@ -22,6 +22,7 @@ import pandas as pd
 import requests
 from PIL import Image, ImageOps
 
+from app.pipeline.profiles import load_master
 from app.pipeline.ufcstats_source import _name_key
 
 logger = logging.getLogger(__name__)
@@ -131,8 +132,7 @@ def _photo_info(files):
 
 
 def _our_athletes():
-    master = pd.read_csv(BASE / "data" / "raw" / "master.csv", low_memory=False,
-                         usecols=[f"{c}_{k}" for c in "rb" for k in ("fighter_id", "fighter_name", "dob")])
+    master = load_master()
     parts = [master[[f"{c}_fighter_id", f"{c}_fighter_name", f"{c}_dob"]].set_axis(["id", "name", "dob"], axis=1)
              for c in "rb"]
     return pd.concat(parts).dropna().drop_duplicates()

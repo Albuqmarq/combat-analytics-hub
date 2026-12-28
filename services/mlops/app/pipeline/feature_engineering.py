@@ -5,6 +5,8 @@ from pathlib import Path
 import pandas as pd
 import numpy as np
 
+from app.pipeline.profiles import load_master
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
@@ -272,7 +274,7 @@ def main():
     if not input_path.exists():
         raise FileNotFoundError(input_path)
 
-    df = build_temporal_features(pd.read_csv(input_path, low_memory=False))
+    df = build_temporal_features(load_master())
     df = df[df['result_status'] == 'win'].copy()
     df['winner'] = np.where(df['winner_id'] == df['r_fighter_id'], 'R', 'B')
     temporal_split_and_save(calculate_deltas(df), output_dir)

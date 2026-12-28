@@ -24,6 +24,8 @@ import numpy as np
 import pandas as pd
 import requests
 
+from app.pipeline.profiles import save_updated
+
 logger = logging.getLogger(__name__)
 
 SOURCE_URL = os.getenv(
@@ -254,6 +256,8 @@ def update_master(tables=None) -> int:
     master_path = Path(__file__).resolve().parents[2] / "data" / "raw" / "master.csv"
     master = pd.read_csv(master_path, low_memory=False)
     tables = tables or download()
+    changes = save_updated({f["fighter_id"]: f for group in _fighters(tables).values() for f in group}, master)
+    logger.info(f"{len(changes)} atletas com perfil corrigido pela fonte.")
     new, skipped = to_master_rows(tables, skip_ids=set(master["fight_id"]), master=master)
     for fight_id, event, bout in skipped:
         logger.warning(f"Luta descartada (atleta ambiguo ou ausente na fonte): {event} | {bout} | {fight_id}")

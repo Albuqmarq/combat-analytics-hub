@@ -1,0 +1,257 @@
+{
+ "b34976c022b24568": {
+  "name": "Anthony Wint",
+  "source": "https://www.espn.com/mma/fighter/_/id/3128853",
+  "height": "5' 11\"",
+  "reach_inches": 78.0,
+  "stance": "Orthodox"
+ },
+ "93f9c19ae41d2a97": {
+  "name": "Pavel Andrusca",
+  "source": "https://www.espn.com/mma/fighter/_/id/5445620",
+  "height": "5' 8\"",
+  "reach_inches": 66.0
+ },
+ "b3cb9dfccff3be76": {
+  "name": "Salahdine Parnasse",
+  "source": "https://www.espn.com/mma/fighter/_/id/4312859",
+  "height": "5' 10\"",
+  "reach_inches": 71.5,
+  "stance": "Southpaw",
+  "country": "França",
+  "flag": "🇫🇷"
+ },
+ "5a229cbd9cdd28ca": {
+  "name": "Roberto Soldic",
+  "source": "https://www.espn.com/mma/fighter/_/id/4274796",
+  "height": "5' 11\"",
+  "reach_inches": 73.0,
+  "stance": "Southpaw",
+  "country": "Croácia",
+  "flag": "🇭🇷"
+ },
+ "5be51426ff3c1929": {
+  "name": "Stan Dorsainvil",
+  "source": "https://www.espn.com/mma/fighter/_/id/5397038",
+  "height": "5' 10\"",
+  "reach_inches": 76.0,
+  "stance": "Orthodox"
+ },
+ "9911989cf48b195d": {
+  "name": "Fabia Sintes",
+  "source": "https://www.espn.com/mma/fighter/_/id/5401055",
+  "height": "5' 7\"",
+  "reach_inches": 65.0,
+  "stance": "Orthodox",
+  "country": "Espanha",
+  "flag": "🇪🇸"
+ },
+ "41523699f37d400c": {
+  "name": "Sean King",
+  "source": "https://www.espn.com/mma/fighter/_/id/5401058",
+  "height": "5' 11\"",
+  "reach_inches": 72.0,
+  "stance": "Orthodox",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
+ },
+ "6188ad39d85a8bf8": {
+  "name": "Joel Faglier",
+  "source": "https://www.espn.com/mma/fighter/_/id/5454260",
+  "height": "6' 2\"",
+  "reach_inches": 73.0,
+  "stance": "Orthodox",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
+ },
+ "184f6ec4ee712e9f": {
+  "name": "Lucia Szabova",
+  "source": "https://www.espn.com/mma/fighter/_/id/5130185",
+  "height": "5' 7\"",
+  "stance": "Orthodox",
+  "country": "Eslováquia",
+  "flag": "🇸🇰"
+ },
+ "874cfc98877daecd": {
+  "name": "Francesco Nuzzi",
+  "source": "https://www.espn.com/mma/fighter/_/id/5080560",
+  "height": "5' 3\"",
+  "reach_inches": 71.0,
+  "stance": "Southpaw",
+  "country": "Itália",
+  "flag": "🇮🇹"
+ },
+ "3138df4d117ebc12": {
+  "name": "Delphine Benouaich",
+  "source": "https://www.espn.com/mma/fighter/_/id/5345643",
+  "height": "5' 3\"",
+  "reach_inches": 63.0,
+  "stance": "Orthodox",
+  "country": "França",
+  "flag": "🇫🇷"
+ },
+ "a9936818d709e2d7": {
+  "name": "Liu Ce",
+  "source": "https://www.espn.com/mma/fighter/_/id/5292011",
+  "height": "6' 5\"",
+  "reach_inches": 77.0,
+  "stance": "Orthodox",
+  "country": "China",
+  "flag": "🇨🇳"
+ },
+ "5dad1e8a516e6477": {
+  "name": "Luis Hernandez",
+  "source": "https://www.espn.com/mma/fighter/_/id/5369427",
+  "height": "5' 9\"",
+  "reach_inches": 73.5,
+  "stance": "Southpaw",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
+ },
+ "859e0dafd04fe1ca": {
+  "name": "Anvarbek Daniyalbekov",
+  "source": "https://www.espn.com/mma/fighter/_/id/5212599",
+  "height": "5' 11\"",
+  "reach_inches": 73.0,
+  "country": "Rússia",
+  "flag": "🇷🇺"
+ },
+ "33a86e839ad202d8": {
+  "name": "Luis Felipe Dias",
+  "source": "https://www.espn.com/mma/fighter/_/id/4693161",
+  "stance": "Orthodox",
+  "country": "Brasil",
+  "flag": "🇧🇷"
+ },
+ "6142edbd477d20c9": {
+  "name": "Dakota Hope",
+  "source": "https://www.espn.com/mma/fighter/_/id/4898914",
+  "stance": "Orthodox",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
+ },
+ "5182316da3c1d891": {
+  "name": "Bilal Hasan",
+  "source": "https://www.espn.com/mma/fighter/_/id/5264405",
+  "height": "5' 7\"",
+  "reach_inches": 70.0,
+  "stance": "Switch",
+  "country": "Indonésia",
+  "flag": "🇮🇩"
+ },
+ "55896e25df067f9d": {
+  "name": "Mackenzie Stiller",
+  "source": "https://www.espn.com/mma/fighter/_/id/5130806",
+  "height": "5' 2\"",
+  "reach_inches": 62.0,
+  "stance": "Orthodox",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
+ },
+ "6c39d016053601ee": {
+  "name": "Bruce Whitehead",
+  "source": "https://www.espn.com/mma/fighter/_/id/5311402",
+  "height": "5' 11\"",
+  "reach_inches": 73.0,
+  "stance": "Switch",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
+ },
+ "5d8006587d6a6711": {
+  "name": "Isaac Thomson",
+  "source": "https://www.espn.com/mma/fighter/_/id/5210642",
+  "country": "Austrália",
+  "flag": "🇦🇺"
+ },
+ "d958ed9e5a08c849": {
+  "name": "Ryan Kuse",
+  "source": "https://www.espn.com/mma/fighter/_/id/5243186",
+  "height": "5' 9\"",
+  "reach_inches": 71.0,
+  "stance": "Orthodox",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
+ },
+ "20e04625a5395a06": {
+  "name": "Lucas Armand",
+  "source": "https://www.espn.com/mma/fighter/_/id/5450121",
+  "height": "6' 4\"",
+  "reach_inches": 78.0,
+  "stance": "Orthodox",
+  "country": "Estados Unidos",
+  "flag": "🇺🇸"
+ },
+ "a24bc9922ee76e9f": {
+  "name": "Asaf Chopurov",
+  "source": "https://www.espn.com/mma/fighter/_/id/5454811",
+  "height": "5' 7\"",
+  "reach_inches": 67.0,
+  "stance": "Orthodox",
+  "country": "Rússia",
+  "flag": "🇷🇺"
+ },
+ "e3fc6c1fab298561": {
+  "name": "Gabriel Lorenco",
+  "source": "https://www.espn.com/mma/fighter/_/id/5215710",
+  "height": "6' 2\"",
+  "reach_inches": 76.0,
+  "stance": "Orthodox",
+  "country": "Brasil",
+  "flag": "🇧🇷"
+ },
+ "057a241e4ba90c4d": {
+  "name": "Ivan Gnizditskiy",
+  "source": "https://www.espn.com/mma/fighter/_/id/5292007",
+  "height": "6' 1\"",
+  "reach_inches": 74.0,
+  "country": "Rússia",
+  "flag": "🇷🇺"
+ },
+ "f14fbb2e55da044c": {
+  "name": "Jair De Oliveira",
+  "source": "https://www.espn.com/mma/fighter/_/id/5308872",
+  "country": "Brasil",
+  "flag": "🇧🇷"
+ },
+ "270e84d8174721d2": {
+  "name": "Magno Dias",
+  "source": "https://www.espn.com/mma/fighter/_/id/5278268",
+  "stance": "Orthodox",
+  "country": "Brasil",
+  "flag": "🇧🇷"
+ },
+ "22e3458965d5d08a": {
+  "name": "Michael Aljarouj",
+  "source": "https://www.espn.com/mma/fighter/_/id/5142304",
+  "height": "5' 5\"",
+  "reach_inches": 66.0,
+  "stance": "Orthodox",
+  "country": "França",
+  "flag": "🇫🇷"
+ },
+ "d1026588fa65693f": {
+  "name": "Jessie Rosas",
+  "source": "https://www.espn.com/mma/fighter/_/id/5387599",
+  "height": "5' 7\"",
+  "reach_inches": 68.0,
+  "stance": "Southpaw",
+  "country": "México",
+  "flag": "🇲🇽"
+ },
+ "0575068a0f83f963": {
+  "name": "Marcos Degli",
+  "source": "https://www.espn.com/mma/fighter/_/id/5143890",
+  "height": "5' 6\"",
+  "reach_inches": 67.0,
+  "stance": "Orthodox",
+  "country": "Brasil",
+  "flag": "🇧🇷"
+ },
+ "bf60dd3256801649": {
+  "name": "Nilson Rojas",
+  "source": "https://www.espn.com/mma/fighter/_/id/5399264",
+  "height": "5' 6\"",
+  "reach_inches": 63.0,
+  "stance": "Orthodox"
+ }
+}

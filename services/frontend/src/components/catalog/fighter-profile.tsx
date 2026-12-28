@@ -130,7 +130,12 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
                 <span className="min-w-0">
                   <span className="block font-medium">{fight.opponent}</span>
                   <span className="block text-xs text-muted-foreground">
-                    {[methodLabel(fight.method), fight.event].filter(Boolean).join(' · ')}
+                    {[
+                      methodLabel(fight.method),
+                      // Decisao vai ate o fim: round e tempo so informam quando a luta acabou antes.
+                      fight.round && fight.time && !fight.method?.startsWith('Decision') && `R${fight.round} ${fight.time}`,
+                      fight.event,
+                    ].filter(Boolean).join(' · ')}
                   </span>
                 </span>
                 <time dateTime={fight.date} className="tabular-nums text-muted-foreground">

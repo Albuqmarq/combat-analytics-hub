@@ -25,6 +25,8 @@ export type PastFight = {
   opponent: string
   result: 'V' | 'D' | 'E' | 'NC'
   method: string | null
+  round: number | null
+  time: string | null
 }
 
 // null = a fonte nao tem o dado. A tela mostra "Sem dado", nunca um valor inventado.

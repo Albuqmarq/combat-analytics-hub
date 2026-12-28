@@ -75,3 +75,12 @@ def test_nome_de_luta_vem_do_id_do_ufc():
     from app.pipeline.wikidata_source import _name_from_ufc_id
     assert _name_from_ufc_id("charles-oliveira") == _name_key("Charles Oliveira")
     assert _name_from_ufc_id("bruno-silva-2") == _name_key("Bruno Silva")
+
+
+def test_perfil_da_fonte_corrige_e_o_extra_so_preenche():
+    from app.pipeline.profiles import apply_profiles
+    row = {f"{c}_{k}": v for c in "rb" for k, v in {"height": None, "reach_inches": 70.0, "stance": None, "dob": "1990-01-01"}.items()}
+    df = pd.DataFrame([{**row, "r_fighter_id": "a", "b_fighter_id": "b"}])
+    out = apply_profiles(df, updated={"a": {"reach_inches": 71.0}}, extra={"a": {"reach_inches": 99.0, "height": "5' 6\""}}).iloc[0]
+    assert (out.r_reach_inches, out.r_height, out.b_reach_inches) == (71.0, "5' 6\"", 70.0)
+    assert pd.isna(out.b_height) and pd.isna(out.r_stance)

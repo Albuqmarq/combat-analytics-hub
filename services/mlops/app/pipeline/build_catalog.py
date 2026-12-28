@@ -18,6 +18,7 @@ import pandas as pd
 from app.pipeline.feature_engineering import (
     FORM_STATS, ROLLING_STATS, build_temporal_features, fight_minutes, fighter_state, parse_height,
 )
+from app.pipeline.profiles import EXTRA, load_master
 
 logger = logging.getLogger(__name__)
 
@@ -76,7 +77,7 @@ def _fights_by_athlete(df):
                 "weight": row[f"{c}_weight_lbs"], "reach": row[f"{c}_reach_inches"],
                 "stance": row[f"{c}_stance"], "dob": row[f"{c}_dob"], "division": row["weight_class"],
                 "title": row["title_fight"], "date": row["event_date"], "event": row["event_name"],
-                "method": row["method"], "result": _result(row, c), "seconds": seconds if measured else None,
+                "method": row["method"], "round": row["finish_round"], "time": row["finish_time"], "result": _result(row, c), "seconds": seconds if measured else None,
             }
             if measured:
                 for stat in CAREER_STATS:
@@ -120,7 +121,7 @@ def _result(row, corner):
 
 
 def build_catalog():
-    df = pd.read_csv(BASE / "data" / "raw" / "master.csv", low_memory=False)
+    df = load_master()
     _, history, elos = build_temporal_features(df, return_history=True)
     df["event_date"] = pd.to_datetime(df["event_date"], errors="coerce")
     fixes = json.loads(DIVISION_FIXES.read_text(encoding="utf-8"))
@@ -132,6 +133,8 @@ def build_catalog():
     athletes = _fights_by_athlete(df.dropna(subset=["event_date"]))
     today = pd.Timestamp.now().normalize()
     extra = json.loads(ENRICHMENT.read_text(encoding="utf-8")) if ENRICHMENT.exists() else {}
+
+    profiles = json.loads(EXTRA.read_text(encoding="utf-8"))
 
     groups = {
         fid: fights for fid, fights in athletes.items()
@@ -155,6 +158,8 @@ def build_catalog():
         divisions = [f["division"] for f in fights if f["division"] in DIVISIONS]
         wins, losses, draws = (sum(f["result"] == r for f in fights) for r in "VDE")
         info = extra.get(fid, {})
+        if not info.get("country"):
+            info = {**info, **{k: v for k, v in profiles.get(fid, {}).items() if k in ("country", "flag")}}
         finish = state["finish_rate"]
         slug = slugs[fid]
 
@@ -190,7 +195,7 @@ def build_catalog():
             ],
             "lastFights": [
                 {"date": str(f["date"].date()), "event": f["event"], "opponent": f["opponent"],
-                 "result": f["result"], "method": _val(f["method"])}
+                 "result": f["result"], "method": _val(f["method"]), "round": _val(f["round"]), "time": _val(f["time"])}
                 for f in reversed(fights[-RECENT_FIGHTS:])
             ],
         })
