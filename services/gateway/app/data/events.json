@@ -1,0 +1,72 @@
+[
+ {
+  "id": "fa2fca260beeb9c0",
+  "name": "UFC 335: Oliveira vs. Lopes",
+  "date": "2026-12-12",
+  "location": "Las Vegas, Nevada, USA",
+  "fights": 13
+ },
+ {
+  "id": "a1bf037613180253",
+  "name": "UFC Fight Night: Adesanya vs. Kopylov",
+  "date": "2026-12-05",
+  "location": "Riyadh, Riyadh, Saudi Arabia",
+  "fights": 12
+ },
+ {
+  "id": "cbf69fa846c7e3ee",
+  "name": "UFC Fight Night: Prochazka vs. Stirling",
+  "date": "2026-11-21",
+  "location": "Doha, Qatar",
+  "fights": 11
+ },
+ {
+  "id": "402ea3b5ee233852",
+  "name": "UFC 334: Gane vs. Hokit",
+  "date": "2026-11-14",
+  "location": "New York City, New York, USA",
+  "fights": 13
+ },
+ {
+  "id": "110404b505fb562c",
+  "name": "UFC Fight Night: Cortes Acosta vs. Walker",
+  "date": "2026-11-07",
+  "location": "Las Vegas, Nevada, USA",
+  "fights": 14
+ },
+ {
+  "id": "0a66de3a797cf73a",
+  "name": "UFC Fight Night: Moicano vs. Nolan",
+  "date": "2026-10-31",
+  "location": "Las Vegas, Nevada, USA",
+  "fights": 11
+ },
+ {
+  "id": "cc18abc046b382c9",
+  "name": "UFC 333: Volkanovski vs. Evloev",
+  "date": "2026-10-24",
+  "location": "Abu Dhabi, Abu Dhabi, United Arab Emirates",
+  "fights": 14
+ },
+ {
+  "id": "55e94a9b525dcf45",
+  "name": "UFC Fight Night: Buckley vs. Malott",
+  "date": "2026-10-17",
+  "location": "Edmonton, Alberta, Canada",
+  "fights": 12
+ },
+ {
+  "id": "7f98d9d5a10fa25c",
+  "name": "UFC Fight Night: Allen vs. Duncan",
+  "date": "2026-10-10",
+  "location": "Las Vegas, Nevada, USA",
+  "fights": 12
+ },
+ {
+  "id": "ad3fdba28a7540cf",
+  "name": "UFC 332: Silva vs. Wang",
+  "date": "2026-10-03",
+  "location": "Salt Lake City, Utah, USA",
+  "fights": 14
+ }
+]

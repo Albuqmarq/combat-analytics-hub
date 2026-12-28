@@ -9,39 +9,50 @@ import { ModeToggle } from './mode-toggle'
 import { TaleOfTheTape } from './tale-of-the-tape'
 import { PredictionResult } from './prediction-result'
 
-export function Arena({ initialRedId, initialBlueId }: { initialRedId: string; initialBlueId: string }) {
+export function Arena({ initialRedId, initialBlueId }: { initialRedId?: string; initialBlueId?: string }) {
   const [mode, setMode] = useState<PredictionMode>('absoluto')
   const [list, setList] = useState<FighterLight[]>([])
-  const [redId, setRedId] = useState(initialRedId)
-  const [blueId, setBlueId] = useState(initialBlueId)
+  const [redId, setRedId] = useState(initialRedId ?? '')
+  const [blueId, setBlueId] = useState(initialBlueId ?? '')
   const [red, setRed] = useState<Fighter | null>(null)
   const [blue, setBlue] = useState<Fighter | null>(null)
   const [prediction, setPrediction] = useState<Prediction | null>(null)
   const [predicting, setPredicting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // Lista leve para os seletores (300 de maior Elo).
+  // Seletores com quem esta em atividade. Sem atleta na URL, comeca com os dois
+  // melhores ratings da mesma categoria: uma luta que poderia acontecer.
   useEffect(() => {
-    listFighters('', 300)
-      .then((items) => {
+    listFighters()
+      .then(({ items }) => {
         setList(items)
-        if (items.length && !items.some((f) => f.id === initialRedId)) setRedId(items[0].id)
-        if (items.length && !items.some((f) => f.id === initialBlueId)) {
-          setBlueId(items.find((f) => f.id !== initialRedId)?.id ?? items[0].id)
-        }
+        const first = items.find((f) => f.id === initialRedId) ?? items.find((f) => f.id !== initialBlueId)
+        const redPick = initialRedId ?? first?.id ?? ''
+        const division = first?.division
+        const second = items.find((f) => f.id !== redPick && f.division === division) ?? items.find((f) => f.id !== redPick)
+        setRedId(redPick)
+        setBlueId(initialBlueId ?? second?.id ?? '')
       })
       .catch(() => setError('Não foi possível carregar os atletas.'))
   }, [initialRedId, initialBlueId])
 
-  // Perfis completos dos dois cantos (buscados sob demanda).
-  useEffect(() => {
-    getFighter(redId).then(setRed).catch(() => setError('Não foi possível carregar o atleta.'))
+  // Perfis completos dos dois cantos (buscados sob demanda). O `stale` evita que uma
+  // resposta atrasada troque o atleta ja escolhido.
+  useEffect(() => loadCorner(redId, setRed), [redId])
+  useEffect(() => loadCorner(blueId, setBlue), [blueId])
+
+  function loadCorner(id: string, set: (f: Fighter) => void) {
+    if (!id) return
+    let stale = false
     setPrediction(null)
-  }, [redId])
-  useEffect(() => {
-    getFighter(blueId).then(setBlue).catch(() => setError('Não foi possível carregar o atleta.'))
-    setPrediction(null)
-  }, [blueId])
+    getFighter(id)
+      .then((f) => { if (!stale) set(f) })
+      .catch(() => { if (!stale) setError('Não foi possível carregar o atleta.') })
+    return () => { stale = true }
+  }
+
+  // Quem veio pela URL pode estar aposentado e fora da lista: entra como opcao extra.
+  const options = [...[red, blue].filter((f) => f !== null && !list.some((l) => l.id === f.id)), ...list] as FighterLight[]
 
   function pickRed(id: string) { setError(null); setRedId(id) }
   function pickBlue(id: string) { setError(null); setBlueId(id) }
@@ -59,7 +70,7 @@ export function Arena({ initialRedId, initialBlueId }: { initialRedId: string; i
     }
   }
 
-  const ready = red && blue
+  const ready = red && blue && red.id === redId && blue.id === blueId
 
   return (
     <div className="flex flex-col gap-10">
@@ -72,7 +83,7 @@ export function Arena({ initialRedId, initialBlueId }: { initialRedId: string; i
           corner="red"
           value={redId}
           excludeId={blueId}
-          fighters={list}
+          fighters={options}
           onChange={pickRed}
         />
         <span
@@ -87,7 +98,7 @@ export function Arena({ initialRedId, initialBlueId }: { initialRedId: string; i
           corner="blue"
           value={blueId}
           excludeId={redId}
-          fighters={list}
+          fighters={options}
           onChange={pickBlue}
         />
       </div>

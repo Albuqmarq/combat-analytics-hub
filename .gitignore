@@ -37,3 +37,6 @@ Thumbs.db
 #arquivos auto-gerados pelo Next.js dev
 services/frontend/AGENTS.md
 services/frontend/CLAUDE.md
+
+#lista completa espelhada, regenerada a cada treino
+services/mlops/data/features/all.parquet

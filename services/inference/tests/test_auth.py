@@ -39,3 +39,34 @@ def test_reload_model_with_auth():
     response = client.post("/reload-model", headers=headers)
     assert response.status_code == 200
     assert response.json()["status"] == "success"
+
+
+FEATURES = (
+    "delta_elo delta_days_inactive delta_streak delta_win_rate delta_finish_rate delta_experience "
+    "delta_height delta_reach delta_age r_age_over35 b_age_over35 stance_matchup delta_roll_sig_landed "
+    "delta_roll_sig_atmp delta_roll_kd delta_roll_td_success delta_roll_td_atmp delta_roll_sub_att "
+    "delta_roll_ctrl_seconds delta_roll_sig_str_landed_head delta_roll_sig_str_landed_body "
+    "delta_roll_sig_str_landed_leg delta_roll_sig_str_landed_distance delta_roll_sig_str_landed_clinch "
+    "delta_roll_sig_str_landed_ground delta_roll_total_str_landed"
+).split()
+
+
+def _predict(features):
+    response = client.post("/predict", json={"features": features}, headers={"x-internal-api-key": "test_key_123"})
+    assert response.status_code == 200
+    return response.json()
+
+
+def test_swapping_fighters_mirrors_the_prediction():
+    a = {**{k: 3.0 for k in FEATURES}, "delta_elo": 80.0, "delta_reach": None, "r_age_over35": 0, "b_age_over35": 1}
+    b = {k: None if v is None else -v for k, v in a.items()}
+    b.update(r_age_over35=1, b_age_over35=0)
+    one, two = _predict(a), _predict(b)
+    assert one["fighter_a_win_probability"] == pytest.approx(two["fighter_b_win_probability"], abs=2e-4)
+    swap = {"A": "B", "B": "A", "r_age_over35": "b_age_over35", "b_age_over35": "r_age_over35"}
+    flipped = {f"(Lutador {swap[f[9]]}) Vantagem em {swap.get(f.split()[-1], f.split()[-1])}" for f in two["key_factors"]}
+    assert len(flipped & set(one["key_factors"])) >= 7
+
+
+def test_missing_measures_are_accepted():
+    assert 0 < _predict({k: None for k in FEATURES})["fighter_a_win_probability"] < 1

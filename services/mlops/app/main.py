@@ -4,11 +4,11 @@ import httpx
 import os
 from pydantic import BaseModel
 
-from app.pipeline.data_prep import main as run_data_prep
 from app.pipeline.feature_engineering import main as run_feature_engineering
 from app.pipeline.train_model import train_and_evaluate
-from app.pipeline.data_connector import run_data_connector
+from app.pipeline.ufcstats_source import update_master
 from app.pipeline.build_catalog import build_catalog
+from app.pipeline import wikidata_source
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -22,6 +22,7 @@ app = FastAPI(
 # Simulando uma chave interna em memoria (em prod vira do .env)
 INTERNAL_API_KEY = os.getenv("INTERNAL_API_KEY", "test_key_123")
 INFERENCE_URL = os.getenv("INFERENCE_URL", "http://localhost:8001")
+DATA_URL = os.getenv("DATA_URL", "http://localhost:8003")
 
 def verify_internal_api_key(x_internal_api_key: str = Header(None)):
     if not x_internal_api_key or x_internal_api_key != INTERNAL_API_KEY:
@@ -32,40 +33,35 @@ class PipelineResponse(BaseModel):
     status: str
     message: str
 
-def execute_full_pipeline():
-    logger.info("=== INICIANDO PIPELINE DE MLOPS ===")
+def _notify(name, url):
     try:
-        logger.info("1/5 - Ingestao de dados (conector Kaggle, com fallback)...")
-        run_data_connector()
-
-        logger.info("2/5 - Preparando dados limpos...")
-        run_data_prep()
-
-        logger.info("3/5 - Engenharia de features temporais...")
-        run_feature_engineering()
-
-        logger.info("4/5 - Treinando modelo XGBoost e gerando XAI...")
-        train_and_evaluate()
-
-        logger.info("5/5 - Regerando catalogo de lutadores...")
-        build_catalog()
-        
-        logger.info("Notificando Inference Service para recarregamento...")
-        try:
-            with httpx.Client() as client:
-                response = client.post(
-                    f"{INFERENCE_URL}/reload-model",
-                    headers={"x-internal-api-key": INTERNAL_API_KEY},
-                    timeout=10.0
-                )
-                response.raise_for_status()
-            logger.info("Inference Service recarregado com sucesso.")
-        except Exception as e:
-            logger.error(f"Aviso: Nao foi possivel recarregar Inference Service: {e}")
-
-        logger.info("=== PIPELINE DE MLOPS CONCLUIDO COM SUCESSO ===")
+        response = httpx.post(url, headers={"x-internal-api-key": INTERNAL_API_KEY}, timeout=60.0)
+        response.raise_for_status()
+        logger.info(f"{name} atualizado.")
     except Exception as e:
-        logger.error(f"Erro catastrofico no pipeline: {str(e)}")
+        logger.error(f"{name} nao foi avisado: {e}")
+
+
+def execute_full_pipeline():
+    """Busca lutas novas; havendo alguma, retreina e publica modelo e catalogo."""
+    logger.info("=== ATUALIZACAO INICIADA ===")
+    try:
+        if not update_master():
+            logger.info("=== NADA NOVO: modelo e catalogo mantidos ===")
+            return
+        try:
+            wikidata_source.update()
+        except Exception as e:
+            # Pais e foto sao complemento: sem eles a atualizacao das lutas segue.
+            logger.warning(f"Wikidata indisponivel, mantendo o enriquecimento anterior: {e}")
+        run_feature_engineering()
+        train_and_evaluate()
+        build_catalog()
+        _notify("Inference", f"{INFERENCE_URL}/reload-model")
+        _notify("Catalogo", f"{DATA_URL}/api/catalog/reload/")
+        logger.info("=== ATUALIZACAO CONCLUIDA ===")
+    except Exception:
+        logger.exception("Atualizacao interrompida; o que estava publicado continua valendo")
 
 @app.get("/health")
 def health_check():

@@ -1,20 +1,28 @@
 {
-    "accuracy": 0.6265,
-    "roc_auc": 0.6797,
+    "accuracy": 0.6075,
+    "roc_auc": 0.6517,
+    "log_loss": 0.6539,
+    "brier": 0.2311,
+    "baseline_elo_accuracy": 0.5405,
     "n_features": 26,
-    "n_train": 12060,
-    "n_val": 2584,
-    "n_test": 2586,
+    "n_train": 8012,
+    "n_val": 1717,
+    "n_test": 1717,
+    "n_final": 11446,
+    "test_period": [
+        "2024-01-20",
+        "2026-12-12"
+    ],
     "top_features": {
-        "delta_elo": 0.081,
-        "delta_age": 0.0777,
-        "b_age_over35": 0.0558,
-        "r_age_over35": 0.046,
-        "delta_roll_td_success": 0.0431,
-        "delta_roll_sig_str_landed_head": 0.0423,
-        "delta_roll_td_atmp": 0.0416,
-        "delta_streak": 0.0407,
-        "delta_reach": 0.038,
-        "delta_roll_sig_str_landed_ground": 0.0366
+        "delta_elo": 0.0938,
+        "delta_win_rate": 0.0916,
+        "delta_age": 0.0909,
+        "r_age_over35": 0.0645,
+        "delta_finish_rate": 0.053,
+        "b_age_over35": 0.05,
+        "delta_roll_sig_str_landed_ground": 0.0486,
+        "delta_roll_sig_str_landed_head": 0.0485,
+        "delta_reach": 0.0456,
+        "delta_roll_td_atmp": 0.041
     }
 }

@@ -1,14 +1,27 @@
-from fastapi import FastAPI, Depends, HTTPException, Security
+from contextlib import asynccontextmanager
 import logging
 
+from fastapi import FastAPI, HTTPException, Security
+
 from app.schemas.predict import PredictRequest, PredictResponse
-from app.engine.predictor import calculate_prediction, reload_model_engine
+from app.engine.predictor import calculate_prediction, engine, reload_model_engine
 from app.dependencies import verify_internal_api_key
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    try:
+        engine.warm_up()
+    except Exception as e:
+        # Sem artefatos o servico ainda sobe: /reload-model carrega quando existirem.
+        logger.error(f"Modelo nao carregado na subida: {e}")
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="Inference API",
     description="Servico de inferencia em tempo real protegido e resiliente.",
     version="1.0.0"

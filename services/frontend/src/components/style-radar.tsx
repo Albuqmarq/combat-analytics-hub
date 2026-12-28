@@ -19,8 +19,12 @@ function polygon(values: number[]) {
 
 export function StyleRadar({ series, className }: { series: Series[]; className?: string }) {
   const summary = series
-    .map((s) => `${s.name}: ${STYLE_AXES.map((a) => `${a.label} ${s.style[a.key]}`).join(', ')}`)
+    .map((s) => `${s.name}: ${STYLE_AXES.map((a) => `${a.label} ${s.style[a.key] ?? 'sem dado'}`).join(', ')}`)
     .join('. ')
+
+  // Sem medicao, um poligono colapsado no centro pareceria nota zero.
+  const measured = series.filter((s) => STYLE_AXES.some((a) => s.style[a.key]))
+  const missing = series.filter((s) => !measured.includes(s))
 
   return (
     <figure className={className}>
@@ -39,10 +43,10 @@ export function StyleRadar({ series, className }: { series: Series[]; className?
           return <line key={axis.key} x1={CENTER} y1={CENTER} x2={x} y2={y} stroke="var(--border)" strokeWidth={1} />
         })}
 
-        {series.map((s) => (
+        {measured.map((s) => (
           <polygon
             key={s.name}
-            points={polygon(STYLE_AXES.map((a) => s.style[a.key]))}
+            points={polygon(STYLE_AXES.map((a) => s.style[a.key] ?? 0))}
             fill={s.color}
             fillOpacity={0.16}
             stroke={s.color}
@@ -68,6 +72,11 @@ export function StyleRadar({ series, className }: { series: Series[]; className?
           )
         })}
       </svg>
+      {missing.length > 0 && (
+        <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+          Sem estatísticas registradas: {missing.map((s) => s.name).join(', ')}
+        </figcaption>
+      )}
     </figure>
   )
 }
