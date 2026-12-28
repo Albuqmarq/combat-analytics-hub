@@ -9,7 +9,7 @@ export async function Hero() {
   return (
     <section className="grain relative isolate overflow-hidden border-b border-border/70">
       <Image
-        src="/images/octagon-hero.png"
+        src="/images/octagon-hero.webp"
         alt=""
         fill
         priority
