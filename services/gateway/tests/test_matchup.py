@@ -29,7 +29,10 @@ def test_p4p_ignores_size():
 
 def test_factor_text_uses_real_numbers_and_skips_missing():
     factors = translate_factors(["(Lutador B) Vantagem em delta_reach"], {**A, "reachCm": 180.3}, {**B, "reachCm": 193.0})
-    assert factors == [{"label": "Envergadura", "detail": "193 cm, contra 180 cm.", "favors": "blue"}]
+    assert factors == [{
+        "label": "Envergadura", "detail": "193 cm, contra 180 cm.", "favors": "blue",
+        "en": {"label": "Reach", "detail": "193 cm vs 180 cm."},
+    }]
     assert translate_factors(["(Lutador A) Vantagem em delta_reach"], {**A, "reachCm": None}, B) == []
     for key in FACTORS:
         translate_factors([f"(Lutador A) Vantagem em {key}"], A, B)
@@ -51,3 +54,17 @@ def test_active_filter_and_real_events():
 
 def test_same_fighter_is_rejected():
     assert client.post("/api/v1/predict/matchup", json={"red": A["id"], "blue": A["id"]}).status_code == 422
+
+
+def test_every_factor_has_both_languages():
+    known = {**A, "stance": "Orthodox", "streak": 2}, {**B, "stance": "Southpaw", "streak": -1}
+    known[0]["rolling"] = known[1]["rolling"] = {**A["rolling"], "sig_pm": 4.5}
+    for key in FACTORS:
+        for factor in translate_factors([f"(Lutador A) Vantagem em {key}"], *known):
+            assert "contra" not in factor["en"]["detail"] and " vs " in factor["en"]["detail"]
+            assert " vs " not in factor["detail"]
+    pace = translate_factors(["(Lutador A) Vantagem em delta_sig_pm"], *known)[0]
+    assert "4,5" in pace["detail"] and "4.5" in pace["en"]["detail"]
+    streak = translate_factors(["(Lutador A) Vantagem em delta_streak"], *known)[0]
+    assert streak["en"]["detail"] == "2 wins in a row vs 1 loss."
+    assert streak["detail"] == "2 vitórias seguidas, contra 1 derrota seguida."

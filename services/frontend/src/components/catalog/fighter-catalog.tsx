@@ -2,29 +2,32 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { Search } from 'lucide-react'
+import { useText } from '@/components/language'
+import { divisionLabel } from '@/lib/i18n'
 import { listFighters, getFighter, type Fighter, type FighterLight } from '@/lib/fighters'
 import { cn } from '@/lib/utils'
 import { FighterProfile } from './fighter-profile'
 
 export function FighterCatalog({ initialId }: { initialId?: string }) {
+  const t = useText()
   const [query, setQuery] = useState('')
   const [activeOnly, setActiveOnly] = useState(true)
   const [total, setTotal] = useState(0)
   const [list, setList] = useState<FighterLight[]>([])
   const [selected, setSelected] = useState<Fighter | null>(null)
   const [selectedId, setSelectedId] = useState<string | null>(initialId ?? null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<'profile' | 'list' | null>(null)
   const debounce = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   function loadDetail(id: string) {
     setSelectedId(id)
-    getFighter(id).then(setSelected).catch(() => setError('Não foi possível carregar o perfil.'))
+    getFighter(id).then(setSelected).catch(() => setError('profile'))
   }
 
   // Abre no atleta pedido na URL ou no primeiro da lista.
   useEffect(() => {
     if (!initialId) return
-    getFighter(initialId).then(setSelected).catch(() => setError('Não foi possível carregar o perfil.'))
+    getFighter(initialId).then(setSelected).catch(() => setError('profile'))
   }, [initialId])
 
   // Busca no backend (com espera curta enquanto a pessoa digita).
@@ -43,7 +46,7 @@ export function FighterCatalog({ initialId }: { initialId?: string }) {
             return current
           })
         })
-        .catch(() => !stale && setError('Não foi possível carregar o catálogo.'))
+        .catch(() => !stale && setError('list'))
     }, query ? 300 : 0)
     return () => {
       stale = true
@@ -53,9 +56,9 @@ export function FighterCatalog({ initialId }: { initialId?: string }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
-      <aside aria-label="Lista de atletas" className="flex flex-col overflow-hidden rounded-md border border-border bg-card">
+      <aside aria-label={t.catalog.list} className="flex flex-col overflow-hidden rounded-md border border-border bg-card">
         <div className="border-b border-border p-3">
-          <label htmlFor="fighter-search" className="sr-only">Buscar atleta</label>
+          <label htmlFor="fighter-search" className="sr-only">{t.catalog.search}</label>
           <div className="relative">
             <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             <input
@@ -63,13 +66,13 @@ export function FighterCatalog({ initialId }: { initialId?: string }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Nome ou apelido"
+              placeholder={t.catalog.placeholder}
               className="w-full rounded-md border border-border bg-background py-2.5 pr-3 pl-9 text-sm placeholder:text-muted-foreground focus:border-foreground/40 focus:outline-none"
             />
           </div>
           <p className="mt-2 px-1 text-xs text-muted-foreground" aria-live="polite">
-            {total.toLocaleString('pt-BR')} {total === 1 ? 'atleta' : 'atletas'}
-            {total > list.length && ` (mostrando os ${list.length} de maior rating)`}
+            {total.toLocaleString(t.locale)} {t.catalog.count(total)}
+            {total > list.length && t.catalog.top(list.length)}
           </p>
           <label className="mt-2 flex cursor-pointer items-center gap-2 px-1 text-sm">
             <input
@@ -78,7 +81,7 @@ export function FighterCatalog({ initialId }: { initialId?: string }) {
               onChange={(e) => setActiveOnly(e.target.checked)}
               className="size-4 accent-red-corner"
             />
-            Só quem lutou nos últimos dois anos
+            {t.catalog.activeOnly}
           </label>
         </div>
 
@@ -98,7 +101,7 @@ export function FighterCatalog({ initialId }: { initialId?: string }) {
                 >
                   <span className="min-w-0">
                     <span className="block truncate font-display text-lg font-semibold uppercase leading-tight">{f.name}</span>
-                    <span className="block text-xs text-muted-foreground">{f.division}</span>
+                    <span className="block text-xs text-muted-foreground">{divisionLabel(t, f.division)}</span>
                   </span>
                   <span className="shrink-0 font-display text-base font-semibold tabular-nums text-muted-foreground">{f.record}</span>
                 </button>
@@ -107,19 +110,19 @@ export function FighterCatalog({ initialId }: { initialId?: string }) {
           })}
           {list.length === 0 && (
             <li className="px-4 py-10 text-center text-sm text-muted-foreground">
-              Nenhum atleta com esse nome. Tente outra busca.
+              {t.catalog.empty}
             </li>
           )}
         </ul>
       </aside>
 
       {error && !selected ? (
-        <p role="alert" className="rounded-md border border-destructive/60 bg-destructive/10 p-6 text-sm">{error}</p>
+        <p role="alert" className="rounded-md border border-destructive/60 bg-destructive/10 p-6 text-sm">{t.catalog.errors[error]}</p>
       ) : selected ? (
         <FighterProfile fighter={selected} />
       ) : (
         <div className="rounded-md border border-border bg-card p-10 text-center text-sm text-muted-foreground" aria-busy="true">
-          Carregando perfil…
+          {t.catalog.loading}
         </div>
       )}
     </div>

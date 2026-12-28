@@ -1,15 +1,18 @@
+import { useText } from '@/components/language'
 import type { PredictionMode } from '@/lib/predict'
 import { cn } from '@/lib/utils'
 
-const modes: { value: PredictionMode; title: string; text: string }[] = [
-  { value: 'absoluto', title: 'Absoluto', text: 'Luta de verdade: tamanho, alcance e peso contam.' },
-  { value: 'p4p', title: 'Pound for Pound', text: 'Como se fossem do mesmo tamanho: só a técnica decide.' },
-]
+const modes = [
+  { value: 'absoluto', key: 'absolute' },
+  { value: 'p4p', key: 'p4p' },
+] as const
 
 export function ModeToggle({ mode, onChange }: { mode: PredictionMode; onChange: (m: PredictionMode) => void }) {
+  const { arena } = useText()
+
   return (
     <fieldset>
-      <legend className="sr-only">Modo de simulação</legend>
+      <legend className="sr-only">{arena.mode}</legend>
       <div className="grid gap-3 sm:grid-cols-2">
         {modes.map((m) => {
           const active = m.value === mode
@@ -39,8 +42,8 @@ export function ModeToggle({ mode, onChange }: { mode: PredictionMode; onChange:
                 {active && <span className="size-2 rounded-full bg-foreground" />}
               </span>
               <span>
-                <span className="block font-display text-lg font-bold uppercase tracking-wide">{m.title}</span>
-                <span className="block text-sm text-muted-foreground">{m.text}</span>
+                <span className="block font-display text-lg font-bold uppercase tracking-wide">{arena[m.key].title}</span>
+                <span className="block text-sm text-muted-foreground">{arena[m.key].text}</span>
               </span>
             </label>
           )
