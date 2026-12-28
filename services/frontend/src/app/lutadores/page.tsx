@@ -21,7 +21,7 @@ export default async function FightersPage({
         title="Lutadores"
         description="Procure um atleta e veja o cartel, os números e as últimas lutas dele."
       />
-      <FighterCatalog initialId={atleta} />
+      <FighterCatalog key={atleta} initialId={atleta} />
     </main>
   )
 }

@@ -9,6 +9,15 @@ import { ModeToggle } from './mode-toggle'
 import { TaleOfTheTape } from './tale-of-the-tape'
 import { PredictionResult } from './prediction-result'
 
+function loadCorner(id: string, set: (f: Fighter) => void, setError: (message: string) => void) {
+  if (!id) return
+  let stale = false
+  getFighter(id)
+    .then((f) => { if (!stale) set(f) })
+    .catch(() => { if (!stale) setError('Não foi possível carregar o atleta.') })
+  return () => { stale = true }
+}
+
 export function Arena({ initialRedId, initialBlueId }: { initialRedId?: string; initialBlueId?: string }) {
   const [mode, setMode] = useState<PredictionMode>('absoluto')
   const [list, setList] = useState<FighterLight[]>([])
@@ -42,24 +51,14 @@ export function Arena({ initialRedId, initialBlueId }: { initialRedId?: string; 
 
   // Perfis completos dos dois cantos (buscados sob demanda). O `stale` evita que uma
   // resposta atrasada troque o atleta ja escolhido.
-  useEffect(() => loadCorner(redId, setRed), [redId])
-  useEffect(() => loadCorner(blueId, setBlue), [blueId])
-
-  function loadCorner(id: string, set: (f: Fighter) => void) {
-    if (!id) return
-    let stale = false
-    setPrediction(null)
-    getFighter(id)
-      .then((f) => { if (!stale) set(f) })
-      .catch(() => { if (!stale) setError('Não foi possível carregar o atleta.') })
-    return () => { stale = true }
-  }
+  useEffect(() => loadCorner(redId, setRed, setError), [redId])
+  useEffect(() => loadCorner(blueId, setBlue, setError), [blueId])
 
   // Quem veio pela URL pode ainda nao estar na lista: entra como opcao extra.
   const options = [...[red, blue].filter((f) => f !== null && !list.some((l) => l.id === f.id)), ...list] as FighterLight[]
 
-  function pickRed(id: string) { setError(null); setRedId(id) }
-  function pickBlue(id: string) { setError(null); setBlueId(id) }
+  function pickRed(id: string) { setError(null); setPrediction(null); setRedId(id) }
+  function pickBlue(id: string) { setError(null); setPrediction(null); setBlueId(id) }
   function changeMode(m: PredictionMode) { setMode(m); setPrediction(null) }
 
   async function runPrediction() {
