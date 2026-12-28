@@ -8,11 +8,11 @@ Microserviços independentes orquestrados via Docker Compose:
 
 | Serviço     | Porta | Papel |
 |-------------|-------|-------|
-| `frontend`  | 3000  | Next.js (BFF) — a "Arena de Simulação" e o catálogo de atletas |
-| `gateway`   | 8000  | API Gateway — CORS, rate limiting, logs estruturados e proxy resiliente |
+| `frontend`  | 3000  | Next.js (BFF) - a "Arena de Simulação" e o catálogo de atletas |
+| `gateway`   | 8000  | API Gateway - CORS, rate limiting, logs estruturados e proxy resiliente |
 | `inference` | 8001  | Inferência em tempo real (XGBoost + SHAP), protegida por chave interna |
 | `mlops`     | 8002  | Pipeline de feature engineering, treino e explicabilidade |
-| `data`      | 8003  | **Django + DRF** — dono do catálogo no PostgreSQL, com **Admin** para curar os dados |
+| `data`      | 8003  | **Django + DRF** - dono do catálogo no PostgreSQL, com **Admin** para curar os dados |
 | `db`        | 5432  | PostgreSQL (persistência do catálogo) |
 
 O `gateway` carrega o catálogo do serviço `data` na subida (com fallback para um JSON local).
