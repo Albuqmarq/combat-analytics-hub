@@ -2,22 +2,22 @@ const steps = [
   {
     round: 'Round 1',
     title: 'O histórico',
-    text: 'Reunimos as lutas do UFC, luta por luta: quem venceu, como venceu e o que cada atleta fez dentro do cage.',
+    text: 'Juntamos mais de 11 mil lutas reais, com o resultado e os números de cada atleta.',
   },
   {
     round: 'Round 2',
     title: 'A leitura',
-    text: 'Olhamos para o que pesa de verdade: fase da carreira, idade, sequência de vitórias, alcance e estilo de jogo.',
+    text: 'Comparamos fase atual, idade, alcance, nível dos adversários e golpes por minuto.',
   },
   {
     round: 'Round 3',
     title: 'O palpite',
-    text: 'Você escolhe os dois lados e recebe a chance de vitória de cada um, sem enrolação.',
+    text: 'Você escolhe os dois lutadores e vê a chance de vitória de cada um.',
   },
   {
     round: 'Round 4',
     title: 'O porquê',
-    text: 'Mostramos os fatores que decidiram a balança, em português claro — do jeito que se discute luta entre amigos.',
+    text: 'Mostramos os fatores que mais pesaram, com os números dos dois.',
   },
 ]
 
@@ -30,7 +30,7 @@ export function HowItWorks() {
             Como funciona
           </h2>
           <p className="max-w-md text-muted-foreground">
-            Quatro rounds, do histórico de lutas até a explicação de quem leva a melhor.
+            Do histórico das lutas até a explicação do resultado.
           </p>
         </div>
 

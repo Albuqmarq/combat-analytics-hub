@@ -3,8 +3,8 @@ import { Arena } from '@/components/arena/arena'
 import { PageHeading } from '@/components/page-heading'
 
 export const metadata: Metadata = {
-  title: 'Arena — Combat Hub',
-  description: 'Escolha dois lutadores, compare o tale of the tape e veja quem leva a melhor.',
+  title: 'Arena | Combat Hub',
+  description: 'Escolha dois lutadores, compare os números e veja quem leva a melhor.',
 }
 
 export default async function ArenaPage({
@@ -19,7 +19,7 @@ export default async function ArenaPage({
       <PageHeading
         eyebrow="Arena de simulação"
         title="Monte a luta"
-        description="Escolha quem fica em cada corner, compare os números e peça o veredito."
+        description="Busque dois lutadores, compare os números e veja quem tem mais chance de vencer."
       />
       <Arena initialRedId={vermelho} initialBlueId={azul === vermelho ? undefined : azul} />
     </main>

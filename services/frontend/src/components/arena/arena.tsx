@@ -20,7 +20,7 @@ export function Arena({ initialRedId, initialBlueId }: { initialRedId?: string; 
   const [predicting, setPredicting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // Seletores com quem esta em atividade. Sem atleta na URL, comeca com os dois
+  // Comeca com quem esta em atividade. Sem atleta na URL, comeca com os dois
   // melhores ratings da mesma categoria: uma luta que poderia acontecer.
   useEffect(() => {
     listFighters()
@@ -34,6 +34,10 @@ export function Arena({ initialRedId, initialBlueId }: { initialRedId?: string; 
         setBlueId(initialBlueId ?? second?.id ?? '')
       })
       .catch(() => setError('Não foi possível carregar os atletas.'))
+      // Depois entram tambem os aposentados, para a busca achar qualquer atleta do catalogo.
+      .then(() => listFighters({ activeOnly: false }))
+      .then(({ items }) => setList(items))
+      .catch(() => {})
   }, [initialRedId, initialBlueId])
 
   // Perfis completos dos dois cantos (buscados sob demanda). O `stale` evita que uma
@@ -51,7 +55,7 @@ export function Arena({ initialRedId, initialBlueId }: { initialRedId?: string; 
     return () => { stale = true }
   }
 
-  // Quem veio pela URL pode estar aposentado e fora da lista: entra como opcao extra.
+  // Quem veio pela URL pode ainda nao estar na lista: entra como opcao extra.
   const options = [...[red, blue].filter((f) => f !== null && !list.some((l) => l.id === f.id)), ...list] as FighterLight[]
 
   function pickRed(id: string) { setError(null); setRedId(id) }
@@ -155,7 +159,7 @@ export function Arena({ initialRedId, initialBlueId }: { initialRedId?: string; 
                 {predicting ? 'Calculando…' : 'Ver o veredito'}
               </button>
               <p className="text-sm text-muted-foreground">
-                {red.name.split(' ').at(-1)} ou {blue.name.split(' ').at(-1)}? A balança está a um clique.
+                {red.name.split(' ').at(-1)} ou {blue.name.split(' ').at(-1)}? Veja a chance de cada um.
               </p>
             </div>
           )}

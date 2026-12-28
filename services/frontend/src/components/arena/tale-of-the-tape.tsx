@@ -17,7 +17,7 @@ function compare(a: number | null, b: number | null, higherIsBetter = true): 're
 }
 
 function streak(n: number) {
-  return n === 0 ? '—' : `${Math.abs(n)} ${n > 0 ? 'V' : 'D'}`
+  return n === 0 ? '0' : `${Math.abs(n)} ${n > 0 ? 'V' : 'D'}`
 }
 
 export function TaleOfTheTape({ red, blue, mode }: { red: Fighter; blue: Fighter; mode: PredictionMode }) {
@@ -34,7 +34,7 @@ export function TaleOfTheTape({ red, blue, mode }: { red: Fighter; blue: Fighter
   return (
     <section aria-labelledby="tape-title" className="rounded-md border border-border bg-card">
       <h2 id="tape-title" className="border-b border-border px-6 py-4 text-center font-display text-sm font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-        Tale of the tape
+        Frente a frente
       </h2>
 
       <div className="grid grid-cols-[1fr_auto_1fr] items-start gap-4 p-6 md:grid-cols-[160px_1fr_160px] md:gap-8 md:p-8">

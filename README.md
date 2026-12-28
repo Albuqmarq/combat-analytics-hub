@@ -33,7 +33,7 @@ Os artefatos do modelo em `services/mlops/models` são montados na inferência (
 
 ## Dados
 
-Só entra dado com fonte. O que a fonte não tem aparece como "—" no site e como ausente no modelo;
+Só entra dado com fonte. O que a fonte não tem aparece como "Sem dado" no site e como ausente no modelo;
 nenhum valor padrão é colocado no lugar.
 
 | O quê | Fonte | Como é ligado |

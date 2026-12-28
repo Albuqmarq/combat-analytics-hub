@@ -67,13 +67,13 @@ export function PredictionResult({
 
       <div className="rounded-md border border-border bg-card">
         <div className="border-b border-border px-6 py-5 md:px-8">
-          <h3 className="font-display text-2xl font-bold uppercase">O que decidiu a balança</h3>
-          <p className="mt-1 text-sm text-muted-foreground">Do fator mais importante para o menos importante.</p>
+          <h3 className="font-display text-2xl font-bold uppercase">O que mais pesou</h3>
+          <p className="mt-1 text-sm text-muted-foreground">Em ordem de importância para o resultado.</p>
         </div>
 
         {factors.length === 0 ? (
           <p className="px-6 py-8 text-muted-foreground md:px-8">
-            Nenhum fator se destacou — os dois chegam praticamente empatados em tudo.
+            Nenhum fator se destacou. Os dois chegam praticamente empatados.
           </p>
         ) : (
           <ol className="divide-y divide-border">

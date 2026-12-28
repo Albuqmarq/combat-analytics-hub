@@ -27,8 +27,8 @@ export function Hero() {
         </h1>
 
         <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">
-          Monte qualquer confronto, compare cartel, alcance e estilo de jogo lado a lado e descubra quem
-          leva a melhor — com os motivos explicados como um bom comentarista explicaria.
+          Escolha dois lutadores do UFC, compare os números lado a lado e veja a chance de cada um
+          vencer. A previsão usa lutas reais e mostra o que pesou no resultado.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-3">
