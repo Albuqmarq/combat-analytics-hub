@@ -1,6 +1,6 @@
-# Backlog de Desenvolvimento do CombatAnalytics Hub
+# Backlog de Desenvolvimento do Combat Analytics Hub
 
-Este documento define o conjunto completo de issues para implementacao e entrega do projeto CombatAnalytics Hub, estruturado de acordo com as praticas de engenharia de software e arquitetura de microsservicos descritas na documentacao tecnica.
+Este documento define o conjunto completo de issues para implementacao e entrega do projeto Combat Analytics Hub, estruturado de acordo com as praticas de engenharia de software e arquitetura de microsservicos descritas na documentacao tecnica.
 
 ---
 

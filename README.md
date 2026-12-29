@@ -1,4 +1,4 @@
-# CombatAnalytics Hub
+# Combat Analytics Hub
 
 Plataforma de análise estatística e previsão de resultados de lutas do UFC via Machine Learning.
 
