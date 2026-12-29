@@ -31,6 +31,7 @@ DIVISION_FIXES = BASE / "data" / "enrichment" / "divisions.json"
 MIN_FIGHTS = 3
 ACTIVE_DAYS = 730
 RECENT_FIGHTS = 5
+MIN_REFERENCE_FIGHTS = 5
 RECENT_EVENTS = 10
 
 DIVISIONS = {
@@ -58,10 +59,6 @@ def _val(value, digits=None):
     if isinstance(value, str):
         return value.strip() or None
     return round(float(value), digits) if digits is not None else value
-
-
-def _scale(value, factor):
-    return None if value is None or math.isnan(value) else int(min(150, round(value * factor)))
 
 
 def _division(label, event, date):
@@ -93,7 +90,7 @@ def _slug(name):
     return "".join(ch for ch in name.lower().strip().replace(" ", "-") if ch.isalnum() or ch == "-")
 
 
-CAREER_STATS = ("sig_landed", "sig_atmp", "td_success", "td_atmp", "sub_att")
+CAREER_STATS = ("sig_landed", "sig_atmp", "td_success", "td_atmp", "sub_att", "ctrl_seconds")
 
 
 def _fights_by_athlete(df):
@@ -131,21 +128,59 @@ def _ratio(a, b):
 
 
 def _career(fights):
-    """Medias de carreira calculadas das proprias lutas registradas."""
+    """Precisao de carreira, em %, calculada das proprias lutas registradas."""
     measured = [f for f in fights if f["seconds"]]
-    if not measured:
-        return {}
-    minutes = sum(f["seconds"] for f in measured) / 60
+    total = {k: float(np.nansum([f[k] for f in measured])) for k in CAREER_STATS}
+    return {
+        "str_acc": 100 * _ratio(total["sig_landed"], total["sig_atmp"]),
+        "td_acc": 100 * _ratio(total["td_success"], total["td_atmp"]),
+    }
+
+
+# Notas de estilo: (nota, medidas). Cada medida e feito / oportunidade, e o ultimo numero e quanta
+# oportunidade "media" se soma a de cada atleta: com poucas lutas, a nota fica perto da media.
+STYLE_SCORES = (
+    ("Volume", [("sig_landed", "minutes", 60)]),
+    ("Finalização", [("finishes", "decided", 5)]),
+    # Derrubar e controlar: metade cada.
+    ("Wrestling", [("td_success", "minutes", 60), ("ctrl_seconds", "minutes", 60)]),
+    ("Jiu-Jitsu", [("sub_att", "minutes", 60)]),
+    ("Def. Queda", [("td_stopped", "opp_td_atmp", 15)]),
+    ("Def. em Pé", [("sig_avoided", "opp_sig_atmp", 200)]),
+)
+
+
+def _style_totals(fights):
+    measured = [f for f in fights if f["seconds"]]
+    decided = [f for f in fights if f["result"] in ("V", "D")][-10:]
     total = {k: float(np.nansum([f[k] for f in measured])) for s in CAREER_STATS for k in (s, f"opp_{s}")}
     return {
-        "slpm": total["sig_landed"] / minutes,
-        "str_acc": 100 * _ratio(total["sig_landed"], total["sig_atmp"]),
-        "str_def": 100 * (1 - _ratio(total["opp_sig_landed"], total["opp_sig_atmp"])),
-        "td_avg": 15 * total["td_success"] / minutes,
-        "td_acc": 100 * _ratio(total["td_success"], total["td_atmp"]),
-        "td_def": 100 * (1 - _ratio(total["opp_td_success"], total["opp_td_atmp"])),
-        "sub_avg": 15 * total["sub_att"] / minutes,
+        **total, "minutes": sum(f["seconds"] for f in measured) / 60,
+        "td_stopped": total["opp_td_atmp"] - total["opp_td_success"],
+        "sig_avoided": total["opp_sig_atmp"] - total["opp_sig_landed"],
+        "finishes": sum(f["result"] == "V" and str(f["method"]).startswith(("KO/TKO", "TKO", "Submission")) for f in decided),
+        "decided": len(decided),
     }
+
+
+def _style_radar(totals, reference):
+    """Nota = % dos atletas de referencia (lista de bool) que ficam abaixo. Vai de 0 a 99, porque
+    ninguem supera a si mesmo. Sem oportunidade medida, a nota e None."""
+    data, ref = pd.DataFrame(totals), np.array(reference, dtype=bool)
+
+    def percentile(values):
+        ranked = np.sort(values[ref])
+        return (np.searchsorted(ranked, values, "left") + np.searchsorted(ranked, values, "right")) / 2 / len(ranked) * 100
+
+    columns = {}
+    for label, measures in STYLE_SCORES:
+        parts = []
+        for done, chance, prior in measures:
+            average = data[done][ref].sum() / data[chance][ref].sum()
+            parts.append(percentile(((data[done] + prior * average) / (data[chance] + prior)).to_numpy()))
+        score = percentile(np.mean(parts, axis=0)) if len(parts) > 1 else parts[0]
+        columns[label] = [int(min(99, round(s))) if c > 0 else None for s, c in zip(score, data[measures[0][1]])]
+    return [[{"subject": label, "A": columns[label][i], "fullMark": 100} for label, _ in STYLE_SCORES] for i in range(len(data))]
 
 
 def _result(row, corner):
@@ -219,20 +254,18 @@ def build_catalog():
                 "striking": _val(career.get("str_acc"), 0), "takedown": _val(career.get("td_acc"), 0),
                 "titleFights": int(sum(f["title"] == 1 for f in fights)),
             },
-            "radar": [
-                {"subject": label, "A": _scale(value, factor), "fullMark": 150}
-                for label, value, factor in (
-                    ("Volume", career.get("slpm"), 20), ("Finalização", finish, 150),
-                    ("Wrestling", career.get("td_avg"), 28), ("Jiu-Jitsu", career.get("sub_avg"), 70),
-                    ("Def. Queda", career.get("td_def"), 1.5), ("Def. em Pé", career.get("str_def"), 1.5),
-                )
-            ],
+            "radar": [],
             "lastFights": [
                 {"date": str(f["date"].date()), "event": f["event"], "opponent": f["opponent"],
                  "result": f["result"], "method": _val(f["method"]), "round": _val(f["round"]), "time": _val(f["time"])}
                 for f in reversed(fights[-RECENT_FIGHTS:])
             ],
         })
+
+    # As notas comparam com quem esta em atividade e tem historico.
+    reference = [f["numFights"] >= MIN_REFERENCE_FIGHTS and (today - pd.Timestamp(f["lastFightDate"])).days <= ACTIVE_DAYS for f in out]
+    for fighter, radar in zip(out, _style_radar([_style_totals(f) for f in groups.values()], reference)):
+        fighter["radar"] = radar
 
     out.sort(key=lambda x: -x["elo"])
     events = df.groupby("event_id").agg(

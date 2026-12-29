@@ -76,6 +76,23 @@ export function divisionLimitKg(division: string | null): number | null {
   return DIVISION_LIMIT_KG[division?.replace("Women's ", '') ?? ''] ?? null
 }
 
+const isWomens = (division: string) => division.startsWith("Women's ")
+
+/** Categorias em que os dois podem se enfrentar, da mais leve para a mais pesada. */
+export function sharedDivisions(a: string | null, b: string | null): string[] {
+  const known = [a, b].filter((d) => d !== null)
+  if (!known.length || (a && b && isWomens(a) !== isWomens(b))) return []
+  // O UFC tem quatro categorias femininas, do palha ao pena.
+  return isWomens(known[0])
+    ? Object.keys(DIVISION_LIMIT_KG).slice(0, 4).map((d) => `Women's ${d}`)
+    : Object.keys(DIVISION_LIMIT_KG).slice(1)
+}
+
+/** A luta costuma ser na categoria do mais pesado dos dois. */
+export function heavierDivision(a: string | null, b: string | null): string | null {
+  return (divisionLimitKg(a) ?? 0) >= (divisionLimitKg(b) ?? 0) ? a : b
+}
+
 function normalize(text: string) {
   // Sem acento nem apostrofo, e hifen vale como espaco: "omalley" acha "O'Malley".
   return text.normalize('NFD').replace(/[\u0300-\u036f'’.]/g, '').replace(/-/g, ' ').toLowerCase().trim()
@@ -123,7 +140,7 @@ function toStyle(radar: RadarPoint[]): StyleProfile {
   }
   for (const p of radar ?? []) {
     const key = STYLE_FROM_SUBJECT[p.subject]
-    if (key && p.A !== null) style[key] = Math.round((p.A / (p.fullMark || 150)) * 100)
+    if (key && p.A !== null) style[key] = Math.round((p.A / p.fullMark) * 100)
   }
   return style
 }

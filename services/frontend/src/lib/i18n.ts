@@ -50,7 +50,7 @@ const en = {
     title: 'Make the fight',
     description: 'Search for two fighters, compare the numbers and see who is more likely to win.',
     mode: 'Simulation mode',
-    absolute: { title: 'Real fight', text: 'As it would happen: size, reach and weight count.' },
+    absolute: { title: 'Real fight', text: 'As it would happen: height and reach count.' },
     p4p: { title: 'Pound for Pound', text: 'As if they were the same size: only skill decides.' },
     red: 'Red corner',
     blue: 'Blue corner',
@@ -71,6 +71,15 @@ const en = {
     empty: 'No fighter found. Check the name and try again.',
     showing: (n: number, total: string) => `Showing ${n} of ${total}. Type to filter.`,
     results: (n: number) => `${n} ${n === 1 ? 'result' : 'results'}`,
+  },
+  weight: {
+    title: 'Fight weight',
+    label: 'Division of the fight',
+    record: (division: string) => `Record at ${division}`,
+    debut: (name: string, division: string) => `${name} has no recorded fight at ${division}. It would be a debut at this weight.`,
+    moving: (name: string, division: string) => `${name} currently fights at ${division}.`,
+    mixed: 'These two fight in divisions that never face each other. Take the percentage as a curiosity.',
+    disclaimer: 'The percentage does not change with the weight chosen: the model has no information about how each fighter adapts to it.',
   },
   tape: {
     title: 'Tale of the tape',
@@ -126,7 +135,7 @@ const en = {
   photo: 'Photo:',
   radar: {
     scale: (max: number) => `Scores from 0 to ${max}`,
-    note: 'on the same scale for every fighter.',
+    note: '90 means higher than 90% of active fighters with five or more fights, in any division. With few fights, the score stays close to the average.',
     missing: 'No recorded stats:',
   },
   styles: {
@@ -190,7 +199,7 @@ const pt: Dictionary = {
     title: 'Monte a luta',
     description: 'Busque dois lutadores, compare os números e veja quem tem mais chance de vencer.',
     mode: 'Modo de simulação',
-    absolute: { title: 'Absoluto', text: 'Luta de verdade: tamanho, alcance e peso contam.' },
+    absolute: { title: 'Absoluto', text: 'Luta de verdade: altura e alcance contam.' },
     p4p: { title: 'Pound for Pound', text: 'Como se fossem do mesmo tamanho: só a técnica decide.' },
     red: 'Corner vermelho',
     blue: 'Corner azul',
@@ -211,6 +220,15 @@ const pt: Dictionary = {
     empty: 'Nenhum lutador encontrado. Confira o nome e tente de novo.',
     showing: (n, total) => `Mostrando ${n} de ${total}. Digite para filtrar.`,
     results: (n) => `${n} ${n === 1 ? 'resultado' : 'resultados'}`,
+  },
+  weight: {
+    title: 'Peso da luta',
+    label: 'Categoria da luta',
+    record: (division) => `Cartel na categoria ${division}`,
+    debut: (name, division) => `${name} não tem luta registrada na categoria ${division}. Seria uma estreia neste peso.`,
+    moving: (name, division) => `${name} luta hoje na categoria ${division}.`,
+    mixed: 'Os dois são de categorias que nunca se enfrentam. Veja a porcentagem só como curiosidade.',
+    disclaimer: 'A porcentagem não muda com o peso escolhido: o modelo não sabe como cada um se adapta a ele.',
   },
   tape: {
     title: 'Frente a frente',
@@ -266,7 +284,7 @@ const pt: Dictionary = {
   photo: 'Foto:',
   radar: {
     scale: (max) => `Notas de 0 a ${max}`,
-    note: 'com a mesma régua para todos os atletas.',
+    note: '90 quer dizer acima de 90% dos atletas em atividade com cinco lutas ou mais, de qualquer categoria. Com poucas lutas, a nota fica perto da média.',
     missing: 'Sem estatísticas registradas:',
   },
   styles: {
