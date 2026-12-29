@@ -5,6 +5,7 @@ import { listFighters, getFighter, type Fighter, type FighterLight } from '@/lib
 import { predictFight, type Prediction, type PredictionMode } from '@/lib/predict'
 import { useText } from '@/components/language'
 import { StyleRadar } from '@/components/style-radar'
+import { FightWeight } from './fight-weight'
 import { FighterSelect } from './fighter-select'
 import { ModeToggle } from './mode-toggle'
 import { TaleOfTheTape } from './tale-of-the-tape'
@@ -123,6 +124,7 @@ export function Arena({ initialRedId, initialBlueId }: { initialRedId?: string; 
       ) : (
         <>
           <TaleOfTheTape red={red} blue={blue} mode={mode} />
+          {mode === 'absoluto' && <FightWeight key={`${red.id}-${blue.id}`} red={red} blue={blue} />}
 
           <section aria-labelledby="style-compare-title" className="rounded-md border border-border bg-card p-6 md:p-8">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">

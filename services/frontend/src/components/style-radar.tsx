@@ -117,7 +117,7 @@ export function StyleRadar({ series, className }: { series: Series[]; className?
         })}
       </svg>
       <figcaption className="mt-3 text-center text-xs text-muted-foreground">
-        {t.radar.scale(MAX)}, {t.radar.note}
+        {t.radar.scale(MAX)}. {t.radar.note}
         {missing.length > 0 && <span className="block">{t.radar.missing} {missing.map((s) => s.name).join(', ')}</span>}
       </figcaption>
     </figure>
