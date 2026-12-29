@@ -23,7 +23,7 @@ export function SiteHeader() {
             <span className="h-full w-1.5 rounded-sm bg-red-corner" />
             <span className="h-full w-1.5 rounded-sm bg-blue-corner" />
           </span>
-          <span className="hidden font-display text-xl font-bold uppercase tracking-wide sm:inline">Combat Hub</span>
+          <span className="hidden whitespace-nowrap font-display text-xl font-bold uppercase tracking-wide sm:inline">Combat Analytics Hub</span>
         </Link>
 
         <div className="flex items-center gap-2 sm:gap-4">
