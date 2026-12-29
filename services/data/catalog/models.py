@@ -14,6 +14,7 @@ class Fighter(models.Model):
     nickname = models.CharField("Apelido", max_length=120, null=True, blank=True)
     category = models.CharField("Categoria", max_length=60, db_index=True, null=True, blank=True)
     record = models.CharField("Cartel", max_length=20, blank=True, default="")
+    records = models.JSONField("Cartel por categoria", default=list, blank=True)
     country = models.CharField("País", max_length=60, null=True, blank=True)
     flag = models.CharField("Bandeira", max_length=16, null=True, blank=True)
     photo = models.JSONField("Foto (com autor e licença)", null=True, blank=True)

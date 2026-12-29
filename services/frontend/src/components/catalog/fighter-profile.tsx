@@ -4,11 +4,12 @@ import { useText } from '@/components/language'
 import { FighterAvatar, PhotoCredit } from '@/components/fighter-avatar'
 import { StyleRadar } from '@/components/style-radar'
 import { STYLE_AXES, divisionLimitKg, type Fighter } from '@/lib/fighters'
-import { countryLabel, dateLabel, divisionLabel, methodLabel, show } from '@/lib/i18n'
+import { countryLabel, currentRecord, dateLabel, divisionLabel, methodLabel, show } from '@/lib/i18n'
 import { cn } from '@/lib/utils'
 
 export function FighterProfile({ fighter }: { fighter: Fighter }) {
   const t = useText()
+  const current = currentRecord(t, fighter)
   const stats = [
     { label: t.profile.strikes, value: show(t, fighter.strikeAccuracy, '%') },
     { label: t.profile.takedowns, value: show(t, fighter.takedownAccuracy, '%') },
@@ -42,10 +43,10 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
         </div>
         <div className="sm:text-right">
           <p className="font-display text-5xl font-bold leading-none tabular-nums">
-            {fighter.record}
+            {current.value}
           </p>
           <p className="mt-1 font-display text-sm font-semibold uppercase tracking-widest text-muted-foreground">
-            {t.facts.record}
+            {t.facts.record} · {current.label}
           </p>
         </div>
       </header>
@@ -113,6 +114,29 @@ export function FighterProfile({ fighter }: { fighter: Fighter }) {
           </Link>
         </section>
       </div>
+
+      {fighter.records.length > 0 && (
+        <section aria-labelledby="records-title" className="border-t border-border p-6 md:p-8">
+          <h3 id="records-title" className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+            {t.profile.records}
+          </h3>
+          <dl className="mt-3 divide-y divide-border">
+            {fighter.records.map((r) => (
+              <div key={r.division ?? 'other'} className="flex items-baseline justify-between gap-4 py-2.5">
+                <dt className="text-sm">{r.division ? divisionLabel(t, r.division) : t.facts.otherWeights}</dt>
+                <dd className="font-display text-xl font-semibold tabular-nums">{r.record}</dd>
+              </div>
+            ))}
+            <div className="flex items-baseline justify-between gap-4 py-2.5">
+              <dt className="text-sm text-muted-foreground">{t.facts.overall}</dt>
+              <dd className="font-display text-xl font-semibold tabular-nums text-muted-foreground">{fighter.record}</dd>
+            </div>
+          </dl>
+          {fighter.records.some((r) => !r.division) && (
+            <p className="mt-2 text-xs text-muted-foreground">{t.profile.otherWeightsNote}</p>
+          )}
+        </section>
+      )}
 
       {fighter.lastFights.length > 0 && (
         <section aria-labelledby="last-fights-title" className="border-t border-border p-6 md:p-8">

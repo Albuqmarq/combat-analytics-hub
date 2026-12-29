@@ -20,7 +20,7 @@ REFRESH_SECONDS = int(os.getenv("CATALOG_REFRESH_SECONDS", "300"))
 ACTIVE_DAYS = 730
 
 LIGHT_FIELDS = (
-    "id", "name", "nickname", "category", "record", "elo", "country", "flag", "photo",
+    "id", "name", "nickname", "category", "record", "divisionRecord", "elo", "country", "flag", "photo",
     "lastFightDate", "active",
 )
 
@@ -32,6 +32,9 @@ def hydrate(fighter: dict, today: date) -> dict:
     inactive = (today - date.fromisoformat(last)).days if last else None
     return {
         **fighter,
+        # Cartel so na categoria atual. None se nenhuma luta dela tem limite comparavel ao de hoje.
+        "divisionRecord": next((r["record"] for r in fighter.get("records") or []
+                                if r["division"] and r["division"] == fighter.get("category")), None),
         "exactAge": exact_age,
         "age": int(exact_age) if exact_age is not None else None,
         "daysInactive": inactive,

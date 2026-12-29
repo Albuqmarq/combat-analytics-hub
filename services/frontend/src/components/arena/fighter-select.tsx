@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Search } from 'lucide-react'
 import { useText } from '@/components/language'
+import { RecordBadge } from '@/components/record-badge'
 import { divisionLabel } from '@/lib/i18n'
 import { searchFighters, type FighterLight } from '@/lib/fighters'
 import { cn } from '@/lib/utils'
@@ -145,7 +146,7 @@ export function FighterSelect({
                       {[f.nickname && `“${f.nickname}”`, divisionLabel(t, f.division), f.active ? null : t.inactive].filter(Boolean).join(' · ')}
                     </span>
                   </span>
-                  <span className="shrink-0 font-display text-base font-semibold tabular-nums text-muted-foreground">{f.record}</span>
+                  <RecordBadge fighter={f} />
                 </li>
               ))}
             </ul>

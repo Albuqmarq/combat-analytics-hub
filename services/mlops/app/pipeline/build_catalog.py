@@ -9,6 +9,7 @@ import json
 import logging
 import math
 import os
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -37,6 +38,13 @@ DIVISIONS = {
     "Middleweight", "Light Heavyweight", "Heavyweight", "Women's Strawweight",
     "Women's Flyweight", "Women's Bantamweight", "Women's Featherweight",
 }
+# Eventos em que o mesmo nome de categoria tinha outro limite de peso.
+OWN_LIMITS = ("PRIDE", "DREAM", "DYNAMITE")
+UNIFIED_RULES = pd.Timestamp("2000-11-17")
+_DIVISION_NAME = re.compile(
+    r"\b(Women's )?(Light Heavyweight|Strawweight|Flyweight|Bantamweight|Featherweight|Lightweight|"
+    r"Welterweight|Middleweight|(?<!Super )Heavyweight|135 lbs|145 lbs)\b")
+_BY_POUNDS = {"135 lbs": "Bantamweight", "145 lbs": "Featherweight"}
 
 
 def catalog_dir() -> Path:
@@ -54,6 +62,31 @@ def _val(value, digits=None):
 
 def _scale(value, factor):
     return None if value is None or math.isnan(value) else int(min(150, round(value * factor)))
+
+
+def _division(label, event, date):
+    """Categoria atual correspondente ao rotulo da luta ("WEC Featherweight" -> "Featherweight").
+    None quando nao da para comparar: peso casado, peso aberto ou limites proprios do evento."""
+    found = _DIVISION_NAME.search(str(label))
+    if not found or date < UNIFIED_RULES or str(event).upper().startswith(OWN_LIMITS):
+        return None
+    name = (found[1] or "") + _BY_POUNDS.get(found[2], found[2])
+    return name if name in DIVISIONS else None
+
+
+def _record(fights):
+    wins, losses, draws = (sum(f["result"] == r for f in fights) for r in "VDE")
+    return f"{wins}-{losses}" + (f"-{draws}" if draws else "")
+
+
+def _records(fights):
+    """Cartel em cada categoria, da mais recente para a mais antiga. division None reune as lutas
+    sem categoria comparavel, para a soma bater sempre com o cartel total."""
+    groups = {}
+    for f in reversed(fights):
+        groups.setdefault(f["class"], []).append(f)
+    return [{"division": d, "record": _record(groups[d]), "fights": len(groups[d])}
+            for d in sorted(groups, key=lambda d: d is None)]
 
 
 def _slug(name):
@@ -76,6 +109,7 @@ def _fights_by_athlete(df):
                 "opponent": row[f"{o}_fighter_name"], "height": row[f"{c}_height"],
                 "weight": row[f"{c}_weight_lbs"], "reach": row[f"{c}_reach_inches"],
                 "stance": row[f"{c}_stance"], "dob": row[f"{c}_dob"], "division": row["weight_class"],
+                "class": _division(row["weight_class"], row["event_name"], row["event_date"]),
                 "title": row["title_fight"], "date": row["event_date"], "event": row["event_name"],
                 "method": row["method"], "round": row["finish_round"], "time": row["finish_time"], "result": _result(row, c), "seconds": seconds if measured else None,
             }
@@ -155,8 +189,8 @@ def build_catalog():
 
         height, reach, weight = parse_height(known("height")), known("reach"), known("weight")
         dob = pd.to_datetime(known("dob"), errors="coerce")
-        divisions = [f["division"] for f in fights if f["division"] in DIVISIONS]
-        wins, losses, draws = (sum(f["result"] == r for f in fights) for r in "VDE")
+        # A categoria atual e a da ultima luta; o rotulo antigo so vale para quem nao tem outra.
+        divisions = [f["class"] for f in fights if f["class"]] or [f["division"] for f in fights if f["division"] in DIVISIONS]
         info = extra.get(fid, {})
         if not info.get("country"):
             info = {**info, **{k: v for k, v in profiles.get(fid, {}).items() if k in ("country", "flag")}}
@@ -167,7 +201,7 @@ def build_catalog():
             "id": f"{slug}-{fid[:6]}" if slug in repeated else slug, "ufcStatsId": fid,
             "name": names[fid], "nickname": _val(known("nick")),
             "category": divisions[-1] if divisions else None,
-            "record": f"{wins}-{losses}" + (f"-{draws}" if draws else ""),
+            "record": _record(fights), "records": _records(fights),
             "country": info.get("country"), "flag": info.get("flag"), "photo": info.get("photo"),
             "birthDate": str(dob.date()) if pd.notna(dob) else None,
             "heightCm": _val(height, 1), "stance": _val(known("stance")),
